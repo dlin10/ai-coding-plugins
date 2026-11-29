@@ -2591,9 +2591,7 @@ public static class MethodSummaryBuilder
                 IrConvertOperation convert => [.. _points[convert.OperandValue]],
                 // A value task a constructor creates is the new task of its site, which the heap gives the call's result.
                 IrAllocateOperation when _createdTasks.TryGetValue(value.Id, out var created) => [new CallResultValue(created)],
-                IrAllocateOperation allocate => [new AllocationValue(new CreationSite(_body.BodyId, allocate.Id,
-                                                                                      allocate.AllocatedTypeKey ?? allocate.AllocatedType,
-                                                                                      allocate.SiteOrdinal))],
+                IrAllocateOperation allocate => WindowConstructorPoints(allocate),
                 IrLoadFieldOperation { Field.IsStatic: true } load => [new StaticFieldValue(load.Field)],
                 IrLoadFieldOperation { ReceiverValue: int receiver } load => Extend(_points[receiver], FieldSlot.Key(load.Field)),
                 // What a cell holds is held by the storage a slice of it is cut from (TD-043).
@@ -2648,7 +2646,7 @@ public static class MethodSummaryBuilder
                 // call's own result where it is not.
                 IrCallOperation { DefaultComparer: not null } call when call.ResultValue == value.Id =>
                     [new CallResultValue(call.Id), ComparerAllocation(call)!],
-                IrCallOperation call when call.ResultValue == value.Id => [new CallResultValue(call.Id)],
+                IrCallOperation call when call.ResultValue == value.Id => WindowCallPoints(call),
                 IrCallOperation call => call.RefResults.Where(pair => pair.Value == value.Id)
                                             .Select(pair => (AbstractValue)new RefResultValue(call.Id, pair.Key))
                                             .ToHashSet(),
@@ -2656,6 +2654,48 @@ public static class MethodSummaryBuilder
                 IrAwaitOperation awaited when AwaitsCompletion(awaited, value) => [new AwaitResultValue(awaited.Id)],
                 _ => []
             };
+        }
+
+        /// <summary>The points of a call result always include its <see cref="CallResultValue"/>. A recognized framework
+        /// window call without a start also takes the points of its immediate source: the whole array passed to
+        /// <c>AsSpan</c> or <c>AsMemory</c>, or the <c>Memory&lt;T&gt;</c> or <c>ReadOnlyMemory&lt;T&gt;</c> whose
+        /// <c>Span</c> getter is called.</summary>
+        /// <param name="call">The call that produces the result.</param>
+        private HashSet<AbstractValue> WindowCallPoints(IrCallOperation call)
+        {
+            var result = new CallResultValue(call.Id);
+            if (!call.IsRecognized || !DeclaresKnownSlices(call, frameworkOnly: true))
+                return [result];
+
+            var member = MemberOf(call.Method);
+            if (member is "AsSpan" or "AsMemory" && CoversWholeArray(call) && call.ArgumentAt(0) is int array)
+                return [result, .. _points[array]];
+
+            if (member == "get_Span" && call is { ReceiverValue: int memory, ArgumentValues.Count: 0 })
+            {
+                var key = call.TargetContainingTypeKey!;
+                var type = key.AsSpan(key.IndexOf(':') + 1);
+                if (type.StartsWith("System.Memory<", StringComparison.Ordinal) ||
+                    type.StartsWith("System.ReadOnlyMemory<", StringComparison.Ordinal))
+                    return [result, .. _points[memory]];
+            }
+
+            return [result];
+        }
+
+        /// <summary>The points of the array for a recognized <c>Span&lt;T&gt;</c>, <c>ReadOnlySpan&lt;T&gt;</c>,
+        /// <c>Memory&lt;T&gt;</c> or <c>ReadOnlyMemory&lt;T&gt;</c> constructor over a whole array,
+        /// or the site's own allocation otherwise.</summary>
+        /// <param name="allocate">The allocation operation for the constructor's temporary.</param>
+        private HashSet<AbstractValue> WindowConstructorPoints(IrAllocateOperation allocate)
+        {
+            if (SpanTypes.Names(allocate.AllocatedType) &&
+                Constructors.GetValueOrDefault(allocate.ResultValue) is { IsRecognized: true } constructor &&
+                CoversWholeArray(constructor) && constructor.ArgumentAt(0) is int array)
+                return [.. _points[array]];
+
+            return [new AllocationValue(new CreationSite(_body.BodyId, allocate.Id, allocate.AllocatedTypeKey ?? allocate.AllocatedType,
+                                                         allocate.SiteOrdinal))];
         }
 
         private HashSet<ValueDependency> EvaluateDependencies(IrValue value)
@@ -3146,9 +3186,57 @@ public static class MethodSummaryBuilder
         /// matched by its declaring type together with its name and never by the name alone: a foreign <c>Slice</c> may ignore the
         /// offset it is given, and reading it as a window would place its cells where nothing put them (TD-043).</summary>
         /// <param name="call">The slicing call whose declaring type is checked.</param>
-        private static bool DeclaresKnownSlices(IrCallOperation call) =>
-            call.TargetContainingTypeKey is { } key &&
-            SpanTypes.Names(key.IndexOf(':') is var assembly && assembly >= 0 ? key[(assembly + 1)..] : key);
+        /// <param name="frameworkOnly">Whether the declaring type must carry a framework assembly key.</param>
+        private static bool DeclaresKnownSlices(IrCallOperation call, bool frameworkOnly = false)
+        {
+            if (call.TargetContainingTypeKey is not { } key)
+                return false;
+
+            var separator = key.IndexOf(':');
+            if (frameworkOnly && (separator < 0 || key[..separator] is not ("System.Memory" or "System.Runtime" or "System.Private.CoreLib")))
+                return false;
+
+            return SpanTypes.Names(key[(separator + 1)..]);
+        }
+
+        /// <summary>Whether the first parameter of the original framework window overload is an array passed by value.
+        /// Its documentation ID writes the array as <c>`0[]</c> for a type parameter of the declaring type
+        /// and <c>``0[]</c> for a method type parameter. An <c>@</c> before the delimiter marks a
+        /// <c>ref</c>, <c>in</c> or <c>out</c> parameter and excludes the overload.</summary>
+        /// <param name="call">The call whose target documentation ID identifies the overload.</param>
+        /// <param name="wholeArray">Whether the array must be the overload's only parameter.</param>
+        private bool CoversArray(IrCallOperation call, bool wholeArray = false)
+        {
+            if (!DeclaresKnownSlices(call, frameworkOnly: true) ||
+                call.TargetMethodId is not { } id || !id.StartsWith("body:", StringComparison.Ordinal))
+                return false;
+
+            var assemblyEnd = id.IndexOf(':', "body:".Length);
+            if (assemblyEnd < 0 || !id.AsSpan(assemblyEnd + 1).StartsWith("M:", StringComparison.Ordinal))
+                return false;
+
+            var start = id.IndexOf('(', assemblyEnd);
+            if (start < 0)
+                return false;
+
+            var parameters = id.AsSpan(start + 1);
+            if (parameters.StartsWith("``0[]", StringComparison.Ordinal))
+                parameters = parameters[5..];
+            else if (parameters.StartsWith("`0[]", StringComparison.Ordinal))
+                parameters = parameters[4..];
+            else
+                return false;
+
+            return wholeArray ? parameters.SequenceEqual(")") : parameters is [')' or ',', ..];
+        }
+
+        /// <summary>Whether <see cref="CoversArray"/> admits the whole array to the heap because it is the
+        /// overload's only parameter.</summary>
+        /// <param name="call">The call whose overload may cover a whole array.</param>
+        private bool CoversWholeArray(IrCallOperation call)
+        {
+            return CoversArray(call, wholeArray: true);
+        }
 
         /// <summary>A slice reduces to the region it is cut from and the offset it starts at, so two slices are compared by those
         /// and never by the slice objects (TD-043). A slice is cut by <c>AsSpan</c> or <c>AsMemory</c> of an array, by the
@@ -3178,9 +3266,8 @@ public static class MethodSummaryBuilder
                         : Window(call, call.ReceiverValue.Value, 0, depth);
                 // `new Span<T>(array, start, length)` and `new Memory<T>(array, start, length)` take the array they cover first; a
                 // span made from a pointer or a reference covers no array.
-                case IrAllocateOperation when Constructors.GetValueOrDefault(origin) is { } constructor && DeclaresKnownSlices(constructor) &&
-                                              constructor.ArgumentAt(0) is { } covered && TypeOf(covered) is { } type &&
-                                              type.EndsWith("[]", StringComparison.Ordinal):
+                case IrAllocateOperation when Constructors.GetValueOrDefault(origin) is { } constructor &&
+                                              constructor.ArgumentAt(0) is { } covered && CoversArray(constructor):
                     return Window(constructor, covered, 1, depth);
                 // A merge of arrays is the array each of its values is, from its first cell; only a merge of windows can start
                 // anywhere else.

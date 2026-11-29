@@ -1,0 +1,306 @@
+{
+  "MemoryWindowProbeTests": {
+    "array-index-and-window-in-one-iteration": [
+      "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:49-17:62 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)",
+      "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:64-17:90 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)"
+    ],
+    "as-memory-from-a-start": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:53 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "as-memory-index-from-the-end": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "as-memory-index-from-the-end-against-another-cell": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "as-memory-range": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "as-memory-range-against-another-cell": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "as-memory-whole-array": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:52 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "as-memory-window-against-another-cell": [],
+    "conversion-and-as-memory-merged": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:18:97-18:115 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+    ],
+    "implicit-conversion-of-a-segment": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:43-17:78 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "implicit-conversion-of-the-array": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:51-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "memory-constructor-over-the-array": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:46 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:58 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "memory-constructor-window": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:52 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:64 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "memory-constructor-window-against-another-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:52 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "memory-constructors-merged": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:18:52-18:81 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:35 (Write)",
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:18:84-18:113 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:35 (Write)",
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:18:115-18:133 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+    ],
+    "memory-constructors-of-two-arrays-merged": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:52-19:75 (UnknownEffect) | Registry.Set() @ Case.cs:20:22-20:35 (Write)"
+    ],
+    "memory-field-from-a-conversion": [
+      "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:23-19:42 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)"
+    ],
+    "memory-field-from-a-conversion-handed-to-a-callee": [
+      "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:21:22-21:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:20:50-20:68 (Write)"
+    ],
+    "memory-handed-to-a-callee": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:18:50-18:68 (Write)"
+    ],
+    "memory-handed-to-a-callee-against-another-cell": [],
+    "memory-in-a-field": [],
+    "memory-in-a-local": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:58-17:76 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "memory-over-an-array-a-method-returns": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:18:52-18:70 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+    ],
+    "memory-over-an-array-parameter": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(int[]) @ Case.cs:18:70-18:88 (Write)"
+    ],
+    "memory-slice": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:65 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "memory-slice-against-another-cell": [],
+    "object-read-through-a-memory": [
+      "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+      "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)"
+    ],
+    "object-read-through-a-memory-constructor": [
+      "DCA1001 unprotected Value: UnknownEffect Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+      "DCA1001 unprotected Value: UnknownEffect Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+      "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+      "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+      "DCA1001 unprotected _boxes.[0]: Read Registry.Set | UnknownEffect Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Box[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:31 (Read)"
+    ],
+    "object-read-through-a-span": [
+      "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+      "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)"
+    ],
+    "read-only-memory-constructor": [
+      "DCA1001 unprotected _cells.[1]: Read Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Get() @ Case.cs:17:21-17:66 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Get() @ Case.cs:17:21-17:58 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "read-only-memory-from-a-memory": [
+      "DCA1001 unprotected _cells.[1]: Read Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Get() @ Case.cs:17:76-17:90 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "slice-of-a-window-from-a-parameter": [],
+    "slice-start-from-a-field": [
+      "DCA1001 unprotected _cells.[3]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Fill() @ Case.cs:18:23-18:57 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+    ],
+    "slice-start-from-a-parameter-against-an-index": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "slice-start-from-a-parameter-against-another-cell": [],
+    "slice-start-from-a-parameter-both-sides": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Fill(int) @ Case.cs:17:32-17:69 (Write)"
+    ],
+    "slices-that-do-not-meet": [],
+    "slices-that-overlap": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.A | Write Registry.B || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.A() @ Case.cs:17:20-17:53 (Write) | Registry.B() @ Case.cs:18:20-18:53 (Write)"
+    ],
+    "span-constructor-window": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:57 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "span-cut-at-a-parameter-handed-to-a-callee": [],
+    "span-index-inside-the-window": [
+      "DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0..2] || Registry.Fill() @ Case.cs:18:23-18:60 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+    ],
+    "span-index-outside-the-window": [],
+    "span-of-a-memory-in-a-local": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:61-17:72 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "span-read": [
+      "DCA1001 unprotected _cells.[0]: Read Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Get() @ Case.cs:17:21-17:50 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "span-slices-from-a-parameter": [],
+    "span-slices-merged": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:18:93-18:106 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+    ],
+    "span-slices-of-two-arrays-merged": [],
+    "string-as-memory": [
+      "DCA1001 unprotected _text: Read Registry.Get | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Registry._text:Field || Registry.Get() @ Case.cs:17:22-17:27 (Read) | Registry.Set() @ Case.cs:18:22-18:34 (Write)"
+    ],
+    "window-cut-at-a-parameter-handed-to-a-callee": [],
+    "window-index-moving-with-the-iteration": [
+      "DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[?] || Registry.Fill() @ Case.cs:17:47-17:84 (Write) | Registry.Fill() @ Case.cs:17:47-17:84 (Write)"
+    ],
+    "window-index-of-the-iteration": [
+      "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:47-17:73 (Write) | Registry.Fill() @ Case.cs:17:47-17:73 (Write)"
+    ],
+    "window-re-sliced-in-a-loop": [
+      "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(int) @ Case.cs:17:121-17:139 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+    ],
+    "windows-at-two-starts-in-one-iteration": [
+      "DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0..2] || Registry.Fill() @ Case.cs:17:49-17:82 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)",
+      "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:84-17:117 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)"
+    ],
+    "windows-of-two-lengths-in-the-iteration": [
+      "DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[?] || Registry.Fill() @ Case.cs:18:126-18:144 (Write) | Registry.Fill() @ Case.cs:18:126-18:144 (Write)"
+    ],
+    "windows-of-two-lengths-merged": []
+  },
+  "WindowHeapProbeTests": {
+    "callee-merged-memory-cell": [],
+    "callee-merged-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:61-21:84 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "callee-merged-memory-ctor-other": [
+      "DCA1001 unprotected _other.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:87-21:110 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "callee-merged-memory-other": [],
+    "callee-merged-span-cell": [],
+    "callee-merged-span-other": [],
+    "cast-as-span-cell": [
+      "DCA1001 unprotected _boxed.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#10|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:71 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)"
+    ],
+    "cast-memory-ctor-cell": [
+      "DCA1001 unprotected _boxed.[0]: UnknownEffect Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#10|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:70 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:44 (Write)"
+    ],
+    "copy-from-memory-at-1-cell": [],
+    "copy-from-memory-cell": [],
+    "copy-from-memory-ctor-at-1-cell": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+    ],
+    "copy-from-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+    ],
+    "copy-from-memory-read": [],
+    "copy-from-span-at-1-cell": [],
+    "copy-from-span-cell": [],
+    "copy-from-span-read": [],
+    "copy-into-memory-ctor-at-1-cell": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:21:70-21:99 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+    ],
+    "copy-into-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:70-21:93 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+    ],
+    "copy-into-span-at-1-cell": [],
+    "copy-into-span-cell": [],
+    "fill-memory-at-1-cell": [],
+    "fill-memory-cell": [],
+    "fill-memory-ctor-at-1-cell": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+    ],
+    "fill-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+    ],
+    "fill-slice-at-1-cell": [],
+    "fill-span-at-1-cell": [],
+    "fill-span-at-1-outside": [],
+    "fill-span-cell": [],
+    "fill-span-ctor-cell": [],
+    "fill-span-outside": [],
+    "merged-conversion-cell": [
+      "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-at-1-cell": [],
+    "merged-memory-at-1-other": [],
+    "merged-memory-at-1-outside": [],
+    "merged-memory-cell": [],
+    "merged-memory-ctor-at-1-cell": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:23:30-23:59 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-ctor-at-1-other": [
+      "DCA1001 unprotected _other.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:23:62-23:91 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-ctor-at-1-outside": [
+      "DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Fill(bool) @ Case.cs:23:30-23:59 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:30-23:53 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-ctor-other": [
+      "DCA1001 unprotected _other.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:56-23:79 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-ctor-outside": [
+      "DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Fill(bool) @ Case.cs:23:30-23:53 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "merged-memory-other": [],
+    "merged-memory-outside": [],
+    "merged-shifts-cell": [],
+    "merged-shifts-other": [],
+    "merged-shifts-outside": [],
+    "merged-slice-at-1-cell": [],
+    "merged-slice-at-1-other": [],
+    "merged-slice-at-1-outside": [],
+    "merged-span-at-1-cell": [],
+    "merged-span-at-1-other": [],
+    "merged-span-at-1-outside": [],
+    "merged-span-cell": [],
+    "merged-span-ctor-cell": [],
+    "merged-span-ctor-other": [],
+    "merged-span-ctor-outside": [],
+    "merged-span-other": [],
+    "merged-span-outside": [],
+    "opaque-read-memory-cell": [],
+    "opaque-read-memory-read": [],
+    "opaque-read-span-cell": [],
+    "opaque-read-span-read": [],
+    "ref-slot-cell": [],
+    "ref-span-cell": [],
+    "returned-memory-at-1-cell": [],
+    "returned-memory-cell": [],
+    "returned-memory-ctor-at-1-before": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "returned-memory-ctor-at-1-cell": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "returned-memory-ctor-at-1-outside": [
+      "DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "returned-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Cut() @ Case.cs:21:34-21:57 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "returned-merged-memory-cell": [],
+    "returned-merged-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Cut(bool) @ Case.cs:21:54-21:77 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "returned-merged-memory-ctor-other": [
+      "DCA1001 unprotected _other.[0]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Cut(bool) @ Case.cs:21:80-21:103 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+    ],
+    "returned-merged-memory-other": [],
+    "returned-merged-span-cell": [],
+    "returned-merged-span-other": [],
+    "returned-read-only-span-cell": [],
+    "returned-slice-at-1-cell": [],
+    "returned-span-at-1-before": [],
+    "returned-span-at-1-cell": [],
+    "returned-span-cell": [],
+    "returned-span-ctor-cell": [],
+    "returned-span-outside": [],
+    "stored-memory-cell": [],
+    "stored-memory-ctor-at-1-cell": [],
+    "stored-memory-ctor-cell": [],
+    "string-window-read": [
+      "DCA1001 unprotected _text: Read Registry.Fill @w | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Registry._text:Field || Registry.Fill(bool) @ Case.cs:22:44-22:49 (Read) | Registry.Set() @ Case.cs:23:22-23:36 (Write)"
+    ],
+    "task-run-memory-at-1-before": [],
+    "task-run-memory-at-1-cell": [],
+    "task-run-memory-cell": [],
+    "task-run-memory-ctor-at-1-before": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:21-23:50 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "task-run-memory-ctor-at-1-cell": [
+      "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:23:21-23:50 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "task-run-memory-ctor-cell": [
+      "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:21-23:44 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+    ],
+    "task-run-read-only-memory-cell": []
+  }
+}

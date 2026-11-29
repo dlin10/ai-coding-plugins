@@ -3644,18 +3644,30 @@ public static class IrLowering
         /// <summary>Whether a recognizer of phases 1-4 models the call (R1): a member of a type one owns, or the creation of a framework
         /// slice, <c>AsSpan</c>, <c>AsMemory</c>, <c>Slice</c>, the <c>Span</c> of a <c>Memory</c> or <c>ReadOnlyMemory</c>, or a
         /// <c>Span</c> or <c>ReadOnlySpan</c> constructor; or a member of a framework awaiter the lowering recognizes by itself
-        /// (<see cref="RecognizerOf(IMethodSymbol)"/>). A <c>Memory</c> or <c>ReadOnlyMemory</c> constructor is not one: the window it
-        /// makes is an allocation of its own to the heap, which nothing ties to the array, so where windows over two arrays are
-        /// merged its unknown effect is all that reaches the array.</summary>
+        /// (<see cref="RecognizerOf(IMethodSymbol)"/>). The <c>Memory</c> and <c>ReadOnlyMemory</c> constructors over a whole array
+        /// are recognized because the heap binds the window to that array. The other overloads keep their unknown effect, which
+        /// reaches an array where the heap does not bind the window to it.</summary>
         /// <param name="method">The method called.</param>
         private static bool IsRecognized(IMethodSymbol method) =>
             Bcl.TypeOf(method) is { } type &&
             (LibraryModels.IsRecognizedType(type) ||
              SpanTypes.Names(type) && (method.MethodKind == MethodKind.Constructor
-                                           ? type is "System.Span`1" or "System.ReadOnlySpan`1"
+                                           ? type is "System.Span`1" or "System.ReadOnlySpan`1" || IsRecognizedWindowConstructor(method)
                                            : method.Name is "AsSpan" or "AsMemory" or "Slice" ||
                                              method.Name == "get_Span" && type is "System.Memory`1" or "System.ReadOnlyMemory`1")) ||
             IsFrameworkAwaiterMember(method);
+
+        /// <summary>Whether the constructor is the framework's <c>Memory&lt;T&gt;(T[])</c> or
+        /// <c>ReadOnlyMemory&lt;T&gt;(T[])</c> with the array passed by value. The other overloads stay unresolved
+        /// (TD-034).</summary>
+        /// <param name="method">The constructor called.</param>
+        private static bool IsRecognizedWindowConstructor(IMethodSymbol method)
+        {
+            return method.ContainingAssembly.Name is "System.Memory" or "System.Runtime" or "System.Private.CoreLib" &&
+                   Bcl.TypeOf(method) is "System.Memory`1" or "System.ReadOnlyMemory`1" &&
+                   method.OriginalDefinition.Parameters is
+                       [{ RefKind: RefKind.None, Type: IArrayTypeSymbol { IsSZArray: true, ElementType: ITypeParameterSymbol } }];
+        }
 
         /// <summary>Whether a call is of a member of a framework awaiter or configured awaitable, or of a default-comparer factory, that the
         /// lowering recognizes: one the owner claims, of a type declared outside source or left without bodies in CoreLib's generation

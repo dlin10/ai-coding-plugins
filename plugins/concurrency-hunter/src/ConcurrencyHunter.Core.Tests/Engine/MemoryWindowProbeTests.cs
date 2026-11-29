@@ -324,15 +324,14 @@ public sealed class MemoryWindowProbeTests
     private const string MEMORY_IN_A_FIELD =
         "issue 545: MethodSummaryBuilder.Cell and Collection name the cell after the field the window was read from, _window.[0], " +
         "although its cells are those of the array it was cut from: where the heap knows the field holds the array (a conversion " +
-        "of the array) the pair with _cells is found under that name, and where it does not (the memory AsMemory makes points to " +
-        "no region, issue 552) no access to _cells meets it";
+        "of the array) the pair with _cells is found under that name. An explicit start prevents AsMemory from carrying the " +
+        "array in the heap (issue 580), so no access to _cells meets that window";
 
     /// <summary>Why a window a <c>Memory&lt;T&gt;</c> constructor makes keeps an unknown effect on the whole array beside its cell.</summary>
     private const string MEMORY_CONSTRUCTOR_UNRESOLVED =
-        "issue 552: IrLowering.IsRecognized leaves the Memory and ReadOnlyMemory constructors unresolved calls, whose unknown effect " +
+        "issue 580: Memory and ReadOnlyMemory constructors that take a start remain unresolved calls, whose unknown effect " +
         "reaches the structure and every cell of the array they are handed, beside the cell MethodSummaryBuilder.Slice names: the " +
-        "window is an allocation of its own to the heap, and where windows over two arrays are merged that effect is all that " +
-        "reaches them";
+        "heap keeps the constructor allocation because it cannot carry the start with the array";
 
     /// <summary>Why two iterations of a window that starts past the first cell pair with each other.</summary>
     private const string ITERATION_SHIFT =
@@ -341,11 +340,9 @@ public sealed class MemoryWindowProbeTests
         "that starts at the first cell; a window cut at a start past it, whose cell is the index plus that start in every iteration, " +
         "has no shortcut, and its two iterations pair";
 
-    /// <summary>Why a write through windows over two arrays merged into one makes no access.</summary>
-    private const string WINDOWS_OF_TWO_ARRAYS =
-        "issue 552: MethodSummaryBuilder.Merged makes a merge one collection only where every value it joins is a load of one field " +
-        "of one object, so the write is a standing element on what the merge points to, and the window AsSpan cuts points to no " +
-        "region in the heap";
+    /// <summary>Why the merge of constructor windows lacks the fixture's claimed pair.</summary>
+    private const string UNWRITTEN_CHOICE =
+        "issue 581: Choose stays false, so the write is to _other[0]. The analysis suppresses the merged constructor write as fresh (issue 578).";
 
     /// <summary>The probes the analysis answers otherwise than run time calls for, with the answer it gives and why, listed by
     /// hand.</summary>
@@ -359,9 +356,6 @@ public sealed class MemoryWindowProbeTests
         ["memory-field-from-a-conversion"] = new(["DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set"], MEMORY_IN_A_FIELD),
         ["memory-field-from-a-conversion-handed-to-a-callee"] = new(["DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write"],
                                                                     MEMORY_IN_A_FIELD),
-        ["memory-constructor-over-the-array"] = new([.. Probes["memory-constructor-over-the-array"].Truth,
-                                                     "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set"],
-                                                    MEMORY_CONSTRUCTOR_UNRESOLVED),
         ["memory-constructor-window"] = new([.. Probes["memory-constructor-window"].Truth,
                                              "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set"],
                                             MEMORY_CONSTRUCTOR_UNRESOLVED),
@@ -373,17 +367,11 @@ public sealed class MemoryWindowProbeTests
         ["memory-constructors-merged"] = new([.. Probes["memory-constructors-merged"].Truth,
                                               "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set"],
                                              MEMORY_CONSTRUCTOR_UNRESOLVED),
-        ["memory-constructors-of-two-arrays-merged"] = new(["DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set"],
-                                                           MEMORY_CONSTRUCTOR_UNRESOLVED),
-        ["object-read-through-a-memory-constructor"] = new([.. Probes["object-read-through-a-memory-constructor"].Truth,
-                                                            "DCA1001 unprotected Value: UnknownEffect Registry.Fill | Write Registry.Set",
-                                                            "DCA1001 unprotected _boxes.[0]: Read Registry.Set | UnknownEffect Registry.Fill"],
-                                                           MEMORY_CONSTRUCTOR_UNRESOLVED),
-        ["span-slices-of-two-arrays-merged"] = new([], WINDOWS_OF_TWO_ARRAYS),
+        ["memory-constructors-of-two-arrays-merged"] = new([], UNWRITTEN_CHOICE),
         ["window-index-of-the-iteration"] = new(["DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill"], ITERATION_SHIFT),
         ["windows-at-two-starts-in-one-iteration"] = new([.. Probes["windows-at-two-starts-in-one-iteration"].Truth,
                                                            "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill"], ITERATION_SHIFT),
-        ["windows-of-two-lengths-in-the-iteration"] = new(["DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill"], ITERATION_SHIFT)
+        ["windows-of-two-lengths-in-the-iteration"] = new(["DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill"], ITERATION_SHIFT),
     };
 
     /// <summary>What a probe's marked site collected, exactly: where the claim is that a write misses the array, the write the
@@ -392,6 +380,60 @@ public sealed class MemoryWindowProbeTests
     {
         ["memory-in-a-field"] = ("@fill", ["Read _window Registry.Fill @fill", "Write _window.[0] Registry.Fill @fill"])
     };
+
+    /// <summary>Base findings removed by the change, with their dispositions.</summary>
+    private static readonly Dictionary<string, FindingDelta[]> Removed = new(StringComparer.Ordinal)
+    {
+        ["memory-constructor-over-the-array"] =
+        [
+            new("DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:46 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+                "NO_RACE: The whole-array constructor stores the array reference without reading or writing this cell."),
+        ],
+        ["memory-constructors-of-two-arrays-merged"] =
+        [
+            new("DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:52-19:75 (UnknownEffect) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
+                "NO_RACE: The whole-array constructor stores the array reference without reading or writing this cell."),
+        ],
+        ["object-read-through-a-memory-constructor"] =
+        [
+            new("DCA1001 unprotected Value: UnknownEffect Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+                "NO_RACE: The whole-array constructor stores the array reference without reading or writing its cells or the objects they hold."),
+            new("DCA1001 unprotected Value: UnknownEffect Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+                "NO_RACE: The whole-array constructor stores the array reference without reading or writing its cells or the objects they hold."),
+            new("DCA1001 unprotected _boxes.[0]: Read Registry.Set | UnknownEffect Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Box[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:31 (Read)",
+                "NO_RACE: The whole-array constructor stores the array reference without reading or writing its cells or the objects they hold."),
+        ],
+    };
+
+    /// <summary>Findings added by the change, with their dispositions.</summary>
+    private static readonly Dictionary<string, FindingDelta[]> Added = new(StringComparer.Ordinal)
+    {
+        ["span-slices-of-two-arrays-merged"] =
+        [
+            new("DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:85-19:98 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
+                "UNWRITTEN_CONDITION"),
+        ],
+    };
+
+    internal static async Task AssertIssue552TruthAsync()
+    {
+        foreach (var name in new[] { "memory-constructor-over-the-array", "object-read-through-a-memory-constructor" })
+        {
+            var (probe, truth) = Probes[name];
+            HostedServiceProbe.AssertAnswer(await probe.FindingsAsync(), truth, null);
+        }
+    }
+
+    /// <summary>The probe's site-qualified findings differ from the base only by their recorded additions and removals.</summary>
+    /// <param name="name">The probe's name.</param>
+    [Theory]
+    [MemberData(nameof(Names))]
+    public Task Probe_differs_from_its_base_only_as_named(string name)
+    {
+        var (probe, truth) = Probes[name];
+        return WindowHeapProbeRecord.AssertDeltaAsync(nameof(MemoryWindowProbeTests), name, probe, truth,
+                                                    Removed.GetValueOrDefault(name) ?? [], Added.GetValueOrDefault(name) ?? []);
+    }
 
     /// <summary>The names of the probes.</summary>
     public static TheoryData<string> Names() => new(Probes.Keys);
@@ -416,13 +458,13 @@ public sealed class MemoryWindowProbeTests
     {
         HostedServiceProbe.AssertDifferences(Probes.ToDictionary(probe => probe.Key, probe => probe.Value.Truth, StringComparer.Ordinal), Differences);
         Assert.Equal(55, Probes.Count);
+        Assert.Equal(14, Differences.Count);
         Assert.Equal(2, Differences.Count(difference => difference.Value.Reason == INDEX_OFFSET_UNKNOWN));
-        Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == SEGMENT_UNMODELLED));
-        Assert.Equal(3, Differences.Count(difference => difference.Value.Reason == MEMORY_IN_A_FIELD));
-        Assert.Equal(7, Differences.Count(difference => difference.Value.Reason == MEMORY_CONSTRUCTOR_UNRESOLVED));
-        Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == WINDOWS_OF_TWO_ARRAYS));
         Assert.Equal(3, Differences.Count(difference => difference.Value.Reason == ITERATION_SHIFT));
-        Assert.Equal(17, Differences.Count);
+        Assert.Equal(4, Differences.Count(difference => difference.Value.Reason == MEMORY_CONSTRUCTOR_UNRESOLVED));
+        Assert.Equal(3, Differences.Count(difference => difference.Value.Reason == MEMORY_IN_A_FIELD));
+        Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == SEGMENT_UNMODELLED));
+        Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == UNWRITTEN_CHOICE));
     }
 
     /// <summary>The names of the probes whose marked site the record describes access by access.</summary>
@@ -474,3 +516,8 @@ public sealed class MemoryWindowProbeTests
         }
         """, first, second);
 }
+
+/// <summary>A site-qualified finding and the explanation of why it was added or removed.</summary>
+/// <param name="Finding">The finding in the base record's site-qualified format.</param>
+/// <param name="Disposition">The addition category, the reason no race is possible, or the site-qualified replacement finding.</param>
+internal sealed record FindingDelta(string Finding, string Disposition);

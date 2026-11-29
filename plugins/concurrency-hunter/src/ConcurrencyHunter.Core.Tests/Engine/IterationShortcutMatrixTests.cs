@@ -314,7 +314,7 @@ public sealed class IterationShortcutMatrixTests
             {{extraTypes}}
             """, FIRST, second);
 
-private sealed record Mark(string Marker, string Execution, string? SelectorTerm, bool IsIterationIndexed);
+    private sealed record Mark(string Marker, string Execution, string? SelectorTerm, bool IsIterationIndexed);
     private sealed record Witness(Mark First, Mark Second);
     private sealed record FinalWitness(string Visits, Witness Pair);
     private sealed record FoldedAnswer(Mark[] Accesses, Witness[] Pairs);
@@ -460,16 +460,16 @@ private sealed record Mark(string Marker, string Execution, string? SelectorTerm
     private const string OFFSET = "issue 554: the shortcut marks the unshifted index only, so it cannot separate iterations of the shifted cell";
     private const string CUT_AT_INDEX = "issue 554: the iteration is the window start, so the index inside the window does not carry its mark";
     private const string CALLEE = "issue 563: the mark is read in the body holding the access, so the callee's bound iteration cannot separate the pair";
-    private const string NARROWED = "the shortcut rejects a byte conversion for the iteration width, even in this two-iteration range";
+    private const string NARROWED = "issue 583: the shortcut rejects a byte conversion for the iteration width, even in this two-iteration range";
     private const string CALLEE_NARROWED = CALLEE + "; " + NARROWED;
-    private const string SYMBOLIC_OFFSET = "the start is a field read, so the symbolic window offset cannot give a mark";
-    private const string ASYNC_TAIL = "D-0009: the access runs in the async tail, an execution of its own without the loop body's mark";
-    private const string TWICE_INDEX = "the repeated index gives 2k, outside the single-iteration-index shortcut";
-    private const string SCALED_INDEX = "the multiplication is an opaque value to the cell term builder and cannot show distinct cells";
-    private const string THROUGH_CALL = "the returned index is opaque to the cell term builder and cannot show distinct cells";
+    private const string SYMBOLIC_OFFSET = "TD-092: the start is a read of a mutable field, a value of one execution, so the symbolic window offset cannot give a mark";
+    private const string ASYNC_TAIL = "issue 563 (D-0009): the access runs in the async tail, an execution of its own without the loop body's mark";
+    private const string TWICE_INDEX = "issue 583: the repeated index gives 2k, outside the single-iteration-index shortcut";
+    private const string SCALED_INDEX = "issue 583: the multiplication is an opaque value to the cell term builder and cannot show distinct cells";
+    private const string THROUGH_CALL = "TD-092: only a parameter's input value binds along the call path, so the returned index is opaque to the cell term builder and cannot show distinct cells";
     private const string ARGUMENT_DEPTH = CALLEE + "; the argument budget also stops before reaching the entry's index";
-    private const string SUMS_INSIDE_DEPTH = "the sums retain the iteration variable but the shortcut does not mark the sum as an index";
-    private const string SUMS_OUTSIDE_DEPTH = "the term budget stops before reaching the entry's index, and the shortcut cannot mark the sum";
+    private const string SUMS_INSIDE_DEPTH = "issue 583: the sums retain the iteration variable but the shortcut does not mark the sum as an index";
+    private const string SUMS_OUTSIDE_DEPTH = "TD-043: the term budget stops before reaching the entry's index, and the shortcut cannot mark the sum";
     private const string CALLEE_WITNESS = CALLEE + "; the representative pairs the i visit with itself although only the i and i+1 visits can race";
 
     private const string ALTERNATIVE_TARGETS = "issue 576: two alternative targets of one delegate value are paired despite one target being chosen for the entire run";
@@ -576,9 +576,9 @@ private sealed record Mark(string Marker, string Execution, string? SelectorTerm
         new("pair-caller-window-and-direct", "bb", CALLEE),
         new("pair-converted-constant", "aa", OFFSET),
         new("body-of-two-targets", "ab", ALTERNATIVE_TARGETS),
-        new("supplied-delegates", "aa", "a delegate supplied as a parameter is absent from the shortcut's map of bodies to index parameters"),
-        new("supplied-delegates", "ab", "both delegate targets share the helper's spawn execution, so the analysis loses the order of the two calls"),
-        new("supplied-delegates", "bb", "the second delegate writes at a nonzero offset and is absent from the shortcut's map of bodies to index parameters")
+        new("supplied-delegates", "aa", "issue 584: a delegate supplied as a parameter is absent from the shortcut's map of bodies to index parameters"),
+        new("supplied-delegates", "ab", "issue 585: both delegate targets share the helper's spawn execution, so the analysis loses the order of the two calls"),
+        new("supplied-delegates", "bb", "issue 584: the second delegate writes at a nonzero offset and is absent from the shortcut's map of bodies to index parameters")
     ];
 
     private static readonly PairDifference[] Missed =
