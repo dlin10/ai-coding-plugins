@@ -1,0 +1,605 @@
+{
+  "BaseAnswers": {
+    "direct@body": [],
+    "window-at-0@body": [],
+    "window-at-1@body": ["aa"],
+    "memory-at-1@body": ["aa"],
+    "cut-at-i@body": ["aa"],
+    "cut-at-i-cell-1@body": ["aa"],
+    "widened@body": [],
+    "narrowed@body": ["aa"],
+    "moving@body": ["aa"],
+    "constant@body": ["aa"],
+    "start-field@body": ["aa"],
+    "direct@callee": ["aa"],
+    "window-at-0@callee": ["aa"],
+    "window-at-1@callee": ["aa"],
+    "memory-at-1@callee": ["aa"],
+    "cut-at-i@callee": ["aa"],
+    "cut-at-i-cell-1@callee": ["aa"],
+    "widened@callee": ["aa"],
+    "narrowed@callee": ["aa"],
+    "moving@callee": ["aa"],
+    "constant@callee": ["aa"],
+    "direct@callee-field": ["aa"],
+    "window-at-0@callee-field": ["aa"],
+    "window-at-1@callee-field": ["aa"],
+    "memory-at-1@callee-field": ["aa"],
+    "cut-at-i@callee-field": ["aa"],
+    "cut-at-i-cell-1@callee-field": ["aa"],
+    "widened@callee-field": ["aa"],
+    "narrowed@callee-field": ["aa"],
+    "moving@callee-field": ["aa"],
+    "constant@callee-field": ["aa"],
+    "direct@callee-2": ["aa"],
+    "window-at-0@callee-2": ["aa"],
+    "window-at-1@callee-2": ["aa"],
+    "memory-at-1@callee-2": ["aa"],
+    "cut-at-i@callee-2": ["aa"],
+    "cut-at-i-cell-1@callee-2": ["aa"],
+    "widened@callee-2": ["aa"],
+    "narrowed@callee-2": ["aa"],
+    "moving@callee-2": ["aa"],
+    "constant@callee-2": ["aa"],
+    "direct@async-prefix": ["aa"],
+    "window-at-0@async-prefix": ["aa"],
+    "window-at-1@async-prefix": ["aa"],
+    "memory-at-1@async-prefix": ["aa"],
+    "cut-at-i@async-prefix": ["aa"],
+    "cut-at-i-cell-1@async-prefix": ["aa"],
+    "widened@async-prefix": ["aa"],
+    "narrowed@async-prefix": ["aa"],
+    "moving@async-prefix": ["aa"],
+    "constant@async-prefix": ["aa"],
+    "direct@async-tail": ["aa"],
+    "window-at-0@async-tail": ["aa"],
+    "window-at-1@async-tail": ["aa"],
+    "memory-at-1@async-tail": ["aa"],
+    "cut-at-i@async-tail": ["aa"],
+    "cut-at-i-cell-1@async-tail": ["aa"],
+    "widened@async-tail": ["aa"],
+    "narrowed@async-tail": ["aa"],
+    "moving@async-tail": ["aa"],
+    "constant@async-tail": ["aa"],
+    "constant-left@body": ["aa"],
+    "constant-left@callee": ["aa"],
+    "nested-sums@body": ["aa"],
+    "nested-sums@callee": ["aa"],
+    "twice@body": ["aa"],
+    "twice@callee": ["aa"],
+    "scaled@body": ["aa"],
+    "scaled@callee": ["aa"],
+    "through-call@body": ["aa"],
+    "through-call@callee": ["aa"],
+    "direct@body/method-group": [],
+    "direct@callee/method-group": ["aa"],
+    "window-at-1@body/method-group": ["aa"],
+    "window-at-1@callee/method-group": ["aa"],
+    "direct@body/foreach-indexed": [],
+    "direct@callee/foreach-indexed": ["aa"],
+    "window-at-1@body/foreach-indexed": ["aa"],
+    "window-at-1@callee/foreach-indexed": ["aa"],
+    "direct@async-prefix/method-group": ["aa"],
+    "negative-offset@body": ["aa"],
+    "user-conversion@body": ["aa"],
+    "caller-window-at-1": ["aa"],
+    "caller-window-at-i": ["aa"],
+    "caller-window-at-start": ["aa"],
+    "callee-deep-marked": ["aa"],
+    "callee-deep-unmarked": ["aa"],
+    "sums-deep-marked": ["aa"],
+    "sums-deep-unmarked": ["aa"],
+    "long-counter-narrowed": [],
+    "half-collision": ["aa"],
+    "float-collision": ["aa"],
+    "local-finally-direct": [],
+    "local-finally-callee": ["aa"],
+    "foreach-local-direct": [],
+    "foreach-local-callee": ["aa"],
+    "for-local-body-direct": [],
+    "foreach-indexed-local-body": [],
+    "foreach-partitioner-indexed": [],
+    "body-reused-by-a-call": ["aa"],
+    "body-recursing-into-itself": [],
+    "body-recursing-callee": ["aa"],
+    "extension-group-for": [],
+    "extension-group-foreach": [],
+    "nested-loops-direct": [],
+    "nested-loops-callee": ["aa"],
+    "recursive-loop-direct": [],
+    "sequential-loops-direct": [],
+    "pair-direct-window-at-1": ["ab", "bb"],
+    "pair-windows-at-0-and-1": ["ab", "bb"],
+    "pair-memories-at-0-and-1": ["ab", "bb"],
+    "pair-direct-in-body-and-callee": ["ab", "bb"],
+    "pair-window-at-1-in-body-and-callee": ["aa", "ab", "bb"],
+    "pair-direct-and-callee-window-at-1": ["ab", "bb"],
+    "pair-direct-cut-at-i": ["ab", "bb"],
+    "pair-memory-and-span-at-1": ["aa", "ab", "bb"],
+    "pair-direct-constant": ["ab", "bb"],
+    "pair-callee-at-i-and-i-plus-1": ["aa"],
+    "pair-callee-and-async-prefix": ["aa", "ab", "bb"],
+    "pair-read-direct-write-window-at-1": ["ab", "bb"],
+    "pair-read-and-write-direct": [],
+    "pair-direct-negative-offset": ["ab", "bb"],
+    "pair-caller-window-and-direct": ["ab", "bb"],
+    "pair-converted-constant": ["aa", "ab"],
+    "body-of-two-targets": ["ab"],
+    "supplied-delegates": ["aa", "ab", "bb"],
+    "two-runs": ["aa"]
+  },
+  "BaseMarks": {
+    "direct@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "window-at-0@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "window-at-1@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "memory-at-1@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i-cell-1@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "widened@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i64(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": true }
+    ],
+    "narrowed@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i32(u8(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32))", "IsIterationIndexed": false }
+    ],
+    "moving@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:5:i32)", "IsIterationIndexed": false }
+    ],
+    "constant@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "start-field@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1#1:i32)", "IsIterationIndexed": false }
+    ],
+    "direct@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-0@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-1@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "memory-at-1@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i-cell-1@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "widened@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i64(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "narrowed@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i32(u8(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32))", "IsIterationIndexed": false }
+    ],
+    "moving@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Write(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.Write(System.Int32[],System.Int32):4:i32)", "IsIterationIndexed": false }
+    ],
+    "constant@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "direct@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-0@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-1@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "memory-at-1@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i-cell-1@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "widened@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i64(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "narrowed@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i32(u8(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32))", "IsIterationIndexed": false }
+    ],
+    "moving@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Write(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Write(System.Int32):5:i32)", "IsIterationIndexed": false }
+    ],
+    "constant@callee-field": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "direct@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-0@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-1@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "memory-at-1@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i-cell-1@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "widened@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i64(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "narrowed@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i32(u8(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32))", "IsIterationIndexed": false }
+    ],
+    "moving@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Write(System.Int32[],System.Int32)@body:Fixture:M:Registry.Pass(System.Int32[],System.Int32)#0|body:Fixture:M:Registry.Write(System.Int32[],System.Int32):4:i32)", "IsIterationIndexed": false }
+    ],
+    "constant@callee-2": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "direct@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-0@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-1@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "memory-at-1@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i-cell-1@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "widened@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i64(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "narrowed@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i32(u8(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32))", "IsIterationIndexed": false }
+    ],
+    "moving@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.WriteAsync(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.WriteAsync(System.Int32[],System.Int32):4:i32)", "IsIterationIndexed": false }
+    ],
+    "constant@async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "direct@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-0@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-1@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "memory-at-1@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "cut-at-i-cell-1@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "widened@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "i64(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "narrowed@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "i32(u8(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32))", "IsIterationIndexed": false }
+    ],
+    "moving@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.WriteAsync(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.WriteAsync(System.Int32[],System.Int32):6:i32)", "IsIterationIndexed": false }
+    ],
+    "constant@async-tail": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>async:body:Fixture:M:Registry.Fill#lambda1#1", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "constant-left@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "constant-left@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "nested-sums@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "((local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:5:i32) + 2:i32)", "IsIterationIndexed": false }
+    ],
+    "nested-sums@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "((local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Write(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.Write(System.Int32[],System.Int32):4:i32) + 2:i32)", "IsIterationIndexed": false }
+    ],
+    "twice@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "twice@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "scaled@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:5:i32", "IsIterationIndexed": false }
+    ],
+    "scaled@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Write(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.Write(System.Int32[],System.Int32):4:i32", "IsIterationIndexed": false }
+    ],
+    "through-call@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:4:i32", "IsIterationIndexed": false }
+    ],
+    "through-call@callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Write(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.Write(System.Int32[],System.Int32):3:i32", "IsIterationIndexed": false }
+    ],
+    "direct@body/method-group": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": true }
+    ],
+    "direct@callee/method-group": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": false }
+    ],
+    "window-at-1@body/method-group": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "window-at-1@callee/method-group": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "direct@body/foreach-indexed": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#6", "SelectorTerm": "i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:3:i64)", "IsIterationIndexed": true }
+    ],
+    "direct@callee/foreach-indexed": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#6", "SelectorTerm": "i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:3:i64)", "IsIterationIndexed": false }
+    ],
+    "window-at-1@body/foreach-indexed": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#6", "SelectorTerm": "(i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:3:i64) + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "window-at-1@callee/foreach-indexed": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#6", "SelectorTerm": "(i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:3:i64) + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "direct@async-prefix/method-group": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": false }
+    ],
+    "negative-offset@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:5:i32)", "IsIterationIndexed": false }
+    ],
+    "user-conversion@body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:5:i32", "IsIterationIndexed": false }
+    ],
+    "caller-window-at-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "caller-window-at-i": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "caller-window-at-start": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1#1:i32)", "IsIterationIndexed": false }
+    ],
+    "callee-deep-marked": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "callee-deep-unmarked": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Pass1(System.Int32[],System.Int32)@body:Fixture:M:Registry.Fill#lambda1#1|body:Fixture:M:Registry.Pass1(System.Int32[],System.Int32):1:i32", "IsIterationIndexed": false }
+    ],
+    "sums-deep-marked": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "((((local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32) + 1:i32) + 1:i32) + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:11:i32)", "IsIterationIndexed": false }
+    ],
+    "sums-deep-unmarked": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "((((local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:5:i32 + 1:i32) + 1:i32) + 1:i32) + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:13:i32)", "IsIterationIndexed": false }
+    ],
+    "long-counter-narrowed": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i64)", "IsIterationIndexed": true }
+    ],
+    "half-collision": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:7:i32)", "IsIterationIndexed": false }
+    ],
+    "float-collision": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(i32(i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)) + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:7:i32)", "IsIterationIndexed": false }
+    ],
+    "local-finally-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#4", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda3@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda3:1:i32", "IsIterationIndexed": true }
+    ],
+    "local-finally-callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#4", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda3@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda3:1:i32", "IsIterationIndexed": false }
+    ],
+    "foreach-local-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#8", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda2@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda2:3:i32", "IsIterationIndexed": true }
+    ],
+    "foreach-local-callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#8", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda2@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda2:3:i32", "IsIterationIndexed": false }
+    ],
+    "for-local-body-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#4", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda2@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda2:1:i32", "IsIterationIndexed": true }
+    ],
+    "foreach-indexed-local-body": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#8", "SelectorTerm": "i32(local|body:Fixture:M:Registry.Fill#lambda2@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda2:3:i64)", "IsIterationIndexed": true }
+    ],
+    "foreach-partitioner-indexed": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#7", "SelectorTerm": "i32(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:3:i64)", "IsIterationIndexed": true }
+    ],
+    "body-reused-by-a-call": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": true },
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)", "SelectorTerm": "0:i32", "IsIterationIndexed": true }
+    ],
+    "body-recursing-into-itself": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": true }
+    ],
+    "body-recursing-callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": false }
+    ],
+    "extension-group-for": [],
+    "extension-group-foreach": [],
+    "nested-loops-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>spawn:body:Fixture:M:Registry.Fill#lambda1#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "nested-loops-callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2>spawn:body:Fixture:M:Registry.Fill#lambda1#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "recursive-loop-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Run(System.Int32)#2", "SelectorTerm": "local|body:Fixture:M:Registry.Run(System.Int32)#lambda1@body:Fixture:M:Registry.Run(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Run(System.Int32)#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "sequential-loops-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#5", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "pair-direct-window-at-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-windows-at-0-and-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-memories-at-0-and-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-direct-in-body-and-callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "pair-window-at-1-in-body-and-callee": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-direct-and-callee-window-at-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-direct-cut-at-i": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(0:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-memory-and-span-at-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-direct-constant": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "1:i32", "IsIterationIndexed": false }
+    ],
+    "pair-callee-at-i-and-i-plus-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "pair-callee-and-async-prefix": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+    ],
+    "pair-read-direct-write-window-at-1": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-read-and-write-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "pair-direct-negative-offset": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:7:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-caller-window-and-direct": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "pair-converted-constant": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+    ],
+    "body-of-two-targets": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#9", "SelectorTerm": "local|body:Fixture:M:Registry.A(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.A(System.Int32):1:i32", "IsIterationIndexed": true },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#9", "SelectorTerm": "local|body:Fixture:M:Registry.B(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.B(System.Int32):1:i32", "IsIterationIndexed": true }
+    ],
+    "supplied-delegates": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Run(System.Action{System.Int32})#1", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false },
+      { "Marker": "b", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Run(System.Action{System.Int32})#1", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda2@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda2:1:i32 + 1:i32)", "IsIterationIndexed": false }
+    ],
+    "two-runs": [
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+      { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+    ]
+  },
+  "FinalWitnesses": {
+    "body-reused-by-a-call": [
+      {
+        "Visits": "call | loop",
+        "Pair": {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": true },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)", "SelectorTerm": "0:i32", "IsIterationIndexed": true }
+        }
+      }
+    ],
+    "pair-callee-at-i-and-i-plus-1": [
+      {
+        "Visits": "i | i",
+        "Pair": {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+        }
+      }
+    ],
+    "two-runs": [
+      {
+        "Visits": "first | second",
+        "Pair": {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+        }
+      }
+    ]
+  },
+  "Folded": {
+    "body-reused-by-a-call": {
+      "Accesses": [
+        { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": true },
+        { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)", "SelectorTerm": "0:i32", "IsIterationIndexed": true }
+      ],
+      "Pairs": [
+        {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Body(System.Int32)@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Body(System.Int32):1:i32", "IsIterationIndexed": true },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)", "SelectorTerm": "0:i32", "IsIterationIndexed": true }
+        }
+      ]
+    },
+    "pair-callee-at-i-and-i-plus-1": {
+      "Accesses": [
+        { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+        { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+      ],
+      "Pairs": [
+        {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false }
+        },
+        {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "(local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32 + 1:i32)", "IsIterationIndexed": false },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+        },
+        {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": false }
+        }
+      ]
+    },
+    "two-runs": {
+      "Accesses": [
+        { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+        { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+      ],
+      "Pairs": [
+        {
+          "First": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:FirstWorker:M:FirstWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true },
+          "Second": { "Marker": "a", "Execution": "root:hosting:execute:Fixture:T:SecondWorker:M:SecondWorker.ExecuteAsync(System.Threading.CancellationToken)>spawn:body:Fixture:M:Registry.Fill#2", "SelectorTerm": "local|body:Fixture:M:Registry.Fill#lambda1@body:Fixture:M:Registry.Fill@di|Fixture:Registry|Fixture:Registry@Singleton|singleton|body:Fixture:M:Registry.Fill#lambda1:1:i32", "IsIterationIndexed": true }
+        }
+      ]
+    }
+  }
+}
