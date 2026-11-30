@@ -840,6 +840,13 @@ public sealed partial class WindowHeapProbeTests
         Assert.Equal(allocation.Id, window.Site.OperationId);
     }
 
+    [Fact]
+    public async Task Answers_differ_from_slice_2_only_as_named()
+    {
+        foreach (var (name, probe) in Probes)
+            await WindowFieldProbeTests.AssertSlice2DeltaAsync(nameof(WindowHeapProbeTests), name, probe.Probe, probe.Truth, [], []);
+    }
+
     /// <summary>The probe's site-qualified findings differ from the base only by their recorded additions and removals.</summary>
     /// <param name="name">The probe's name.</param>
     [Theory]
