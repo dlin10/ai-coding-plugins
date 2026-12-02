@@ -51,7 +51,9 @@ architecture is SPEC §2.
 Precedence: PRD, then a later ADR, then SPEC, then SCENARIOS. PLAN, QUESTIONS, the issues and
 `docs/runs/` set no behaviour.
 
-SPEC describes the whole first version, phases 0–7, and the code is partway through it. Phase 8 is
+SPEC is a definition: what the whole first version, phases 0–7, is when it is finished. The code is
+partway through it, and how far it has come does not shape SPEC: what is built and what is not, the
+order of the work and what the code does today are no reasons for a sentence of SPEC. Phase 8 is
 the development PRD 8 names, outside the first version; it brings its own changes to PRD and SPEC.
 Where code and SPEC disagree, read PLAN first: a phase or run whose row points at an issue is not
 built yet, and the temporary limits name what is still missing. Report any other divergence to the user with both
@@ -68,7 +70,10 @@ being built. Keep the two apart:
   format, and the phase of a run (Run State, the deadline) is a term of the product. CONTEXT.md
   keeps the same rule: a word and a resolved ambiguity are stated as they stand, not when or where
   they were settled. `build/check-docs.ps1` finds what this rule forbids in both.
-- A behaviour that is not built yet is written in SPEC as it will be, and the gap goes to PLAN's
+- SPEC states a behaviour because the finished version has it, whether or not the code does it yet.
+  A limit the code has today and the finished version will not have is never written in SPEC as
+  behaviour; a limit SPEC states is one the finished version keeps. What SPEC defines and the code
+  does not do yet is a gap, and the gap goes to PLAN's
   temporary limits with the phase or run that lifts it and a link to its issue.
 - Links run one way: the issues, PLAN, QUESTIONS, SCENARIOS and `docs/runs/` cite SPEC; SPEC cites
   none of them.

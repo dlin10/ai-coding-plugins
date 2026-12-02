@@ -212,7 +212,9 @@ static storage, a modeled DI instance, a symbolic parameter or receiver, the clo
 a member, a lambda or a local function creates for the variables it declares that the lambdas and
 local functions inside it capture, or a bounded summary
 region. A struct is never a region of its own: kept in heap storage it is part of its holder's, and a
-boxed struct is the box's region.
+boxed struct is the box's region. A slice is the one exception: what one site cuts
+is a region, which stands for the storage it is cut from, and the field that keeps the slice is
+still a location of its holder.
 _Avoid_: object, instance, allocation (a region may stand for many runtime objects)
 
 **Access path**:
@@ -339,9 +341,12 @@ hit, pair (bare)
 **Bucket**:
 One cell of the candidate index: the accesses of one process scope on one resource, and, apart from
 them, a region's wildcard accesses. Two accesses are compared only when they share a bucket, when one
-of them is in the wildcard bucket of the other's region, or when they lie on the same path of an
+of them is in the wildcard bucket of a region the other's resource lies under, or when they lie on
+the same path of an
 open region and of one of its closed regions; so the number of comparisons is bounded by the
-buckets, never by the square of all accesses.
+buckets, never by the square of all accesses. A field's resource lies under its own region; a
+collection's cells and structure lie under every region through which an access reached the
+collection.
 _Avoid_: partition, group (a group is a report term), region (a region holds many buckets)
 
 **Finding**:
