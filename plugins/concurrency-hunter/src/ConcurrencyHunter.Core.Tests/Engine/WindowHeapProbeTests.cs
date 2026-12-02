@@ -878,14 +878,15 @@ public sealed partial class WindowHeapProbeTests
                                                     Removed.GetValueOrDefault(name) ?? [], Added.GetValueOrDefault(name) ?? []);
     }
 
-    /// <summary>The probe's site-qualified findings are exactly its findings in the window storage base.</summary>
+    /// <summary>The probe's site-qualified findings are exactly its pinned answer in the window storage state, or its findings in the
+    /// base where the state pins none, and the labels allow that answer.</summary>
     /// <param name="name">The probe's name.</param>
     [Theory]
     [MemberData(nameof(Names))]
     public async Task Probe_answers_as_the_storage_base(string name)
     {
         var probe = Probes[name].Probe;
-        WindowStorageBase.AssertAnswersAsTheBase(nameof(WindowHeapProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
+        WindowStorageBase.AssertAnswersAsPinned(nameof(WindowHeapProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
     }
 
     /// <summary>The names of the probes whose marked accesses are pinned.</summary>

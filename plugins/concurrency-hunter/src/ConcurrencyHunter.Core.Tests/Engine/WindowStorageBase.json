@@ -1,6 +1,6 @@
 {
   "Engine": "a8d88e53e12edc4d2811c560c7a932fbe1354b1e",
-  "Format": "Each finding of a probe is '<finding as HostedServiceProbe.Describe writes it> || <resource identity> || <side> | <side>', a side being '<symbol> @ <path>:<start line>:<start column>-<end line>:<end column> (<operation>)', the two sides in ordinal order; a probe's findings are in ordinal order. The probes are analysed as WindowHeapProbeRecord.AnalyzeAsync does. Each label under 'Labels' is keyed by a finding's resource identity, its sites (the third part of the finding) and its rule (the first word): 'Race' is 'real' when both sites access that storage on .NET on the reachable branches of the fixture and one of them writes, 'false' when they do not race there, 'undecided' when the fixture does not decide it; 'Names' lists the resource names the finished version may show that storage under (ADR 0045); 'Why' says what .NET does at the two sites. Every field is required.",
+  "Format": "Each finding of a probe is '<finding as HostedServiceProbe.Describe writes it> || <resource identity> || <side> | <side>', a side being '<symbol> @ <path>:<start line>:<start column>-<end line>:<end column> (<operation>)', the two sides in ordinal order; a probe's findings are in ordinal order. The probes are analysed as WindowHeapProbeRecord.AnalyzeAsync does. Each label under 'Labels' is keyed by a finding's resource identity, its sites (the third part of the finding) and its rule (the first word): 'Race' is 'real' when both sites access that storage on .NET on the reachable branches of the fixture and one of them writes, 'false' when they do not race there, 'undecided' when the fixture does not decide it; 'Storage', given for a real label only, names the storage the two sites race on in the notation of 'Names', as the finished version names it without the depth bound, so that the race is one under whatever identity it is shown (a race is its storage, its sites and its rule); 'Names' lists the resource names the finished version may show that storage under (ADR 0045); 'Why' says what .NET does at the two sites. Every field but 'Storage' is required. This file is a record and does not change: WindowStorageBaseTests pins a checksum of everything in it but the prose of 'Format' and 'Why'. Today's answers and the state of each label are in WindowStorageAnswers.json.",
   "Probes": {
     "MemoryWindowProbeTests": {
       "array-index-and-window-in-one-iteration": [
@@ -512,6 +512,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:49-17:62 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1..3]"
           ],
@@ -534,6 +535,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:53 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -546,6 +548,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -570,6 +573,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -594,6 +598,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:52 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -606,6 +611,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:17:108-17:126 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -630,6 +636,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:51-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -642,6 +649,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:58 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -664,6 +672,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:64 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -708,6 +717,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:17:126-17:144 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -720,6 +730,7 @@
           "Sites": "Registry.Fill() @ Case.cs:19:23-19:42 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -732,6 +743,7 @@
           "Sites": "Registry.Set() @ Case.cs:21:22-21:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:20:50-20:68 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -744,6 +756,7 @@
           "Sites": "Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:18:50-18:68 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -756,6 +769,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:58-17:76 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -768,6 +782,7 @@
           "Sites": "Registry.Fill() @ Case.cs:18:52-18:70 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -780,6 +795,7 @@
           "Sites": "Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(int[]) @ Case.cs:18:70-18:88 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -792,6 +808,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:65 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -804,6 +821,7 @@
           "Sites": "Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "Value",
           "Names": [
             "Value"
           ],
@@ -826,6 +844,7 @@
           "Sites": "Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "Value",
           "Names": [
             "Value"
           ],
@@ -848,6 +867,7 @@
           "Sites": "Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "Value",
           "Names": [
             "Value"
           ],
@@ -870,6 +890,7 @@
           "Sites": "Registry.Get() @ Case.cs:17:21-17:66 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -892,6 +913,7 @@
           "Sites": "Registry.Get() @ Case.cs:17:76-17:90 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -904,6 +926,7 @@
           "Sites": "Registry.Fill() @ Case.cs:19:23-19:57 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[3]",
           "Names": [
             "_cells.[3]"
           ],
@@ -916,6 +939,7 @@
           "Sites": "Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -928,6 +952,7 @@
           "Sites": "Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Fill(int) @ Case.cs:17:32-17:69 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -940,6 +965,7 @@
           "Sites": "Registry.A() @ Case.cs:17:20-17:53 (Write) | Registry.B() @ Case.cs:18:20-18:53 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -952,6 +978,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:23-17:57 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -964,6 +991,7 @@
           "Sites": "Registry.Fill() @ Case.cs:19:23-19:60 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[0..2]"
           ],
@@ -976,6 +1004,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:61-17:72 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -988,6 +1017,7 @@
           "Sites": "Registry.Get() @ Case.cs:17:21-17:50 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1000,6 +1030,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:17:104-17:117 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -1012,6 +1043,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:18:96-18:109 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1024,6 +1056,7 @@
           "Sites": "Registry.Get() @ Case.cs:17:22-17:27 (Read) | Registry.Set() @ Case.cs:18:22-18:34 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_text",
           "Names": [
             "_text"
           ],
@@ -1036,6 +1069,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:47-17:84 (Write) | Registry.Fill() @ Case.cs:17:47-17:84 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[?]"
           ],
@@ -1060,6 +1094,7 @@
           "Sites": "Registry.Fill(int) @ Case.cs:17:121-17:139 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -1072,6 +1107,7 @@
           "Sites": "Registry.Fill() @ Case.cs:17:49-17:82 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[0..2]"
           ],
@@ -1138,6 +1174,7 @@
           "Sites": "Registry.Set() @ Case.cs:38:25-38:57 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:39:48-39:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "*"
           ],
@@ -1150,6 +1187,7 @@
           "Sites": "Registry.Set() @ Case.cs:25:25-25:38 (Write) | Writer.Write(int[], int) @ Case.cs:19:38-19:46 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]",
             "_array.[0]"
@@ -1183,6 +1221,7 @@
           "Sites": "Registry.Set() @ Case.cs:32:25-32:57 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:33:48-33:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_deep.N.N.N.N.N.N.N.Cells.[0]",
           "Names": [
             "*"
           ],
@@ -1195,6 +1234,7 @@
           "Sites": "Registry.Set() @ Case.cs:27:25-27:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:28:48-28:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_either.[0]",
           "Names": [
             "_either.[0]"
           ],
@@ -1207,6 +1247,7 @@
           "Sites": "Registry.Set() @ Case.cs:25:25-25:38 (Write) | Writer.Write(Memory<int>, int) @ Case.cs:19:44-19:57 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1219,6 +1260,7 @@
           "Sites": "Registry.Set() @ Case.cs:25:25-25:44 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:26:48-26:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "Cells.[0]",
           "Names": [
             "Cells.[0]"
           ],
@@ -1231,6 +1273,7 @@
           "Sites": "Registry.Set() @ Case.cs:22:25-22:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1241,6 +1284,7 @@
           "Sites": "Registry.Set() @ Case.cs:22:40-22:53 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -1253,6 +1297,7 @@
           "Sites": "Registry.Bump(Memory<int>, int) @ Case.cs:24:5-25:33 (ReadModifyWrite) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1002",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1265,6 +1310,7 @@
           "Sites": "Registry.Set() @ Case.cs:21:25-21:47 (Write) | Registry.Touch(Memory<Counter>, int) @ Case.cs:22:52-22:71 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_counters.Count.[0]",
           "Names": [
             "_counters.Count.[0]"
           ],
@@ -1297,6 +1343,7 @@
           "Sites": "Registry.Set() @ Case.cs:28:25-28:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:29:48-29:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "*"
           ],
@@ -1339,6 +1386,7 @@
           "Sites": "Registry.Fill() @ Case.cs:37:49-37:68 (Write) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "*"
           ],
@@ -1351,6 +1399,7 @@
           "Sites": "Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:55 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_deep.N.N.N.N.N.N.Cells.[0]",
           "Names": [
             "_deep.N.N.N.N.N.N.Cells.[0]"
           ],
@@ -1383,6 +1432,7 @@
           "Sites": "Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:57 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_deep.N.N.N.N.N.N.N.Cells.[0]",
           "Names": [
             "*"
           ],
@@ -1395,6 +1445,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1407,6 +1458,7 @@
           "Sites": "Registry.Fill() @ Case.cs:22:1-22:6 (Write) | Registry.Set() @ Case.cs:23:40-23:53 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -1417,6 +1469,7 @@
           "Sites": "Registry.Fill() @ Case.cs:22:1-22:6 (Write) | Registry.Set() @ Case.cs:23:25-23:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1429,6 +1482,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1441,6 +1495,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:52 (UnknownEffect) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1453,6 +1508,7 @@
           "Sites": "Registry.Fill() @ Case.cs:26:26-26:45 (Write) | Registry.Set() @ Case.cs:27:25-27:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_either.[0]",
           "Names": [
             "_either.[0]"
           ],
@@ -1465,6 +1521,7 @@
           "Sites": "Registry.Set() @ Case.cs:22:25-22:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1477,6 +1534,7 @@
           "Sites": "Registry.Peek(int) @ Case.cs:22:34-22:35 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1489,6 +1547,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:54 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -1501,6 +1560,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1513,6 +1573,7 @@
           "Sites": "Registry.Fill() @ Case.cs:25:26-25:45 (Write) | Registry.Set() @ Case.cs:26:25-26:42 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_box.Cells.[0]",
           "Names": [
             "_box.Cells.[0]"
           ],
@@ -1525,6 +1586,7 @@
           "Sites": "Registry.Fill() @ Case.cs:24:26-24:45 (Write) | Registry.Set() @ Case.cs:25:25-25:44 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "Cells.[0]",
           "Names": [
             "Cells.[0]"
           ],
@@ -1537,6 +1599,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1547,6 +1610,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:40-22:53 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -1559,6 +1623,7 @@
           "Sites": "Registry.Fill() @ Case.cs:19:26-19:45 (Write) | Registry.Set() @ Case.cs:20:25-20:44 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_window.[0]",
           "Names": [
             "_window.[0]"
           ],
@@ -1571,6 +1636,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-22:35 (ReadModifyWrite) | Registry.Set() @ Case.cs:23:25-23:38 (Write)",
           "Rule": "DCA1002",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1595,6 +1661,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:44-21:59 (Read) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[1]",
           "Names": [
             "_cells.[1]"
           ],
@@ -1607,6 +1674,7 @@
           "Sites": "Registry.Put(int) @ Case.cs:23:35-23:40 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1619,6 +1687,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:62-21:67 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1631,6 +1700,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:59-21:64 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1643,6 +1713,7 @@
           "Sites": "Registry.Fill() @ Case.cs:20:89-20:90 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1655,6 +1726,7 @@
           "Sites": "Registry.Fill() @ Case.cs:20:70-20:71 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1679,6 +1751,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-21:35 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1691,6 +1764,7 @@
           "Sites": "Registry.Fill() @ Case.cs:19:26-19:44 (Write) | Registry.Set() @ Case.cs:20:25-20:37 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "Cells.[0]",
           "Names": [
             "Cells.[0]"
           ],
@@ -1703,6 +1777,7 @@
           "Sites": "Registry.Fill() @ Case.cs:20:26-20:51 (Write) | Registry.Set() @ Case.cs:21:25-21:47 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_counters.Count.[0]",
           "Names": [
             "_counters.Count.[0]"
           ],
@@ -1715,6 +1790,7 @@
           "Sites": "Registry.Fill() @ Case.cs:20:26-20:51 (Write) | Registry.Set() @ Case.cs:21:25-21:47 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_counters.Count.[0]",
           "Names": [
             "_counters.Count.[0]"
           ],
@@ -1727,6 +1803,7 @@
           "Sites": "Registry.Fill() @ Case.cs:27:26-27:62 (Write) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1759,6 +1836,7 @@
           "Sites": "Registry.Fill() @ Case.cs:27:26-27:64 (Write) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "*"
           ],
@@ -1771,6 +1849,7 @@
           "Sites": "Registry.Fill() @ Case.cs:24:26-24:40 (Write) | Registry.Set() @ Case.cs:25:25-25:39 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_a.[0]",
           "Names": [
             "_a.[0]",
             "_b.[0]"
@@ -1784,6 +1863,7 @@
           "Sites": "Registry.Fill() @ Case.cs:21:26-22:29 (ReadModifyWrite) | Registry.Set() @ Case.cs:23:25-23:38 (Write)",
           "Rule": "DCA1002",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1798,6 +1878,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:71 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_boxed.[0]",
           "Names": [
             "_boxed.[0]"
           ],
@@ -1810,6 +1891,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:82 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_boxed.[0]",
           "Names": [
             "_boxed.[0]"
           ],
@@ -1822,6 +1904,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:77 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1846,6 +1929,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:83 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1870,6 +1954,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1906,6 +1991,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:99 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1918,6 +2004,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:86 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1930,6 +2017,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:76 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1954,6 +2042,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:82 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1966,6 +2055,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1978,6 +2068,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -1990,6 +2081,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[3]",
           "Names": [
             "_cells.[3]"
           ],
@@ -2002,6 +2094,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2014,6 +2107,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:24 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2062,6 +2156,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:24 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -2074,6 +2169,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2086,6 +2182,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -2098,6 +2195,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:50-21:94 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_bytes.[0]",
           "Names": [
             "_bytes.[0]"
           ],
@@ -2122,6 +2220,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:21:50-21:87 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_bytes.[0]",
           "Names": [
             "_bytes.[0]"
           ],
@@ -2146,6 +2245,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:57 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2194,6 +2294,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:57 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2206,6 +2307,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2218,6 +2320,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2230,6 +2333,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -2242,6 +2346,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -2254,6 +2359,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:58 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2266,6 +2372,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:58 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_other.[0]",
           "Names": [
             "_other.[0]"
           ],
@@ -2290,6 +2397,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:52 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2302,6 +2410,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:52 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2314,6 +2423,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:23:40-23:59 (Write) | Registry.Set() @ Case.cs:24:22-24:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2326,6 +2436,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:23:40-23:59 (Write) | Registry.Set() @ Case.cs:24:22-24:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2338,6 +2449,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:22:44-22:49 (Read) | Registry.Set() @ Case.cs:23:22-23:36 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_text",
           "Names": [
             "_text"
           ],
@@ -2350,6 +2462,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:26-24:39 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2386,6 +2499,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:26-24:39 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],
@@ -2398,6 +2512,7 @@
           "Sites": "Registry.Fill(bool) @ Case.cs:24:30-24:39 (Read) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
           "Rule": "DCA1001",
           "Race": "real",
+          "Storage": "_cells.[0]",
           "Names": [
             "_cells.[0]"
           ],

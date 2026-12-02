@@ -416,14 +416,15 @@ public sealed class MemoryWindowProbeTests
     /// <summary>Findings added by the change, with their dispositions.</summary>
     private static readonly Dictionary<string, FindingDelta[]> Added = new(StringComparer.Ordinal);
 
-    /// <summary>The probe's site-qualified findings are exactly its findings in the window storage base.</summary>
+    /// <summary>The probe's site-qualified findings are exactly its pinned answer in the window storage state, or its findings in the
+    /// base where the state pins none, and the labels allow that answer.</summary>
     /// <param name="name">The probe's name.</param>
     [Theory]
     [MemberData(nameof(Names))]
     public async Task Probe_answers_as_the_storage_base(string name)
     {
         var probe = Probes[name].Probe;
-        WindowStorageBase.AssertAnswersAsTheBase(nameof(MemoryWindowProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
+        WindowStorageBase.AssertAnswersAsPinned(nameof(MemoryWindowProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
     }
 
     /// <summary>The probe of the given name.</summary>

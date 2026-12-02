@@ -14987,9 +14987,54 @@ ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_value_points_as_
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_value_points_as_its_form_calls_for(form: "string-as-memory")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_value_points_as_its_form_calls_for(form: "string-as-span")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_without_its_method_id_points_as_today	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: " issue 593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "#593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue  593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue 0")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue 0593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue 593 ")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue 593, issue 594")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "Issue 593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue 593\n")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issue")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "issues 593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "TD-0034")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "td-034")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_not_written_exactly_is_refused(cause: "TD-34")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_written_exactly_is_accepted(cause: "issue 1")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_written_exactly_is_accepted(cause: "issue 593")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_cause_written_exactly_is_accepted(cause: "TD-034")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_prose_or_layout_keeps_the_checksum	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "engine")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "finding")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "identity")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "names")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "order")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "race")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "rule")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "sites")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_change_of_the_record_changes_its_checksum(edit: "storage")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_constructor_unknown_effect_may_give_way_to_a_pair_through_the_window	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_constructor_unknown_effect_may_go_alone(probe: "memory-constructor-window-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_constructor_unknown_effect_may_go_alone(probe: "memory-constructor-window")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_constructor_unknown_effect_may_go_alone(probe: "memory-constructors-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_constructor_unknown_effect_may_go_alone(probe: "read-only-memory-constructor")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_false_finding_may_go_and_a_real_one_may_not	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_false_finding_needs_its_cause	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_false_finding_that_came_and_went_takes_its_label_away	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_finished_name_drops_the_interim_name	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_label_of_no_finding_is_refused	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_label_without_its_race_does_not_load	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_lost_update_of_two_plain_writes_is_refused	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_miss_counts_for_its_race_under_another_identity	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_miss_names_its_issue	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_missed_race_takes_its_race_in_the_code	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_new_real_pair_may_show_an_interim_name	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_pair_under_both_of_its_names_is_refused	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_probe_named_twice_does_not_load	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_may_come_under_another_identity	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_named_exactly_loads(name: "false", race: "False")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_named_exactly_loads(name: "real", race: "Real")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_named_exactly_loads(name: "undecided", race: "Undecided")	Passed
@@ -15008,9 +15053,36 @@ ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exac
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "17")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "null")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "true")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_second_finding_of_one_pair_is_refused_whatever_its_storage(storage: "_a.[0] ")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_second_finding_of_one_pair_is_refused_whatever_its_storage(storage: "_a.[0]")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_second_finding_of_one_pair_is_refused_whatever_its_storage(storage: "_b.[0]")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_state_with_an_unknown_or_missing_property_does_not_load	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_accepted_loss_does_not_move_to_another_race	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_exact_cell_takes_the_place_of_a_range_in_one_race(probe: "array-index-and-window-in-one-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_exact_cell_takes_the_place_of_a_range_in_one_race(probe: "span-index-inside-the-window")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_exact_cell_takes_the_place_of_a_range_in_one_race(probe: "window-index-moving-with-the-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_exact_cell_takes_the_place_of_a_range_in_one_race(probe: "windows-at-two-starts-in-one-iteration")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_extra_copy_of_a_finding_fails_the_base	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Base_records_every_probe_of_the_three_families	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Every_finding_of_the_base_has_one_label	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Labels_and_notes_keep_their_shape	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Removed_findings_are_listed	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Swapped_names_of_two_arrays_are_refused	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_record_answers_to_its_pinned_checksum	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "AtomicWrite", second: "Write", rule: null)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "CompoundOperation", second: "Write", rule: null)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "Read", second: "Read", rule: null)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "Read", second: "ReadModifyWrite", rule: "DCA1001")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "Read", second: "Write", rule: "DCA1001")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "ReadModifyWrite", second: "ReadModifyWrite", rule: "DCA1002")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "ReadModifyWrite", second: "UnknownEffect", rule: "DCA1002")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "ReadModifyWrite", second: "Write", rule: "DCA1002")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "UnknownEffect", second: "Read", rule: "DCA1001")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "UnknownEffect", second: "UnknownEffect", rule: "DCA1001")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "Write", second: "ReadModifyWrite", rule: "DCA1002")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_rule_is_the_one_the_operations_call_for(first: "Write", second: "Write", rule: "DCA1001")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_state_holds_only_answers_that_differ_in_order_of_recorded_probes	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.The_stored_state_passes_the_judging	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Every_input_has_its_truth_and_every_difference_its_issue	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "disjoint-twin", order: FirstWorkerFirst)	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "disjoint-twin", order: Natural)	Passed
