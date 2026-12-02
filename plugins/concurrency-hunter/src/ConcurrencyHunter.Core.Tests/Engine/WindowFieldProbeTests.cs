@@ -260,6 +260,16 @@ public sealed partial class WindowFieldProbeTests
                                       Removed.GetValueOrDefault(name) ?? [], Added.GetValueOrDefault(name) ?? []);
     }
 
+    /// <summary>The probe's site-qualified findings are exactly its findings in the window storage base.</summary>
+    /// <param name="name">The probe's name.</param>
+    [Theory]
+    [MemberData(nameof(Names))]
+    public async Task Probe_answers_as_the_storage_base(string name)
+    {
+        var probe = Probes[name].Probe;
+        WindowStorageBase.AssertAnswersAsTheBase(nameof(WindowFieldProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
+    }
+
     [Fact]
     public async Task Every_difference_names_a_probe_and_differs_from_its_truth()
     {
@@ -398,6 +408,9 @@ public sealed partial class WindowFieldProbeTests
     internal static async Task AssertSlice2DeltaAsync(string section, string name, HostedServiceProbe probe, string[] truth,
                                                       FindingDelta[] removed, FindingDelta[] added)
     {
+        if (WindowHeapProbeRecord.LeftOutOfHistory(section, name, Slice2Answers.Value[section][name], removed, added))
+            return;
+
         var result = await WindowHeapProbeRecord.AnalyzeAsync(probe);
         var actual = WindowHeapProbeRecord.SiteFindings(result, WindowHeapProbeRecord.Markers(probe));
         var before = Slice2Answers.Value[section][name];

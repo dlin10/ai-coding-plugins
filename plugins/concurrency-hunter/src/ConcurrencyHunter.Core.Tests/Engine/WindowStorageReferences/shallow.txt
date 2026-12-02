@@ -1,0 +1,116 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System.Collections.Generic;
+using System.Linq;
+public sealed class Box { public int Value; }
+public sealed class Tally { public int Value; }
+public struct D1 { public D2 N; }
+public struct D2 { public D3 N; }
+public struct D3 { public D4 N; }
+public struct D4 { public D5 N; }
+public struct D5 { public D6 N; }
+public struct D6 { public D7 N; }
+public struct D7 { public D8 N; public int[] Cells; public Memory<int> Window; }
+public struct D8 { public int[] Cells; public Memory<int> Window; }
+public sealed class Store
+{
+    public int Choice = (int)((uint)Environment.TickCount % 3u);
+    public readonly int[] First = new int[4];
+    public readonly int[] Second = new int[4];
+    public readonly int[] Third = new int[4];
+    public int PeekFirst0() => First[0];
+    public int PeekFirst1() => First[1];
+    public int PeekFirst2() => First[2];
+    public int PeekFirst3() => First[3];
+    public int PeekSecond0() => Second[0];
+    public int PeekSecond1() => Second[1];
+    public int PeekSecond2() => Second[2];
+    public int PeekSecond3() => Second[3];
+    public int PeekThird0() => Third[0];
+    public int PeekThird1() => Third[1];
+    public int PeekThird2() => Third[2];
+    public int PeekThird3() => Third[3];
+}
+public sealed class Registry
+{
+    private readonly int[] _first;
+    private readonly int[] _second;
+    private readonly int[] _third;
+    private Memory<int> _window;
+    public Registry(Store store)
+    {
+        _first = store.First;
+        _second = store.Second;
+        _third = store.Third;
+        if (store.Choice == 0)
+            _window = store.First.AsMemory(1, 2);
+        else if (store.Choice == 1)
+            _window = store.First.AsMemory(2, 2);
+        else
+            _window = store.Second.AsMemory(0, 2);
+    }
+    public void Fill(int index)
+    {
+        _ = _first[0];
+        _ = _first[1];
+        _ = _first[2];
+        _ = _first[3];
+        _ = _second[0];
+        _ = _second[1];
+        _ = _second[2];
+        _ = _second[3];
+        _ = _third[0];
+        _ = _third[1];
+        _ = _third[2];
+        _ = _third[3];
+        if (index == 0)
+            _window.Span[index] = 2;
+    }
+}
+public sealed class FirstWorker : BackgroundService
+{
+    private readonly Registry _registry;
+    public FirstWorker(Registry service) => _registry = service;
+    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        _registry.Fill(Environment.TickCount & 1);
+        return Task.CompletedTask;
+    }
+}
+public sealed class SecondWorker : BackgroundService
+{
+    private readonly Store _store;
+    public SecondWorker(Store service) => _store = service;
+    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        _ = _store.PeekFirst0();
+        _ = _store.PeekFirst1();
+        _ = _store.PeekFirst2();
+        _ = _store.PeekFirst3();
+        _ = _store.PeekSecond0();
+        _ = _store.PeekSecond1();
+        _ = _store.PeekSecond2();
+        _ = _store.PeekSecond3();
+        _ = _store.PeekThird0();
+        _ = _store.PeekThird1();
+        _ = _store.PeekThird2();
+        _ = _store.PeekThird3();
+        return Task.CompletedTask;
+    }
+}
+public static class Startup
+{
+    public static void Configure(IServiceCollection services, IEndpointRouteBuilder app)
+    {
+        services.AddControllers();
+        app.MapControllers();
+         services.AddSingleton<Store>(); services.AddSingleton<Registry>(); services.AddHostedService<FirstWorker>(); services.AddHostedService<SecondWorker>();
+    }
+}

@@ -1,0 +1,67 @@
+{
+  "instance-control": {
+    "Written": [ "Cells[0]" ],
+    "Racing": [ "Store.Peek" ],
+    "Evidence": "Run on .NET in issue 494's check (scratch issue494-20261201-222632, runtime.json, write_index 0): the write through _deep.N.N.N.N.N.N.N.Cells reaches the same object as Store.Cells, and Peek reads 2 after it."
+  },
+  "instance-neighbor": {
+    "Written": [ "Cells[1]" ],
+    "Racing": [],
+    "Evidence": "Run on .NET in issue 494's check (scratch issue494-20261201-222632, runtime.json, write_index 1): the write reaches Cells[1] of the same object, and Peek still reads 0 from Cells[0]."
+  },
+  "disjoint-twin": {
+    "Written": [ "Cells[1]" ],
+    "Racing": [],
+    "Evidence": "The static twin of instance-neighbor (scratch issue494-20261201-222632): the write reaches Store.Cells[1] and Peek reads Store.Cells[0]; two cells of an array at different indices are different storage locations (C# specification, arrays). Not run on .NET apart from instance-neighbor."
+  },
+  "partial-0": {
+    "Written": [ "First[0]", "Second[0]" ],
+    "Racing": [ "Registry.PeekLocalSecond0", "Store.PeekFirst0", "Store.PeekSecond0" ],
+    "Evidence": "Run on .NET (scratch window-slices-20261201-230800, runtime.json, fixture partial-0). Registry._second is Store.Second."
+  },
+  "shift-0": {
+    "Written": [ "First[1]", "Second[2]" ],
+    "Racing": [ "Store.PeekFirst1", "Store.PeekSecond2" ],
+    "Evidence": "Run on .NET (scratch window-slices-20261201-230800, runtime.json, fixture shift-0)."
+  },
+  "shift-1": {
+    "Written": [ "First[2]", "Second[3]" ],
+    "Racing": [ "Store.PeekFirst2", "Store.PeekSecond3" ],
+    "Evidence": "Run on .NET (scratch window-slices-20261201-230800, runtime.json, fixture shift-1)."
+  },
+  "shift-i": {
+    "Written": [ "First[1]", "First[2]", "Second[2]", "Second[3]" ],
+    "Racing": [ "Store.PeekFirst1", "Store.PeekFirst2", "Store.PeekSecond2", "Store.PeekSecond3" ],
+    "Evidence": "Run on .NET (scratch window-slices-20261201-230800, runtime.json, fixture shift-i)."
+  },
+  "two-arrays-index-zero": {
+    "Written": [ "First[0]", "Second[0]" ],
+    "Racing": [ "Store.PeekFirst0", "Store.PeekSecond0" ],
+    "Evidence": "Run on .NET (scratch window-choice-20261201-225953, runtime.json, fixture two-arrays-index-zero)."
+  },
+  "one-array-unknown-index": {
+    "Written": [ "First[0]", "First[1]", "First[2]", "First[3]" ],
+    "Racing": [ "Store.PeekFirst0", "Store.PeekFirst1" ],
+    "Evidence": "Run on .NET (scratch window-choice-20261201-225953, runtime.json, fixture one-array-unknown-index) for the cells its readers read, First[0] and First[1]; Fill(Environment.TickCount & 3) through a window over the whole four-cell array also writes First[2] and First[3], which Codex's review ran on .NET and no reader reads."
+  },
+  "two-arrays-unknown-index": {
+    "Written": [ "First[0]", "First[1]", "First[2]", "First[3]", "Second[0]", "Second[1]", "Second[2]", "Second[3]" ],
+    "Racing": [ "Store.PeekFirst0", "Store.PeekFirst1", "Store.PeekSecond0", "Store.PeekSecond1" ],
+    "Evidence": "Run on .NET (scratch window-choice-20261201-225953, runtime.json, fixture two-arrays-unknown-index) for the cells its readers read; Fill(Environment.TickCount & 3) through a window over the whole four-cell array also writes cells 2 and 3 of the chosen array, which Codex's review ran on .NET and no reader reads."
+  },
+  "memory": {
+    "Written": [ "First[1]", "First[2]", "Second[0]" ],
+    "Racing": [ "Store.PeekFirst1", "Store.PeekFirst2", "Store.PeekSecond0" ],
+    "Evidence": "Run on .NET over every Choice and index (scratch memory-contract-20261201-234401, concrete.json, the readers whose value changed)."
+  },
+  "shallow": {
+    "Written": [ "First[1]", "First[2]", "Second[0]" ],
+    "Racing": [ "Store.PeekFirst1", "Store.PeekFirst2", "Store.PeekSecond0" ],
+    "Evidence": "Run on .NET over every Choice and index (scratch window-review2-check, shallow-native.json, the readers whose value changed)."
+  },
+  "mixed-channel": {
+    "Written": [ "First[0]", "First[1]" ],
+    "Racing": [ "Store.PeekFirst0", "Store.PeekFirst1" ],
+    "Evidence": "Run on .NET over every Choice and index (scratch window-review2-check, mixed-channel-native.json, the readers whose value changed)."
+  }
+}

@@ -20,7 +20,6 @@ internal static class WindowHeapProbeRecord
     private const string NO_RACE = "NO_RACE: ";
     private const string REPLACED_BY = "REPLACED_BY: ";
     private const string TRUTH = "TRUTH";
-    private const string UNWRITTEN_CONDITION = "UNWRITTEN_CONDITION";
 
     internal const string MERGED_OFFSETS = "MERGED_OFFSETS";
     internal const string UNMODELLED_CALL = "UNMODELLED_CALL";
@@ -47,10 +46,18 @@ internal static class WindowHeapProbeRecord
     }
 
     internal static string[] SiteFindings(AnalysisResult result, IReadOnlyList<Marker> markers) =>
-        HostedServiceProbe.Canonical(result.Findings.Select(finding =>
-            HostedServiceProbe.Describe([finding], markers, false)[0] + FINDING_PART_SEPARATOR +
-            finding.Resource.Identity + FINDING_PART_SEPARATOR +
-            string.Join(SIDE_SEPARATOR, new[] { Site(finding.AccessA), Site(finding.AccessB) }.Order(StringComparer.Ordinal))));
+        HostedServiceProbe.Canonical(SiteFindingList(result, markers));
+
+    /// <summary>The site-qualified findings of an analysis in ordinal order, each as often as the analysis gives it.</summary>
+    /// <param name="result">The analysis.</param>
+    /// <param name="markers">The probe's markers.</param>
+    internal static string[] SiteFindingList(AnalysisResult result, IReadOnlyList<Marker> markers) =>
+        result.Findings.Select(finding =>
+                  HostedServiceProbe.Describe([finding], markers, false)[0] + FINDING_PART_SEPARATOR +
+                  finding.Resource.Identity + FINDING_PART_SEPARATOR +
+                  string.Join(SIDE_SEPARATOR, new[] { Site(finding.AccessA), Site(finding.AccessB) }.Order(StringComparer.Ordinal)))
+              .Order(StringComparer.Ordinal)
+              .ToArray();
 
     private static string Site(Access access)
     {
@@ -66,22 +73,16 @@ internal static class WindowHeapProbeRecord
     internal static async Task AssertDeltaAsync(string section, string name, HostedServiceProbe probe, string[] truth,
                                                 FindingDelta[] removed, FindingDelta[] added)
     {
+        if (LeftOutOfHistory(section, name, BaseFindings(section, name), removed, added))
+            return;
+
         var actual = SiteFindings(await AnalyzeAsync(probe), Markers(probe));
         var before = BaseFindings(section, name);
         Assert.Equal(removed.Select(entry => entry.Finding).Order(StringComparer.Ordinal), before.Except(actual, StringComparer.Ordinal));
         Assert.Equal(added.Select(entry => entry.Finding).Order(StringComparer.Ordinal), actual.Except(before, StringComparer.Ordinal));
 
-        var unwrittenCondition = section == nameof(MemoryWindowProbeTests) && name is
-            "memory-constructors-merged" or "span-slices-merged" or "memory-constructors-of-two-arrays-merged" or
-            "span-slices-of-two-arrays-merged" or "span-index-inside-the-window" or "slice-start-from-a-field";
         foreach (var entry in added)
         {
-            if (unwrittenCondition)
-            {
-                Assert.Equal(UNWRITTEN_CONDITION, entry.Disposition);
-                continue;
-            }
-
             Assert.Contains(entry.Disposition, new[] { TRUTH, MERGED_OFFSETS, UNMODELLED_CALL, FIELD_NAME });
             if (entry.Disposition == TRUTH)
                 Assert.Contains(RenderedFinding(entry.Finding), truth);
@@ -100,6 +101,25 @@ internal static class WindowHeapProbeRecord
             Assert.Contains(added, candidate => candidate.Finding == replacement);
             Assert.Equal(ResourceAndMembers(entry.Finding), ResourceAndMembers(replacement));
         }
+    }
+
+    /// <summary>Whether a probe is left out of the comparison with a historical base because issue 581 changed its fixture after
+    /// that base was recorded (<see cref="MemoryWindowProbeTests.ChangedFixtures"/>); such a probe names no change against the
+    /// base, and the base still records the answer it gave to the fixture as it was.</summary>
+    /// <param name="section">The class that owns the probe.</param>
+    /// <param name="name">The probe's name in that class.</param>
+    /// <param name="history">The findings the historical base records for the probe.</param>
+    /// <param name="removed">The removals the caller names against that base.</param>
+    /// <param name="added">The additions the caller names against that base.</param>
+    internal static bool LeftOutOfHistory(string section, string name, string[] history, FindingDelta[] removed, FindingDelta[] added)
+    {
+        if (section != nameof(MemoryWindowProbeTests) || !MemoryWindowProbeTests.ChangedFixtures.Contains(name))
+            return false;
+
+        Assert.NotNull(history);
+        Assert.Empty(removed);
+        Assert.Empty(added);
+        return true;
     }
 
     private static string[] ResourceAndMembers(string finding)
@@ -856,6 +876,16 @@ public sealed partial class WindowHeapProbeTests
         var (probe, truth) = Probes[name];
         return WindowHeapProbeRecord.AssertDeltaAsync(nameof(WindowHeapProbeTests), name, probe, truth,
                                                     Removed.GetValueOrDefault(name) ?? [], Added.GetValueOrDefault(name) ?? []);
+    }
+
+    /// <summary>The probe's site-qualified findings are exactly its findings in the window storage base.</summary>
+    /// <param name="name">The probe's name.</param>
+    [Theory]
+    [MemberData(nameof(Names))]
+    public async Task Probe_answers_as_the_storage_base(string name)
+    {
+        var probe = Probes[name].Probe;
+        WindowStorageBase.AssertAnswersAsTheBase(nameof(WindowHeapProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
     }
 
     /// <summary>The names of the probes whose marked accesses are pinned.</summary>

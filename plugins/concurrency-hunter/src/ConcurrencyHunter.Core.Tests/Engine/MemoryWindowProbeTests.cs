@@ -27,6 +27,22 @@ public sealed class MemoryWindowProbeTests
     /// <summary>An array of two objects, filled in the constructor: an initializer would give the heap no region for them.</summary>
     private const string BOXES = "private readonly Box[] _boxes = new Box[2];\npublic Registry() { _boxes[0] = new Box(); _boxes[1] = new Box(); }\n";
 
+    /// <summary>The first hosted service's call of a <c>Fill(bool choose)</c>, with a choice that differs between runs, so that both
+    /// arms of the fixture's conditional window run.</summary>
+    private const string CHOOSE = "_registry.Fill(Environment.TickCount % 2 == 0);";
+
+    /// <summary>The ten probes whose fixture issue 581 changed after the historical bases were recorded: a field nobody wrote chose
+    /// the window or its index, so one arm or one value never ran. Their answers on the engines of those bases are not recorded for
+    /// the changed fixture, so they are left out of the comparison with WindowHeapProbeBase.json and WindowFieldSlice2Answers.json,
+    /// which stay as they were recorded.</summary>
+    internal static readonly HashSet<string> ChangedFixtures = new(StringComparer.Ordinal)
+    {
+        "memory-constructors-merged", "span-slices-merged", "memory-constructors-of-two-arrays-merged",
+        "span-slices-of-two-arrays-merged", "span-index-inside-the-window", "slice-start-from-a-field",
+        "conversion-and-as-memory-merged", "windows-of-two-lengths-merged", "windows-of-two-lengths-in-the-iteration",
+        "span-index-outside-the-window"
+    };
+
     /// <summary>Each probe by name, with the findings run time calls for, as <see cref="HostedServiceProbe.Describe"/> writes them.</summary>
     private static readonly Dictionary<string, (HostedServiceProbe Probe, string[] Truth)> Probes = new(StringComparer.Ordinal)
     {
@@ -73,12 +89,14 @@ public sealed class MemoryWindowProbeTests
                                                                 """, "_registry.Fill();", "_registry.Set();"), []),
         ["span-index-inside-the-window"] = (Registry(CELLS + """
                                                            public int Index;
+                                                           public Registry() => Index = Environment.TickCount & 1;
                                                            public void Fill() => _cells.AsMemory(0, 2).Span[Index] = 1;
                                                            public void Set() => _cells[1] = 2;
                                                            """, "_registry.Fill();", "_registry.Set();"),
                                             ["DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Set"]),
         ["span-index-outside-the-window"] = (Registry(CELLS + """
                                                             public int Index;
+                                                            public Registry() => Index = Environment.TickCount & 1;
                                                             public void Fill() => _cells.AsMemory(0, 2).Span[Index] = 1;
                                                             public void Set() => _cells[3] = 2;
                                                             """, "_registry.Fill();", "_registry.Set();"), []),
@@ -190,41 +208,37 @@ public sealed class MemoryWindowProbeTests
                                                            """, "_registry.Fill(0);", "_registry.Fill(2);"), []),
         ["slice-start-from-a-field"] = (Registry(CELLS + """
                                                        public int Start;
+                                                       public Registry() => Start = Environment.TickCount & 3;
                                                        public void Fill() => _cells.AsMemory(Start).Span[0] = 1;
                                                        public void Set() => _cells[3] = 2;
                                                        """, "_registry.Fill();", "_registry.Set();"),
                                         ["DCA1001 unprotected _cells.[3]: Write Registry.Fill | Write Registry.Set"]),
         ["memory-constructors-merged"] = (Registry(CELLS + """
-                                                         public bool Choose;
-                                                         public void Fill() { Memory<int> window = Choose ? new Memory<int>(_cells, 1, 2) : new Memory<int>(_cells, 2, 2); window.Span[0] = 1; }
+                                                         public void Fill(bool choose) { Memory<int> window = choose ? new Memory<int>(_cells, 1, 2) : new Memory<int>(_cells, 2, 2); window.Span[0] = 1; }
                                                          public void Set() => _cells[1] = 2;
-                                                         """, "_registry.Fill();", "_registry.Set();"),
+                                                         """, CHOOSE, "_registry.Set();"),
                                           ["DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set"]),
         ["conversion-and-as-memory-merged"] = (Registry(CELLS + """
-                                                              public bool Choose;
-                                                              public void Fill() { Memory<int> window = Choose ? (Memory<int>)_cells : _cells.AsMemory(1, 2); window.Span[0] = 1; }
+                                                              public void Fill(bool choose) { Memory<int> window = choose ? (Memory<int>)_cells : _cells.AsMemory(1, 2); window.Span[0] = 1; }
                                                               public void Set() => _cells[1] = 2;
-                                                              """, "_registry.Fill();", "_registry.Set();"),
+                                                              """, CHOOSE, "_registry.Set();"),
                                                ["DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set"]),
         ["span-slices-merged"] = (Registry(CELLS + """
-                                                 public bool Choose;
-                                                 public void Fill() { Span<int> window = Choose ? _cells.AsSpan(1, 2) : _cells.AsSpan(2, 2); window[0] = 1; }
+                                                 public void Fill(bool choose) { Span<int> window = choose ? _cells.AsSpan(1, 2) : _cells.AsSpan(2, 2); window[0] = 1; }
                                                  public void Set() => _cells[1] = 2;
-                                                 """, "_registry.Fill();", "_registry.Set();"),
+                                                 """, CHOOSE, "_registry.Set();"),
                                   ["DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set"]),
         ["span-slices-of-two-arrays-merged"] = (Registry(CELLS + """
                                                                private readonly int[] _other = new int[4];
-                                                               public bool Choose;
-                                                               public void Fill() { Span<int> window = Choose ? _cells.AsSpan() : _other.AsSpan(); window[0] = 1; }
+                                                               public void Fill(bool choose) { Span<int> window = choose ? _cells.AsSpan() : _other.AsSpan(); window[0] = 1; }
                                                                public void Set() => _cells[0] = 2;
-                                                               """, "_registry.Fill();", "_registry.Set();"),
+                                                               """, CHOOSE, "_registry.Set();"),
                                                 ["DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set"]),
         ["memory-constructors-of-two-arrays-merged"] = (Registry(CELLS + """
                                                                        private readonly int[] _other = new int[4];
-                                                                       public bool Choose;
-                                                                       public void Fill() { Memory<int> window = Choose ? new Memory<int>(_cells) : new Memory<int>(_other); window.Span[0] = 1; }
+                                                                       public void Fill(bool choose) { Memory<int> window = choose ? new Memory<int>(_cells) : new Memory<int>(_other); window.Span[0] = 1; }
                                                                        public void Set() => _cells[0] = 2;
-                                                                       """, "_registry.Fill();", "_registry.Set();"),
+                                                                       """, CHOOSE, "_registry.Set();"),
                                                         ["DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set"]),
         ["window-index-moving-with-the-iteration"] = (Registry(CELLS + """
                                                                      public void Fill() => Parallel.For(0, 2, i => _cells.AsMemory(1 - i, 2).Span[i] = 1);
@@ -242,14 +256,12 @@ public sealed class MemoryWindowProbeTests
                                                                       """, "_registry.Fill();", "_ = 0;"),
                                                        ["DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill"]),
         ["windows-of-two-lengths-in-the-iteration"] = (Registry(CELLS + """
-                                                                      public bool Choose;
-                                                                      public void Fill() => Parallel.For(0, 2, i => { Memory<int> window = Choose ? _cells.AsMemory(1, 2) : _cells.AsMemory(1, 3); window.Span[i] = 1; });
-                                                                      """, "_registry.Fill();", "_ = 0;"), []),
+                                                                      public void Fill(bool choose) => Parallel.For(0, 2, i => { Memory<int> window = choose ? _cells.AsMemory(1, 2) : _cells.AsMemory(1, 3); window.Span[i] = 1; });
+                                                                      """, CHOOSE, "_ = 0;"), []),
         ["windows-of-two-lengths-merged"] = (Registry(CELLS + """
-                                                            public bool Choose;
-                                                            public void Fill() { Memory<int> window = Choose ? _cells.AsMemory(1, 2) : _cells.AsMemory(1, 3); window.Span[0] = 1; }
+                                                            public void Fill(bool choose) { Memory<int> window = choose ? _cells.AsMemory(1, 2) : _cells.AsMemory(1, 3); window.Span[0] = 1; }
                                                             public void Set() => _cells[0] = 2;
-                                                            """, "_registry.Fill();", "_registry.Set();"), []),
+                                                            """, CHOOSE, "_registry.Set();"), []),
         ["window-re-sliced-in-a-loop"] = (Registry(CELLS + """
                                                          public void Fill(int count) { var window = _cells.AsMemory(); for (var i = 0; i < count; i++) window = window.Slice(1); window.Span[0] = 1; }
                                                          public void Set() => _cells[1] = 2;
@@ -340,9 +352,10 @@ public sealed class MemoryWindowProbeTests
         "that starts at the first cell; a window cut at a start past it, whose cell is the index plus that start in every iteration, " +
         "has no shortcut, and its two iterations pair";
 
-    /// <summary>Why the merge of constructor windows lacks the fixture's claimed pair.</summary>
-    private const string UNWRITTEN_CHOICE =
-        "issue 581: Choose stays false, so the write is to _other[0]. The analysis suppresses the merged constructor write as fresh (issue 578).";
+    /// <summary>Why the write through a merge of two constructor windows is not collected.</summary>
+    private const string FRESH_CONSTRUCTOR_MERGE =
+        "issue 578: the merged window is taken for a fresh object because each of its alternatives is a constructor result, so the " +
+        "write through it is suppressed although its heap points reach the arrays.";
 
     /// <summary>The probes the analysis answers otherwise than run time calls for, with the answer it gives and why, listed by
     /// hand.</summary>
@@ -367,7 +380,7 @@ public sealed class MemoryWindowProbeTests
         ["memory-constructors-merged"] = new([.. Probes["memory-constructors-merged"].Truth,
                                               "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set"],
                                              MEMORY_CONSTRUCTOR_UNRESOLVED),
-        ["memory-constructors-of-two-arrays-merged"] = new([], UNWRITTEN_CHOICE),
+        ["memory-constructors-of-two-arrays-merged"] = new([], FRESH_CONSTRUCTOR_MERGE),
         ["window-index-of-the-iteration"] = new(["DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill"], ITERATION_SHIFT),
         ["windows-at-two-starts-in-one-iteration"] = new([.. Probes["windows-at-two-starts-in-one-iteration"].Truth,
                                                            "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill"], ITERATION_SHIFT),
@@ -389,11 +402,6 @@ public sealed class MemoryWindowProbeTests
             new("DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:46 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
                 "NO_RACE: The whole-array constructor stores the array reference without reading or writing this cell."),
         ],
-        ["memory-constructors-of-two-arrays-merged"] =
-        [
-            new("DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:52-19:75 (UnknownEffect) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
-                "NO_RACE: The whole-array constructor stores the array reference without reading or writing this cell."),
-        ],
         ["object-read-through-a-memory-constructor"] =
         [
             new("DCA1001 unprotected Value: UnknownEffect Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:46 (UnknownEffect) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
@@ -406,14 +414,21 @@ public sealed class MemoryWindowProbeTests
     };
 
     /// <summary>Findings added by the change, with their dispositions.</summary>
-    private static readonly Dictionary<string, FindingDelta[]> Added = new(StringComparer.Ordinal)
+    private static readonly Dictionary<string, FindingDelta[]> Added = new(StringComparer.Ordinal);
+
+    /// <summary>The probe's site-qualified findings are exactly its findings in the window storage base.</summary>
+    /// <param name="name">The probe's name.</param>
+    [Theory]
+    [MemberData(nameof(Names))]
+    public async Task Probe_answers_as_the_storage_base(string name)
     {
-        ["span-slices-of-two-arrays-merged"] =
-        [
-            new("DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:85-19:98 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
-                "UNWRITTEN_CONDITION"),
-        ],
-    };
+        var probe = Probes[name].Probe;
+        WindowStorageBase.AssertAnswersAsTheBase(nameof(MemoryWindowProbeTests), name, probe, await WindowHeapProbeRecord.AnalyzeAsync(probe));
+    }
+
+    /// <summary>The probe of the given name.</summary>
+    /// <param name="name">The probe's name.</param>
+    internal static HostedServiceProbe Probe(string name) => Probes[name].Probe;
 
     internal static async Task AssertIssue552TruthAsync()
     {
@@ -471,7 +486,7 @@ public sealed class MemoryWindowProbeTests
         Assert.Equal(4, Differences.Count(difference => difference.Value.Reason == MEMORY_CONSTRUCTOR_UNRESOLVED));
         Assert.Equal(3, Differences.Count(difference => difference.Value.Reason == MEMORY_IN_A_FIELD));
         Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == SEGMENT_UNMODELLED));
-        Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == UNWRITTEN_CHOICE));
+        Assert.Equal(1, Differences.Count(difference => difference.Value.Reason == FRESH_CONSTRUCTOR_MERGE));
     }
 
     /// <summary>The names of the probes whose marked site the record describes access by access.</summary>

@@ -1,0 +1,198 @@
+class	probe	base_findings	base_answer	base_labels	difference	forecast_unit2	forecast_unit3	forecast_unit4	forecast_unit5	forecast_unit6	forecast_unit7	forecast_unit8	fact_unit2	fact_unit3	fact_unit4	fact_unit5	fact_unit6	fact_unit7	fact_unit8
+WindowFieldProbeTests	callee-alias-beside-a-deep-write	4	DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Set | Write Registry.Write ; DCA1001 unprotected *: Write Registry.Set | Write Registry.Write	1 real, 3 false	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	callee-array-of-a-per-call-object	1	DCA1001 unprotected _array.[0]: Write Registry.Set | Write Writer.Write	1 real	truth	=	=	=	=	=	=	=							
+WindowFieldProbeTests	callee-array-past-the-depth-bound	3	DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Set | Write Registry.Write ; DCA1001 unprotected *: Write Registry.Set | Write Registry.Write	1 real, 2 false	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	callee-first-holder-wider	1	DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	callee-holder-beside-a-deep-field	0			truth	=	=	=	=	=	=	=							
+WindowFieldProbeTests	callee-of-a-per-call-object	1	DCA1001 unprotected _window.[0]: Write Registry.Set | Write Writer.Write	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	callee-of-another-object	1	DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	callee-of-two-arrays	2	DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write ; DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write	2 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	callee-read-feeds-a-write	1	DCA1002 unprotected _window.[0]: ReadModifyWrite Registry.Bump | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	callee-struct-cell-member	1	DCA1001 unprotected _counters.Count.[0]: Write Registry.Set | Write Registry.Touch	1 real	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	callee-window-past-the-depth-bound	3	DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Set | Write Registry.Write ; DCA1001 unprotected *: Write Registry.Set | Write Registry.Write	1 real, 2 false	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	field-alias-beside-a-deep-write	4	DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Set | Write Registry.Fill ; DCA1001 unprotected *: Write Registry.Fill | Write Registry.Set	1 real, 3 false	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	field-array-at-the-depth-bound	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-array-past-the-depth-bound	3	DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Set | Write Registry.Fill ; DCA1001 unprotected *: Write Registry.Fill | Write Registry.Set	1 real, 2 false	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	field-as-memory	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-conditional-ref	2	DCA1001 unprotected _other.[0]: Write Registry.Fill | Write Registry.Set ; DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	2 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-conversion	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-effect-keeps-its-place	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowFieldProbeTests	field-first-holder-wider	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-handed-to-a-callee	1	DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-holder-beside-a-deep-field	0			truth	=	=	=	=	=	=	=							
+WindowFieldProbeTests	field-in-cell-argument	1	DCA1001 unprotected _view.[0]: Read Registry.Peek | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-local-slice	1	DCA1001 unprotected _window.[1]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-memory-ctor	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-of-a-nested-holder	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-of-a-per-call-object	0			issue 545	=	=	=	= findings; names may move (591)	=	=	+ pair kept by the array's ownership (545)							
+WindowFieldProbeTests	field-of-another-object	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-of-two-arrays	2	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set ; DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	2 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-other-cell	0			issue 545	=	=	=	= findings; names may move (591)	=	=	= no finding; the access name moves (545)							
+WindowFieldProbeTests	field-over-its-own-array	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowFieldProbeTests	field-read-feeds-a-write	1	DCA1002 unprotected _window.[0]: ReadModifyWrite Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-read-only-read	1	DCA1001 unprotected _view.[0]: Read Registry.Fill | Write Registry.Set	1 false	issue 545, no issue filed: the fixture's read is discarded unloaded (IL)	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-read-other-cell	1	DCA1001 unprotected _window.[1]: Read Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-ref-cell-argument	1	DCA1001 unprotected _window.[0]: Write Registry.Put | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-ref-iteration	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	= every finding already carries a name its label allows; the access name moves (545)							
+WindowFieldProbeTests	field-ref-local	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-ref-readonly-iteration	1	DCA1001 unprotected _cells.[0]: Read Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	= every finding already carries a name its label allows; the access name moves (545)							
+WindowFieldProbeTests	field-ref-readonly-local	1	DCA1001 unprotected _view.[0]: Read Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-ref-readonly-return	1	DCA1001 unprotected _view.[0]: Read Registry.Fill | Write Registry.Set	1 false	issue 545, no issue filed: the fixture's read is discarded unloaded (IL)	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-ref-return	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-static	1	DCA1001 unprotected Window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-struct-cell-member	1	DCA1001 unprotected _counters.Count.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowFieldProbeTests	field-struct-member-window-first	1	DCA1001 unprotected _window.Count.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	field-window-at-the-depth-bound	1	DCA1001 unprotected _deep.N.N.N.N.N.N.Window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowFieldProbeTests	field-window-past-the-depth-bound	3	DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set ; DCA1001 unprotected *: Read Registry.Set | Write Registry.Fill ; DCA1001 unprotected *: Write Registry.Fill | Write Registry.Set	1 real, 2 false	issue 588	? wildcard beside a bucket; fold-order dependent (494, 588)	=	=	=	=	=	=							
+WindowFieldProbeTests	field-window-tie	1	DCA1001 unprotected _b.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowFieldProbeTests	field-with-a-start	0			issue 545	=	+ truth pair named _cells.[1] by Set's exact cell, start unknown (580)	= keeps the cell (590)	= findings; names may move (591)	=	=	= the added finding already carries the array's name; the access name moves (545)							
+WindowFieldProbeTests	mixed-read-feeds-a-write	1	DCA1002 unprotected _window.[0]: ReadModifyWrite Registry.Fill | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowHeapProbeTests	callee-merged-memory-cell	0			issue 579	=	=	=	=	+ merged window reaches its arrays (579)	=	=							
+WindowHeapProbeTests	callee-merged-memory-ctor-cell	0			issue 579	=	=	=	=	+ merged window reaches its arrays (579)	=	=							
+WindowHeapProbeTests	callee-merged-memory-ctor-other	0			issue 579	=	=	=	=	+ merged window reaches its arrays (579)	=	=							
+WindowHeapProbeTests	callee-merged-memory-other	0			issue 579	=	=	=	=	+ merged window reaches its arrays (579)	=	=							
+WindowHeapProbeTests	callee-merged-span-cell	0			issue 579	=	=	=	=	+ merged window reaches its arrays (579)	=	=							
+WindowHeapProbeTests	callee-merged-span-other	0			issue 579	=	=	=	=	+ merged window reaches its arrays (579)	=	=							
+WindowHeapProbeTests	cast-as-span-cell	1	DCA1001 unprotected _boxed.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	cast-memory-ctor-cell	1	DCA1001 unprotected _boxed.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-from-memory-at-1-cell	0			issue 580, TD-034	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	copy-from-memory-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-from-memory-ctor-at-1-cell	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	copy-from-memory-ctor-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-from-memory-read	1	DCA1001 unprotected _cells.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use	1 false	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-from-span-at-1-cell	0			issue 580, TD-034	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	copy-from-span-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-from-span-read	1	DCA1001 unprotected _cells.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use	1 false	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-into-memory-ctor-at-1-cell	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	copy-into-memory-ctor-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	copy-into-span-at-1-cell	0			issue 580, TD-034	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	copy-into-span-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	fill-memory-at-1-cell	0			issue 580, TD-034	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	fill-memory-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	fill-memory-ctor-at-1-cell	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	fill-memory-ctor-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	fill-slice-at-1-cell	0			issue 580, TD-034	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	fill-span-at-1-cell	0			issue 580, TD-034	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	fill-span-at-1-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	fill-span-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	fill-span-ctor-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	fill-span-outside	1	DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-conversion-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-memory-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	merged-memory-at-1-other	0			issue 580	=	+ any cell of the array (580)	- the cell outside the window (590)	=	=	=	=							
+WindowHeapProbeTests	merged-memory-at-1-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-memory-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-memory-ctor-at-1-cell	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	merged-memory-ctor-at-1-other	1	DCA1001 unprotected _other.[1]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	merged-memory-ctor-at-1-outside	1	DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	merged-memory-ctor-cell	0			issue 578	=	=	=	=	+ merged window reaches its arrays (578)	=	=							
+WindowHeapProbeTests	merged-memory-ctor-other	0			issue 578	=	=	=	=	+ merged window reaches its arrays (578)	=	=							
+WindowHeapProbeTests	merged-memory-ctor-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-memory-other	1	DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-memory-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-shifts-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	merged-shifts-other	0			issue 580	=	+ any cell of the array (580)	- the cell outside the window (590)	=	=	=	=							
+WindowHeapProbeTests	merged-shifts-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-slice-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	merged-slice-at-1-other	0			issue 580	=	+ any cell of the array (580)	- the cell outside the window (590)	=	=	=	=							
+WindowHeapProbeTests	merged-slice-at-1-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-span-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	merged-span-at-1-other	0			issue 580	=	+ any cell of the array (580)	- the cell outside the window (590)	=	=	=	=							
+WindowHeapProbeTests	merged-span-at-1-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-span-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-span-ctor-cell	0			issue 578	=	=	=	=	+ merged window reaches its arrays (578)	=	=							
+WindowHeapProbeTests	merged-span-ctor-other	0			issue 578	=	=	=	=	+ merged window reaches its arrays (578)	=	=							
+WindowHeapProbeTests	merged-span-ctor-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-span-other	1	DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	merged-span-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	opaque-read-memory-cell	1	DCA1001 unprotected _bytes.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	opaque-read-memory-read	1	DCA1001 unprotected _bytes.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use	1 false	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	opaque-read-span-cell	1	DCA1001 unprotected _bytes.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set	1 real	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	opaque-read-span-read	1	DCA1001 unprotected _bytes.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use	1 false	TD-034	=	=	=	=	=	=	=							
+WindowHeapProbeTests	ref-slot-cell	0			issue 582	=	=	=	=	=	+ ref span reaches the variable (582)	=							
+WindowHeapProbeTests	ref-span-cell	0			issue 582	=	=	=	=	=	+ ref span reaches the variable (582)	=							
+WindowHeapProbeTests	returned-memory-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	returned-memory-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-memory-ctor-at-1-before	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Cut | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	returned-memory-ctor-at-1-cell	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Cut | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	returned-memory-ctor-at-1-outside	1	DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Cut | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	returned-memory-ctor-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-merged-memory-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-merged-memory-ctor-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-merged-memory-ctor-other	1	DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-merged-memory-other	1	DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-merged-span-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-merged-span-other	1	DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-read-only-span-cell	1	DCA1001 unprotected _cells.[0]: Read Registry.Fill @w | Write Registry.Set	1 false	no issue filed: the fixture's read is discarded unloaded (IL)	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-slice-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	returned-span-at-1-before	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-span-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	returned-span-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-span-ctor-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	returned-span-outside	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	stored-memory-cell	1	DCA1001 unprotected _window.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowHeapProbeTests	stored-memory-ctor-at-1-cell	0			issue 545, issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowHeapProbeTests	stored-memory-ctor-cell	1	DCA1001 unprotected _window.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	issue 545	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+WindowHeapProbeTests	string-window-read	1	DCA1001 unprotected _text: Read Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	task-run-memory-at-1-before	0			truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	task-run-memory-at-1-cell	0			issue 580	=	+ truth pair, start unknown (580)	= keeps the cell (590)	=	=	=	=							
+WindowHeapProbeTests	task-run-memory-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	task-run-memory-ctor-at-1-before	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	task-run-memory-ctor-at-1-cell	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580, TD-034	=	? the constructor's unknown effect goes and the window reaches its array (580)	? (590)	=	=	=	=							
+WindowHeapProbeTests	task-run-memory-ctor-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+WindowHeapProbeTests	task-run-read-only-memory-cell	1	DCA1001 unprotected _cells.[0]: Read Registry.Fill @w | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	array-index-and-window-in-one-iteration	2	DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill ; DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill	1 real, 1 false	issue 554	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-from-a-start	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-index-from-the-end	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-index-from-the-end-against-another-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 false	issue 446, issue 543	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-range	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-range-against-another-cell	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 false	issue 446, issue 543	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-whole-array	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	as-memory-window-against-another-cell	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	conversion-and-as-memory-merged	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	implicit-conversion-of-a-segment	1	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 544	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	implicit-conversion-of-the-array	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-constructor-over-the-array	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-constructor-window	2	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set ; DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real, 1 false	issue 580	=	- the constructor's unknown effect (580)	=	=	=	=	=							
+MemoryWindowProbeTests	memory-constructor-window-against-another-cell	1	DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set	1 false	issue 580	=	- the constructor's unknown effect (580)	=	=	=	=	=							
+MemoryWindowProbeTests	memory-constructors-merged	3	DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set ; DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set ; DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real, 2 false	issue 580	=	- the constructor's unknown effect (580)	=	=	=	=	=							
+MemoryWindowProbeTests	memory-constructors-of-two-arrays-merged	0			issue 578	=	=	=	=	+ merged window reaches its arrays (578)	=	=							
+MemoryWindowProbeTests	memory-field-from-a-conversion	1	DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set	1 real	issue 545, issue 580	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+MemoryWindowProbeTests	memory-field-from-a-conversion-handed-to-a-callee	1	DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write	1 real	issue 545, issue 580	=	=	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+MemoryWindowProbeTests	memory-handed-to-a-callee	1	DCA1001 unprotected _cells.[1]: Write Registry.Set | Write Registry.Write	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-handed-to-a-callee-against-another-cell	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-in-a-field	0			issue 545, issue 580	=	+ truth pair under the window field's name (580)	=	= findings; names may move (591)	=	=	R named after the array holder (545)							
+MemoryWindowProbeTests	memory-in-a-local	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-over-an-array-a-method-returns	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-over-an-array-parameter	1	DCA1001 unprotected _cells.[0]: Write Registry.Set | Write Registry.Write	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-slice	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	memory-slice-against-another-cell	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	object-read-through-a-memory	2	DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set ; DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set	1 real, 1 false	no issue filed: a pair on the box in cell 1	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	object-read-through-a-memory-constructor	2	DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set ; DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set	1 real, 1 false	no issue filed: a pair on the box in cell 1	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	object-read-through-a-span	2	DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set ; DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set	1 real, 1 false	no issue filed: a pair on the box in cell 1	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	read-only-memory-constructor	2	DCA1001 unprotected _cells.[1]: Read Registry.Get | Write Registry.Set ; DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Get | Write Registry.Set	1 real, 1 false	issue 580	=	- the constructor's unknown effect (580)	=	=	=	=	=							
+MemoryWindowProbeTests	read-only-memory-from-a-memory	1	DCA1001 unprotected _cells.[1]: Read Registry.Get | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slice-of-a-window-from-a-parameter	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slice-start-from-a-field	1	DCA1001 unprotected _cells.[3]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slice-start-from-a-parameter-against-an-index	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slice-start-from-a-parameter-against-another-cell	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slice-start-from-a-parameter-both-sides	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Fill	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slices-that-do-not-meet	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	slices-that-overlap	1	DCA1001 unprotected _cells.[1]: Write Registry.A | Write Registry.B	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-constructor-window	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-cut-at-a-parameter-handed-to-a-callee	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-index-inside-the-window	1	DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-index-outside-the-window	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-of-a-memory-in-a-local	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-read	1	DCA1001 unprotected _cells.[0]: Read Registry.Get | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-slices-from-a-parameter	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-slices-merged	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	span-slices-of-two-arrays-merged	1	DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	string-as-memory	1	DCA1001 unprotected _text: Read Registry.Get | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	window-cut-at-a-parameter-handed-to-a-callee	0			truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	window-index-moving-with-the-iteration	1	DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	window-index-of-the-iteration	1	DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill	1 false	issue 554	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	window-re-sliced-in-a-loop	1	DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set	1 real	truth	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	windows-at-two-starts-in-one-iteration	2	DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Fill ; DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill	1 real, 1 false	issue 554	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	windows-of-two-lengths-in-the-iteration	1	DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill	1 false	issue 554	=	=	=	=	=	=	=							
+MemoryWindowProbeTests	windows-of-two-lengths-merged	0			truth	=	=	=	=	=	=	=							

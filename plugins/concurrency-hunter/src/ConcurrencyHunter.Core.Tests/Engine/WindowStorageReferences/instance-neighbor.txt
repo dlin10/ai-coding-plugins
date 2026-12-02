@@ -1,0 +1,60 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using System.Collections.Generic;
+using System.Linq;
+public sealed class Box { public int Value; }
+public sealed class Tally { public int Value; }
+public struct D1 { public D2 N; }
+public struct D2 { public D3 N; }
+public struct D3 { public D4 N; }
+public struct D4 { public D5 N; }
+public struct D5 { public D6 N; }
+public struct D6 { public D7 N; }
+public struct D7 { public D8 N; public int[] Cells; public Memory<int> Window; }
+public struct D8 { public int[] Cells; public Memory<int> Window; }
+public sealed class Store { public readonly int[] Cells = new int[4]; public int Peek() => Cells[0]; }
+
+public sealed class Registry
+{
+    private readonly int[] _cells; private D1 _deep; public Registry(Store store) { _cells = store.Cells; _deep.N.N.N.N.N.N.N.Cells = _cells; }
+    public void Fill() { _ = _cells[0]; _deep.N.N.N.N.N.N.N.Cells[1] = 2; }
+    
+    
+}
+
+public sealed class FirstWorker : BackgroundService
+{
+    private readonly Registry _registry;
+    public FirstWorker(Registry service) => _registry = service;
+    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        _registry.Fill();
+        return Task.CompletedTask;
+    }
+}
+public sealed class SecondWorker : BackgroundService
+{
+    private readonly Store _store;
+    public SecondWorker(Store service) => _store = service;
+    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        _ = _store.Peek();
+        return Task.CompletedTask;
+    }
+}
+public static class Startup
+{
+    public static void Configure(IServiceCollection services, IEndpointRouteBuilder app)
+    {
+        services.AddControllers();
+        app.MapControllers();
+         services.AddSingleton<Store>(); services.AddSingleton<Registry>(); services.AddHostedService<FirstWorker>(); services.AddHostedService<SecondWorker>();
+    }
+}

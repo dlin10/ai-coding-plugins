@@ -1,0 +1,2409 @@
+{
+  "Engine": "a8d88e53e12edc4d2811c560c7a932fbe1354b1e",
+  "Format": "Each finding of a probe is '<finding as HostedServiceProbe.Describe writes it> || <resource identity> || <side> | <side>', a side being '<symbol> @ <path>:<start line>:<start column>-<end line>:<end column> (<operation>)', the two sides in ordinal order; a probe's findings are in ordinal order. The probes are analysed as WindowHeapProbeRecord.AnalyzeAsync does. Each label under 'Labels' is keyed by a finding's resource identity, its sites (the third part of the finding) and its rule (the first word): 'Race' is 'real' when both sites access that storage on .NET on the reachable branches of the fixture and one of them writes, 'false' when they do not race there, 'undecided' when the fixture does not decide it; 'Names' lists the resource names the finished version may show that storage under (ADR 0045); 'Why' says what .NET does at the two sites. Every field is required.",
+  "Probes": {
+    "MemoryWindowProbeTests": {
+      "array-index-and-window-in-one-iteration": [
+        "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:49-17:62 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)",
+        "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:64-17:90 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)"
+      ],
+      "as-memory-from-a-start": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:53 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "as-memory-index-from-the-end": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "as-memory-index-from-the-end-against-another-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "as-memory-range": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "as-memory-range-against-another-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "as-memory-whole-array": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:52 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "as-memory-window-against-another-cell": [],
+      "conversion-and-as-memory-merged": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:17:108-17:126 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "implicit-conversion-of-a-segment": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:43-17:78 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "implicit-conversion-of-the-array": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:51-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-constructor-over-the-array": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:58 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-constructor-window": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:52 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:64 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-constructor-window-against-another-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:23-17:52 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-constructors-merged": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:17:63-17:92 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:17:95-17:124 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:17:126-17:144 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-constructors-of-two-arrays-merged": [],
+      "memory-field-from-a-conversion": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:23-19:42 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)"
+      ],
+      "memory-field-from-a-conversion-handed-to-a-callee": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:21:22-21:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:20:50-20:68 (Write)"
+      ],
+      "memory-handed-to-a-callee": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:18:50-18:68 (Write)"
+      ],
+      "memory-handed-to-a-callee-against-another-cell": [],
+      "memory-in-a-field": [],
+      "memory-in-a-local": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:58-17:76 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-over-an-array-a-method-returns": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:18:52-18:70 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+      ],
+      "memory-over-an-array-parameter": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(int[]) @ Case.cs:18:70-18:88 (Write)"
+      ],
+      "memory-slice": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:65 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "memory-slice-against-another-cell": [],
+      "object-read-through-a-memory": [
+        "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+        "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)"
+      ],
+      "object-read-through-a-memory-constructor": [
+        "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+        "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)"
+      ],
+      "object-read-through-a-span": [
+        "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+        "DCA1001 unprotected Value: Write Registry.Fill | Write Registry.Set || solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field || Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)"
+      ],
+      "read-only-memory-constructor": [
+        "DCA1001 unprotected _cells.[1]: Read Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Get() @ Case.cs:17:21-17:66 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Get() @ Case.cs:17:21-17:58 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "read-only-memory-from-a-memory": [
+        "DCA1001 unprotected _cells.[1]: Read Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Get() @ Case.cs:17:76-17:90 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "slice-of-a-window-from-a-parameter": [],
+      "slice-start-from-a-field": [
+        "DCA1001 unprotected _cells.[3]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Fill() @ Case.cs:19:23-19:57 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)"
+      ],
+      "slice-start-from-a-parameter-against-an-index": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "slice-start-from-a-parameter-against-another-cell": [],
+      "slice-start-from-a-parameter-both-sides": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Fill(int) @ Case.cs:17:32-17:69 (Write)"
+      ],
+      "slices-that-do-not-meet": [],
+      "slices-that-overlap": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.A | Write Registry.B || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.A() @ Case.cs:17:20-17:53 (Write) | Registry.B() @ Case.cs:18:20-18:53 (Write)"
+      ],
+      "span-constructor-window": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:17:23-17:57 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "span-cut-at-a-parameter-handed-to-a-callee": [],
+      "span-index-inside-the-window": [
+        "DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0..2] || Registry.Fill() @ Case.cs:19:23-19:60 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)"
+      ],
+      "span-index-outside-the-window": [],
+      "span-of-a-memory-in-a-local": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:17:61-17:72 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "span-read": [
+        "DCA1001 unprotected _cells.[0]: Read Registry.Get | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Get() @ Case.cs:17:21-17:50 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "span-slices-from-a-parameter": [],
+      "span-slices-merged": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:17:104-17:117 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "span-slices-of-two-arrays-merged": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:18:96-18:109 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)"
+      ],
+      "string-as-memory": [
+        "DCA1001 unprotected _text: Read Registry.Get | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Registry._text:Field || Registry.Get() @ Case.cs:17:22-17:27 (Read) | Registry.Set() @ Case.cs:18:22-18:34 (Write)"
+      ],
+      "window-cut-at-a-parameter-handed-to-a-callee": [],
+      "window-index-moving-with-the-iteration": [
+        "DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[?] || Registry.Fill() @ Case.cs:17:47-17:84 (Write) | Registry.Fill() @ Case.cs:17:47-17:84 (Write)"
+      ],
+      "window-index-of-the-iteration": [
+        "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:47-17:73 (Write) | Registry.Fill() @ Case.cs:17:47-17:73 (Write)"
+      ],
+      "window-re-sliced-in-a-loop": [
+        "DCA1001 unprotected _cells.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(int) @ Case.cs:17:121-17:139 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)"
+      ],
+      "windows-at-two-starts-in-one-iteration": [
+        "DCA1001 unprotected _cells.[0..2]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0..2] || Registry.Fill() @ Case.cs:17:49-17:82 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)",
+        "DCA1001 unprotected _cells.[1..3]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3] || Registry.Fill() @ Case.cs:17:84-17:117 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)"
+      ],
+      "windows-of-two-lengths-in-the-iteration": [
+        "DCA1001 unprotected _cells.[?]: Write Registry.Fill | Write Registry.Fill || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[?] || Registry.Fill(bool) @ Case.cs:17:137-17:155 (Write) | Registry.Fill(bool) @ Case.cs:17:137-17:155 (Write)"
+      ],
+      "windows-of-two-lengths-merged": []
+    },
+    "WindowFieldProbeTests": {
+      "callee-alias-beside-a-deep-write": [
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:37:40-37:46 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:37:55-37:62 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+        "DCA1001 unprotected *: Read Registry.Set | Write Registry.Write || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Set() @ Case.cs:38:25-38:50 (Read) | Registry.Write(Memory<int>, int) @ Case.cs:39:48-39:61 (Write)",
+        "DCA1001 unprotected *: Write Registry.Set | Write Registry.Write || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Set() @ Case.cs:38:25-38:57 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:39:48-39:61 (Write)"
+      ],
+      "callee-array-of-a-per-call-object": [
+        "DCA1001 unprotected _array.[0]: Write Registry.Set | Write Writer.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:25:25-25:38 (Write) | Writer.Write(int[], int) @ Case.cs:19:38-19:46 (Write)"
+      ],
+      "callee-array-past-the-depth-bound": [
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:31:32-31:39 (Read) | Registry.Set() @ Case.cs:32:25-32:57 (Write)",
+        "DCA1001 unprotected *: Read Registry.Set | Write Registry.Write || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Set() @ Case.cs:32:25-32:50 (Read) | Registry.Write(Memory<int>, int) @ Case.cs:33:48-33:61 (Write)",
+        "DCA1001 unprotected *: Write Registry.Set | Write Registry.Write || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Set() @ Case.cs:32:25-32:57 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:33:48-33:61 (Write)"
+      ],
+      "callee-first-holder-wider": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:27:25-27:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:28:48-28:61 (Write)"
+      ],
+      "callee-holder-beside-a-deep-field": [],
+      "callee-of-a-per-call-object": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Writer.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:25:25-25:38 (Write) | Writer.Write(Memory<int>, int) @ Case.cs:19:44-19:57 (Write)"
+      ],
+      "callee-of-another-object": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Store.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Store|Fixture:Store@Singleton|singleton|[0] || Registry.Set() @ Case.cs:25:25-25:44 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:26:48-26:61 (Write)"
+      ],
+      "callee-of-two-arrays": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:22:25-22:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:22:40-22:53 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)"
+      ],
+      "callee-read-feeds-a-write": [
+        "DCA1002 unprotected _window.[0]: ReadModifyWrite Registry.Bump | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Bump(Memory<int>, int) @ Case.cs:24:5-25:33 (ReadModifyWrite) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "callee-struct-cell-member": [
+        "DCA1001 unprotected _counters.Count.[0]: Write Registry.Set | Write Registry.Touch || solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Counter[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton/Counter.Count:Field|[0] || Registry.Set() @ Case.cs:21:25-21:47 (Write) | Registry.Touch(Memory<Counter>, int) @ Case.cs:22:52-22:71 (Write)"
+      ],
+      "callee-window-past-the-depth-bound": [
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:27:32-27:58 (Read) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
+        "DCA1001 unprotected *: Read Registry.Set | Write Registry.Write || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Set() @ Case.cs:28:25-28:31 (Read) | Registry.Write(Memory<int>, int) @ Case.cs:29:48-29:61 (Write)",
+        "DCA1001 unprotected *: Write Registry.Set | Write Registry.Write || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Set() @ Case.cs:28:25-28:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:29:48-29:61 (Write)"
+      ],
+      "field-alias-beside-a-deep-write": [
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:37:40-37:46 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:37:49-37:56 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+        "DCA1001 unprotected *: Read Registry.Set | Write Registry.Fill || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:37:49-37:68 (Write) | Registry.Set() @ Case.cs:38:25-38:50 (Read)",
+        "DCA1001 unprotected *: Write Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:37:49-37:68 (Write) | Registry.Set() @ Case.cs:38:25-38:57 (Write)"
+      ],
+      "field-array-at-the-depth-bound": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:55 (Write)"
+      ],
+      "field-array-past-the-depth-bound": [
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:31:26-31:33 (Read) | Registry.Set() @ Case.cs:32:25-32:57 (Write)",
+        "DCA1001 unprotected *: Read Registry.Set | Write Registry.Fill || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:50 (Read)",
+        "DCA1001 unprotected *: Write Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:57 (Write)"
+      ],
+      "field-as-memory": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-conditional-ref": [
+        "DCA1001 unprotected _other.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:22:1-22:6 (Write) | Registry.Set() @ Case.cs:23:40-23:53 (Write)",
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:22:1-22:6 (Write) | Registry.Set() @ Case.cs:23:25-23:38 (Write)"
+      ],
+      "field-conversion": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-effect-keeps-its-place": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:52 (UnknownEffect) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-first-holder-wider": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:26:26-26:45 (Write) | Registry.Set() @ Case.cs:27:25-27:38 (Write)"
+      ],
+      "field-handed-to-a-callee": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Set | Write Registry.Write || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Set() @ Case.cs:22:25-22:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)"
+      ],
+      "field-holder-beside-a-deep-field": [],
+      "field-in-cell-argument": [
+        "DCA1001 unprotected _view.[0]: Read Registry.Peek | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Peek(int) @ Case.cs:22:34-22:35 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)"
+      ],
+      "field-local-slice": [
+        "DCA1001 unprotected _window.[1]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:21:26-21:54 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-memory-ctor": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-of-a-nested-holder": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:25:26-25:45 (Write) | Registry.Set() @ Case.cs:26:25-26:42 (Write)"
+      ],
+      "field-of-a-per-call-object": [],
+      "field-of-another-object": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Store.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Store|Fixture:Store@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:24:26-24:45 (Write) | Registry.Set() @ Case.cs:25:25-25:44 (Write)"
+      ],
+      "field-of-two-arrays": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:40-22:53 (Write)"
+      ],
+      "field-other-cell": [],
+      "field-over-its-own-array": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:19:26-19:45 (Write) | Registry.Set() @ Case.cs:20:25-20:44 (Write)"
+      ],
+      "field-read-feeds-a-write": [
+        "DCA1002 unprotected _window.[0]: ReadModifyWrite Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-22:35 (ReadModifyWrite) | Registry.Set() @ Case.cs:23:25-23:38 (Write)"
+      ],
+      "field-read-only-read": [
+        "DCA1001 unprotected _view.[0]: Read Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:20:30-20:43 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)"
+      ],
+      "field-read-other-cell": [
+        "DCA1001 unprotected _window.[1]: Read Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill() @ Case.cs:21:44-21:59 (Read) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-ref-cell-argument": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Put | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Put(int) @ Case.cs:23:35-23:40 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-ref-iteration": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:62-21:67 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-ref-local": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:59-21:64 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-ref-readonly-iteration": [
+        "DCA1001 unprotected _cells.[0]: Read Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:20:89-20:90 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)"
+      ],
+      "field-ref-readonly-local": [
+        "DCA1001 unprotected _view.[0]: Read Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:20:70-20:71 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)"
+      ],
+      "field-ref-readonly-return": [
+        "DCA1001 unprotected _view.[0]: Read Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:20:30-20:35 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)"
+      ],
+      "field-ref-return": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-21:35 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)"
+      ],
+      "field-static": [
+        "DCA1001 unprotected Window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#cctor#0|System.Private.CoreLib:int[]|type-initializer:Fixture:Registry|[0] || Registry.Fill() @ Case.cs:19:26-19:44 (Write) | Registry.Set() @ Case.cs:20:25-20:37 (Write)"
+      ],
+      "field-struct-cell-member": [
+        "DCA1001 unprotected _counters.Count.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Counter[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton/Counter.Count:Field|[0] || Registry.Fill() @ Case.cs:20:26-20:51 (Write) | Registry.Set() @ Case.cs:21:25-21:47 (Write)"
+      ],
+      "field-struct-member-window-first": [
+        "DCA1001 unprotected _window.Count.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Counter[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton/Counter.Count:Field|[0] || Registry.Fill() @ Case.cs:20:26-20:51 (Write) | Registry.Set() @ Case.cs:21:25-21:47 (Write)"
+      ],
+      "field-window-at-the-depth-bound": [
+        "DCA1001 unprotected _deep.N.N.N.N.N.N.Window.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:27:26-27:62 (Write) | Registry.Set() @ Case.cs:28:25-28:38 (Write)"
+      ],
+      "field-window-past-the-depth-bound": [
+        "DCA1001 unprotected *: Read Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:27:26-27:52 (Read) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
+        "DCA1001 unprotected *: Read Registry.Set | Write Registry.Fill || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:27:26-27:64 (Write) | Registry.Set() @ Case.cs:28:25-28:31 (Read)",
+        "DCA1001 unprotected *: Write Registry.Fill | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field || Registry.Fill() @ Case.cs:27:26-27:64 (Write) | Registry.Set() @ Case.cs:28:25-28:38 (Write)"
+      ],
+      "field-window-tie": [
+        "DCA1001 unprotected _b.[0]: Write Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:24:26-24:40 (Write) | Registry.Set() @ Case.cs:25:25-25:39 (Write)"
+      ],
+      "field-with-a-start": [],
+      "mixed-read-feeds-a-write": [
+        "DCA1002 unprotected _window.[0]: ReadModifyWrite Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill() @ Case.cs:21:26-22:29 (ReadModifyWrite) | Registry.Set() @ Case.cs:23:25-23:38 (Write)"
+      ]
+    },
+    "WindowHeapProbeTests": {
+      "callee-merged-memory-cell": [],
+      "callee-merged-memory-ctor-cell": [],
+      "callee-merged-memory-ctor-other": [],
+      "callee-merged-memory-other": [],
+      "callee-merged-span-cell": [],
+      "callee-merged-span-other": [],
+      "cast-as-span-cell": [
+        "DCA1001 unprotected _boxed.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#10|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:71 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)"
+      ],
+      "cast-memory-ctor-cell": [
+        "DCA1001 unprotected _boxed.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#10|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:82 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)"
+      ],
+      "copy-from-memory-at-1-cell": [],
+      "copy-from-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:77 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "copy-from-memory-ctor-at-1-cell": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "copy-from-memory-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:83 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "copy-from-memory-read": [
+        "DCA1001 unprotected _cells.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:77 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)"
+      ],
+      "copy-from-span-at-1-cell": [],
+      "copy-from-span-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "copy-from-span-read": [
+        "DCA1001 unprotected _cells.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)"
+      ],
+      "copy-into-memory-ctor-at-1-cell": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:21:70-21:99 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "copy-into-memory-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:99 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "copy-into-span-at-1-cell": [],
+      "copy-into-span-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:86 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "fill-memory-at-1-cell": [],
+      "fill-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:76 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "fill-memory-ctor-at-1-cell": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "fill-memory-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:82 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "fill-slice-at-1-cell": [],
+      "fill-span-at-1-cell": [],
+      "fill-span-at-1-outside": [],
+      "fill-span-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "fill-span-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "fill-span-outside": [
+        "DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "merged-conversion-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-memory-at-1-cell": [],
+      "merged-memory-at-1-other": [],
+      "merged-memory-at-1-outside": [],
+      "merged-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:11-24:24 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-memory-ctor-at-1-cell": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:23:30-23:59 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-memory-ctor-at-1-other": [
+        "DCA1001 unprotected _other.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:23:62-23:91 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-memory-ctor-at-1-outside": [
+        "DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Fill(bool) @ Case.cs:23:30-23:59 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-memory-ctor-cell": [],
+      "merged-memory-ctor-other": [],
+      "merged-memory-ctor-outside": [],
+      "merged-memory-other": [
+        "DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:11-24:24 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-memory-outside": [],
+      "merged-shifts-cell": [],
+      "merged-shifts-other": [],
+      "merged-shifts-outside": [],
+      "merged-slice-at-1-cell": [],
+      "merged-slice-at-1-other": [],
+      "merged-slice-at-1-outside": [],
+      "merged-span-at-1-cell": [],
+      "merged-span-at-1-other": [],
+      "merged-span-at-1-outside": [],
+      "merged-span-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-span-ctor-cell": [],
+      "merged-span-ctor-other": [],
+      "merged-span-ctor-outside": [],
+      "merged-span-other": [
+        "DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "merged-span-outside": [],
+      "opaque-read-memory-cell": [
+        "DCA1001 unprotected _bytes.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:50-21:94 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "opaque-read-memory-read": [
+        "DCA1001 unprotected _bytes.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use || solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:50-21:94 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)"
+      ],
+      "opaque-read-span-cell": [
+        "DCA1001 unprotected _bytes.[0]: UnknownEffect Registry.Fill @use | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:50-21:87 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)"
+      ],
+      "opaque-read-span-read": [
+        "DCA1001 unprotected _bytes.[0]: Read Registry.Set | UnknownEffect Registry.Fill @use || solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:21:50-21:87 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)"
+      ],
+      "ref-slot-cell": [],
+      "ref-span-cell": [],
+      "returned-memory-at-1-cell": [],
+      "returned-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:57 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-memory-ctor-at-1-before": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-memory-ctor-at-1-cell": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-memory-ctor-at-1-outside": [
+        "DCA1001 unprotected _cells.[3]: UnknownEffect Registry.Cut | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3] || Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-memory-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:57 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-merged-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-merged-memory-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-merged-memory-ctor-other": [
+        "DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-merged-memory-other": [
+        "DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-merged-span-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:58 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-merged-span-other": [
+        "DCA1001 unprotected _other.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:58 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-read-only-span-cell": [
+        "DCA1001 unprotected _cells.[0]: Read Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:44-22:52 (Read) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-slice-at-1-cell": [],
+      "returned-span-at-1-before": [],
+      "returned-span-at-1-cell": [],
+      "returned-span-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:52 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-span-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:22:40-22:52 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)"
+      ],
+      "returned-span-outside": [],
+      "stored-memory-cell": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:40-23:59 (Write) | Registry.Set() @ Case.cs:24:22-24:35 (Write)"
+      ],
+      "stored-memory-ctor-at-1-cell": [],
+      "stored-memory-ctor-cell": [
+        "DCA1001 unprotected _window.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:40-23:59 (Write) | Registry.Set() @ Case.cs:24:22-24:35 (Write)"
+      ],
+      "string-window-read": [
+        "DCA1001 unprotected _text: Read Registry.Fill @w | Write Registry.Set || solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Registry._text:Field || Registry.Fill(bool) @ Case.cs:22:44-22:49 (Read) | Registry.Set() @ Case.cs:23:22-23:36 (Write)"
+      ],
+      "task-run-memory-at-1-before": [],
+      "task-run-memory-at-1-cell": [],
+      "task-run-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:26-24:39 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "task-run-memory-ctor-at-1-before": [
+        "DCA1001 unprotected _cells.[0]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:23:21-23:50 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "task-run-memory-ctor-at-1-cell": [
+        "DCA1001 unprotected _cells.[1]: UnknownEffect Registry.Fill | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1] || Registry.Fill(bool) @ Case.cs:23:21-23:50 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "task-run-memory-ctor-cell": [
+        "DCA1001 unprotected _cells.[0]: Write Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:26-24:39 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ],
+      "task-run-read-only-memory-cell": [
+        "DCA1001 unprotected _cells.[0]: Read Registry.Fill @w | Write Registry.Set || solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0] || Registry.Fill(bool) @ Case.cs:24:30-24:39 (Read) | Registry.Set() @ Case.cs:26:22-26:35 (Write)"
+      ]
+    }
+  },
+  "Labels": {
+    "MemoryWindowProbeTests": {
+      "array-index-and-window-in-one-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3]",
+          "Sites": "Registry.Fill() @ Case.cs:17:49-17:62 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1..3]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3]",
+          "Sites": "Registry.Fill() @ Case.cs:17:64-17:90 (Write) | Registry.Fill() @ Case.cs:17:64-17:90 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1..3]"
+          ],
+          "Why": "the two iterations of this one site write different cells on .NET, so the site does not race with itself"
+        }
+      ],
+      "as-memory-from-a-start": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:53 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "as-memory-index-from-the-end": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "as-memory-index-from-the-end-against-another-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:54 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the window's site touches another cell of the array on .NET"
+        }
+      ],
+      "as-memory-range": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "as-memory-range-against-another-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:56 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the window's site touches another cell of the array on .NET"
+        }
+      ],
+      "as-memory-whole-array": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:52 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "conversion-and-as-memory-merged": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:17:108-17:126 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "implicit-conversion-of-a-segment": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:43-17:78 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "implicit-conversion-of-the-array": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:51-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-constructor-over-the-array": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:58 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-constructor-window": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:52 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:64 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-constructor-window-against-another-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:52 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "memory-constructors-merged": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:17:63-17:92 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:17:95-17:124 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:17:126-17:144 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-field-from-a-conversion": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:19:23-19:42 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-field-from-a-conversion-handed-to-a-callee": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:21:22-21:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:20:50-20:68 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-handed-to-a-callee": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(Memory<int>) @ Case.cs:18:50-18:68 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-in-a-local": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:58-17:76 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-over-an-array-a-method-returns": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:18:52-18:70 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-over-an-array-parameter": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:19:22-19:35 (Write) | Registry.Write(int[]) @ Case.cs:18:70-18:88 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "memory-slice": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:65 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "object-read-through-a-memory": [
+        {
+          "Identity": "solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field",
+          "Sites": "Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "Value"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field",
+          "Sites": "Registry.Fill() @ Case.cs:18:59-18:72 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "Value"
+          ],
+          "Why": "this allocation is the box in cell 1; both sites touch the box in cell 0 on .NET"
+        }
+      ],
+      "object-read-through-a-memory-constructor": [
+        {
+          "Identity": "solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field",
+          "Sites": "Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "Value"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field",
+          "Sites": "Registry.Fill() @ Case.cs:18:23-18:64 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "Value"
+          ],
+          "Why": "this allocation is the box in cell 1; both sites touch the box in cell 0 on .NET"
+        }
+      ],
+      "object-read-through-a-span": [
+        {
+          "Identity": "solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#3|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field",
+          "Sites": "Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "Value"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|Fixture|alloc|body:Fixture:M:Registry.#ctor#7|Fixture:Box|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Box.Value:Field",
+          "Sites": "Registry.Fill() @ Case.cs:18:52-18:65 (Write) | Registry.Set() @ Case.cs:19:22-19:41 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "Value"
+          ],
+          "Why": "this allocation is the box in cell 1; both sites touch the box in cell 0 on .NET"
+        }
+      ],
+      "read-only-memory-constructor": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Get() @ Case.cs:17:21-17:66 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Get() @ Case.cs:17:21-17:58 (UnknownEffect) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "read-only-memory-from-a-memory": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Get() @ Case.cs:17:76-17:90 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "slice-start-from-a-field": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3]",
+          "Sites": "Registry.Fill() @ Case.cs:19:23-19:57 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[3]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "slice-start-from-a-parameter-against-an-index": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "slice-start-from-a-parameter-both-sides": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(int) @ Case.cs:17:32-17:69 (Write) | Registry.Fill(int) @ Case.cs:17:32-17:69 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both services call Fill(1), so both write cell 1 at this site on .NET"
+        }
+      ],
+      "slices-that-overlap": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.A() @ Case.cs:17:20-17:53 (Write) | Registry.B() @ Case.cs:18:20-18:53 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "span-constructor-window": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:17:23-17:57 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "span-index-inside-the-window": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0..2]",
+          "Sites": "Registry.Fill() @ Case.cs:19:23-19:60 (Write) | Registry.Set() @ Case.cs:20:22-20:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0..2]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "span-of-a-memory-in-a-local": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:17:61-17:72 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "span-read": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Get() @ Case.cs:17:21-17:50 (Read) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "span-slices-merged": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:17:104-17:117 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "span-slices-of-two-arrays-merged": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:18:96-18:109 (Write) | Registry.Set() @ Case.cs:19:22-19:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "string-as-memory": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Registry._text:Field",
+          "Sites": "Registry.Get() @ Case.cs:17:22-17:27 (Read) | Registry.Set() @ Case.cs:18:22-18:34 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_text"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "window-index-moving-with-the-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[?]",
+          "Sites": "Registry.Fill() @ Case.cs:17:47-17:84 (Write) | Registry.Fill() @ Case.cs:17:47-17:84 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[?]"
+          ],
+          "Why": "iterations 0 and 1 both write cell 1 at this site on .NET"
+        }
+      ],
+      "window-index-of-the-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3]",
+          "Sites": "Registry.Fill() @ Case.cs:17:47-17:73 (Write) | Registry.Fill() @ Case.cs:17:47-17:73 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1..3]"
+          ],
+          "Why": "the two iterations of this one site write different cells on .NET, so the site does not race with itself"
+        }
+      ],
+      "window-re-sliced-in-a-loop": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(int) @ Case.cs:17:121-17:139 (Write) | Registry.Set() @ Case.cs:18:22-18:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "windows-at-two-starts-in-one-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0..2]",
+          "Sites": "Registry.Fill() @ Case.cs:17:49-17:82 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0..2]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1..3]",
+          "Sites": "Registry.Fill() @ Case.cs:17:84-17:117 (Write) | Registry.Fill() @ Case.cs:17:84-17:117 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1..3]"
+          ],
+          "Why": "the two iterations of this one site write different cells on .NET, so the site does not race with itself"
+        }
+      ],
+      "windows-of-two-lengths-in-the-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[?]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:17:137-17:155 (Write) | Registry.Fill(bool) @ Case.cs:17:137-17:155 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[?]"
+          ],
+          "Why": "the two iterations of this one site write different cells on .NET, so the site does not race with itself"
+        }
+      ]
+    },
+    "WindowFieldProbeTests": {
+      "callee-alias-beside-a-deep-write": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:37:40-37:46 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:37:55-37:62 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Set() @ Case.cs:38:25-38:50 (Read) | Registry.Write(Memory<int>, int) @ Case.cs:39:48-39:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Set() @ Case.cs:38:25-38:57 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:39:48-39:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "*"
+          ],
+          "Why": "both sites write cell 0 of the one array on .NET; the engine names it by the wildcard past the depth bound (issue 588)"
+        }
+      ],
+      "callee-array-of-a-per-call-object": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:25:25-25:38 (Write) | Writer.Write(int[], int) @ Case.cs:19:38-19:46 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]",
+            "_array.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-array-past-the-depth-bound": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:31:32-31:39 (Read) | Registry.Set() @ Case.cs:32:25-32:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Set() @ Case.cs:32:25-32:50 (Read) | Registry.Write(Memory<int>, int) @ Case.cs:33:48-33:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Set() @ Case.cs:32:25-32:57 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:33:48-33:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "*"
+          ],
+          "Why": "both sites write cell 0 of the one array on .NET; the engine names it by the wildcard past the depth bound (issue 588)"
+        }
+      ],
+      "callee-first-holder-wider": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:27:25-27:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:28:48-28:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_either.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-of-a-per-call-object": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:25:25-25:38 (Write) | Writer.Write(Memory<int>, int) @ Case.cs:19:44-19:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-of-another-object": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Store.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Store|Fixture:Store@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:25:25-25:44 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:26:48-26:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "Cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-of-two-arrays": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:22:25-22:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:22:40-22:53 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-read-feeds-a-write": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Bump(Memory<int>, int) @ Case.cs:24:5-25:33 (ReadModifyWrite) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1002",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-struct-cell-member": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Counter[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton/Counter.Count:Field|[0]",
+          "Sites": "Registry.Set() @ Case.cs:21:25-21:47 (Write) | Registry.Touch(Memory<Counter>, int) @ Case.cs:22:52-22:71 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_counters.Count.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "callee-window-past-the-depth-bound": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:27:32-27:58 (Read) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Set() @ Case.cs:28:25-28:31 (Read) | Registry.Write(Memory<int>, int) @ Case.cs:29:48-29:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Set() @ Case.cs:28:25-28:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:29:48-29:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "*"
+          ],
+          "Why": "both sites write cell 0 of the one array on .NET; the engine names it by the wildcard past the depth bound (issue 588)"
+        }
+      ],
+      "field-alias-beside-a-deep-write": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:37:40-37:46 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:37:49-37:56 (Read) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:37:49-37:68 (Write) | Registry.Set() @ Case.cs:38:25-38:50 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:37:49-37:68 (Write) | Registry.Set() @ Case.cs:38:25-38:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "*"
+          ],
+          "Why": "both sites write cell 0 of the one array on .NET; the engine names it by the wildcard past the depth bound (issue 588)"
+        }
+      ],
+      "field-array-at-the-depth-bound": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:55 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_deep.N.N.N.N.N.N.Cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-array-past-the-depth-bound": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:31:26-31:33 (Read) | Registry.Set() @ Case.cs:32:25-32:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:50 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:31:26-31:45 (Write) | Registry.Set() @ Case.cs:32:25-32:57 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "*"
+          ],
+          "Why": "both sites write cell 0 of the one array on .NET; the engine names it by the wildcard past the depth bound (issue 588)"
+        }
+      ],
+      "field-as-memory": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-conditional-ref": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:22:1-22:6 (Write) | Registry.Set() @ Case.cs:23:40-23:53 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:22:1-22:6 (Write) | Registry.Set() @ Case.cs:23:25-23:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-conversion": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-effect-keeps-its-place": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:52 (UnknownEffect) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which reads this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "field-first-holder-wider": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:26:26-26:45 (Write) | Registry.Set() @ Case.cs:27:25-27:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_either.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-handed-to-a-callee": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Set() @ Case.cs:22:25-22:38 (Write) | Registry.Write(Memory<int>, int) @ Case.cs:23:48-23:61 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-in-cell-argument": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Peek(int) @ Case.cs:22:34-22:35 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-local-slice": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:54 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-memory-ctor": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-of-a-nested-holder": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:25:26-25:45 (Write) | Registry.Set() @ Case.cs:26:25-26:42 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_box.Cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-of-another-object": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Store.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Store|Fixture:Store@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:24:26-24:45 (Write) | Registry.Set() @ Case.cs:25:25-25:44 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "Cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-of-two-arrays": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        },
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:45 (Write) | Registry.Set() @ Case.cs:22:40-22:53 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-over-its-own-array": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:19:26-19:45 (Write) | Registry.Set() @ Case.cs:20:25-20:44 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_window.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-read-feeds-a-write": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-22:35 (ReadModifyWrite) | Registry.Set() @ Case.cs:23:25-23:38 (Write)",
+          "Rule": "DCA1002",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-read-only-read": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:20:30-20:43 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the read site discards a reference to the cell: in Debug and Release IL `_ = _view.Span[0]` calls ReadOnlySpan<int>.get_Item, which returns the cell's address and the result is popped with no ldind, so .NET never loads the cell"
+        }
+      ],
+      "field-read-other-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill() @ Case.cs:21:44-21:59 (Read) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-ref-cell-argument": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Put(int) @ Case.cs:23:35-23:40 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-ref-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:62-21:67 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-ref-local": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:59-21:64 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-ref-readonly-iteration": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:20:89-20:90 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-ref-readonly-local": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:20:70-20:71 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "`_ = c` reads the ref readonly local: in Debug and Release IL the cell's address from ReadOnlySpan<int>.get_Item is loaded with ldind.i4 before the pop, a read of cell 0 against Set's write"
+        }
+      ],
+      "field-ref-readonly-return": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:20:30-20:35 (Read) | Registry.Set() @ Case.cs:21:25-21:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the read site discards a reference to the cell: in Debug and Release IL `_ = At(0)` calls At, which ends in ReadOnlySpan<int>.get_Item and returns the cell's address and the result is popped with no ldind, so .NET never loads the cell"
+        }
+      ],
+      "field-ref-return": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-21:35 (Write) | Registry.Set() @ Case.cs:22:25-22:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-static": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#cctor#0|System.Private.CoreLib:int[]|type-initializer:Fixture:Registry|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:19:26-19:44 (Write) | Registry.Set() @ Case.cs:20:25-20:37 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "Cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-struct-cell-member": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Counter[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton/Counter.Count:Field|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:20:26-20:51 (Write) | Registry.Set() @ Case.cs:21:25-21:47 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_counters.Count.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-struct-member-window-first": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|Fixture:Counter[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton/Counter.Count:Field|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:20:26-20:51 (Write) | Registry.Set() @ Case.cs:21:25-21:47 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_counters.Count.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-window-at-the-depth-bound": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:27:26-27:62 (Write) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "field-window-past-the-depth-bound": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:27:26-27:52 (Read) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:27:26-27:64 (Write) | Registry.Set() @ Case.cs:28:25-28:31 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "*"
+          ],
+          "Why": "one site reads a field of the holder and the other touches an array cell, different storage on .NET"
+        },
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|*.*:Field",
+          "Sites": "Registry.Fill() @ Case.cs:27:26-27:64 (Write) | Registry.Set() @ Case.cs:28:25-28:38 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "*"
+          ],
+          "Why": "both sites write cell 0 of the one array on .NET; the engine names it by the wildcard past the depth bound (issue 588)"
+        }
+      ],
+      "field-window-tie": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#1|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:24:26-24:40 (Write) | Registry.Set() @ Case.cs:25:25-25:39 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_a.[0]",
+            "_b.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "mixed-read-feeds-a-write": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill() @ Case.cs:21:26-22:29 (ReadModifyWrite) | Registry.Set() @ Case.cs:23:25-23:38 (Write)",
+          "Rule": "DCA1002",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ]
+    },
+    "WindowHeapProbeTests": {
+      "cast-as-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#10|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:71 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_boxed.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "cast-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#10|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:82 (Write) | Registry.Set() @ Case.cs:23:22-23:44 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_boxed.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "copy-from-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:77 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which reads this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "copy-from-memory-ctor-at-1-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "copy-from-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:83 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which reads this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "copy-from-memory-read": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:77 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which only reads this cell on .NET, and the other site reads too"
+        }
+      ],
+      "copy-from-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which reads this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "copy-from-span-read": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which only reads this cell on .NET, and the other site reads too"
+        }
+      ],
+      "copy-into-memory-ctor-at-1-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:70-21:99 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "copy-into-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:99 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "copy-into-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:86 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "fill-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:76 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "fill-memory-ctor-at-1-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "fill-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:82 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "fill-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "fill-span-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:75 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "fill-span-outside": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:46-21:69 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[3]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which writes this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "merged-conversion-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "merged-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:24 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "merged-memory-ctor-at-1-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:30-23:59 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "merged-memory-ctor-at-1-other": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:62-23:91 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_other.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "merged-memory-ctor-at-1-outside": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:30-23:59 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[3]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "merged-memory-other": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:24 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "merged-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "merged-span-other": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:11-24:19 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "opaque-read-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:50-21:94 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_bytes.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which reads this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "opaque-read-memory-read": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:50-21:94 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_bytes.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which only reads this cell on .NET, and the other site reads too"
+        }
+      ],
+      "opaque-read-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:50-21:87 (UnknownEffect) | Registry.Set() @ Case.cs:22:22-22:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_bytes.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which reads this cell on .NET; the engine shows it as an unknown effect (TD-034)"
+        }
+      ],
+      "opaque-read-span-read": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#8|System.Private.CoreLib:byte[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:21:50-21:87 (UnknownEffect) | Registry.Set() @ Case.cs:22:26-22:35 (Read)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_bytes.[0]"
+          ],
+          "Why": "the UnknownEffect site is the whole call, which only reads this cell on .NET, and the other site reads too"
+        }
+      ],
+      "returned-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:57 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-memory-ctor-at-1-before": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "returned-memory-ctor-at-1-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "returned-memory-ctor-at-1-outside": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[3]",
+          "Sites": "Registry.Cut() @ Case.cs:21:34-21:63 (UnknownEffect) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[3]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "returned-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:57 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-merged-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-merged-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-merged-memory-ctor-other": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-merged-memory-other": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:63 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-merged-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:58 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-merged-span-other": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#2|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:58 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_other.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-read-only-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:44-22:52 (Read) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the read site discards a reference to the cell: in Debug and Release IL `_ = Cut()[0]` calls ReadOnlySpan<int>.get_Item, which returns the cell's address and the result is popped with no ldind, so .NET never loads the cell"
+        }
+      ],
+      "returned-span-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:52 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "returned-span-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:40-22:52 (Write) | Registry.Set() @ Case.cs:23:22-23:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "stored-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:40-23:59 (Write) | Registry.Set() @ Case.cs:24:22-24:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "stored-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:40-23:59 (Write) | Registry.Set() @ Case.cs:24:22-24:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "string-window-read": [
+        {
+          "Identity": "solution|Fixture|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|Registry._text:Field",
+          "Sites": "Registry.Fill(bool) @ Case.cs:22:44-22:49 (Read) | Registry.Set() @ Case.cs:23:22-23:36 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_text"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "task-run-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:26-24:39 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "task-run-memory-ctor-at-1-before": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:21-23:50 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "task-run-memory-ctor-at-1-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[1]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:23:21-23:50 (UnknownEffect) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "false",
+          "Names": [
+            "_cells.[1]"
+          ],
+          "Why": "the UnknownEffect site is the window's constructor, which touches no cell on .NET"
+        }
+      ],
+      "task-run-memory-ctor-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:26-24:39 (Write) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "both sites touch this storage on .NET and one of them writes"
+        }
+      ],
+      "task-run-read-only-memory-cell": [
+        {
+          "Identity": "solution|alloc|body:Fixture:M:Registry.#ctor#0|System.Private.CoreLib:int[]|di|Fixture:Registry|Fixture:Registry@Singleton|singleton|[0]",
+          "Sites": "Registry.Fill(bool) @ Case.cs:24:30-24:39 (Read) | Registry.Set() @ Case.cs:26:22-26:35 (Write)",
+          "Rule": "DCA1001",
+          "Race": "real",
+          "Names": [
+            "_cells.[0]"
+          ],
+          "Why": "the lambda `() => _ = w.Span[0]` is a Func<int> that returns the value: in Debug and Release IL it loads cell 0 with ldind.i4, a read against Set's write"
+        }
+      ]
+    }
+  }
+}

@@ -9473,6 +9473,61 @@ ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_run_
 ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "windows-at-two-starts-in-one-iteration")	Passed
 ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "windows-of-two-lengths-in-the-iteration")	Passed
 ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "windows-of-two-lengths-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "array-index-and-window-in-one-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-from-a-start")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-index-from-the-end-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-index-from-the-end")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-range-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-range")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-whole-array")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "as-memory-window-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "conversion-and-as-memory-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "implicit-conversion-of-a-segment")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "implicit-conversion-of-the-array")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-constructor-over-the-array")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-constructor-window-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-constructor-window")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-constructors-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-constructors-of-two-arrays-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-field-from-a-conversion-handed-to-a-callee")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-field-from-a-conversion")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-handed-to-a-callee-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-handed-to-a-callee")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-in-a-field")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-in-a-local")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-over-an-array-a-method-returns")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-over-an-array-parameter")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-slice-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "memory-slice")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "object-read-through-a-memory-constructor")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "object-read-through-a-memory")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "object-read-through-a-span")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "read-only-memory-constructor")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "read-only-memory-from-a-memory")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slice-of-a-window-from-a-parameter")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slice-start-from-a-field")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slice-start-from-a-parameter-against-an-index")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slice-start-from-a-parameter-against-another-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slice-start-from-a-parameter-both-sides")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slices-that-do-not-meet")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "slices-that-overlap")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-constructor-window")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-cut-at-a-parameter-handed-to-a-callee")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-index-inside-the-window")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-index-outside-the-window")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-of-a-memory-in-a-local")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-slices-from-a-parameter")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-slices-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "span-slices-of-two-arrays-merged")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "string-as-memory")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "window-cut-at-a-parameter-handed-to-a-callee")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "window-index-moving-with-the-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "window-index-of-the-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "window-re-sliced-in-a-loop")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "windows-at-two-starts-in-one-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "windows-of-two-lengths-in-the-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_answers_as_the_storage_base(name: "windows-of-two-lengths-merged")	Passed
 ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_differs_from_its_base_only_as_named(name: "array-index-and-window-in-one-iteration")	Passed
 ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_differs_from_its_base_only_as_named(name: "as-memory-from-a-start")	Passed
 ConcurrencyHunter.Core.Tests.Engine.MemoryWindowProbeTests.Probe_differs_from_its_base_only_as_named(name: "as-memory-index-from-the-end-against-another-cell")	Passed
@@ -14432,6 +14487,54 @@ ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_run_t
 ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "field-window-tie")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "field-with-a-start")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "mixed-read-feeds-a-write")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-alias-beside-a-deep-write")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-array-of-a-per-call-object")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-array-past-the-depth-bound")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-first-holder-wider")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-holder-beside-a-deep-field")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-of-a-per-call-object")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-of-another-object")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-of-two-arrays")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-read-feeds-a-write")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-struct-cell-member")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "callee-window-past-the-depth-bound")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-alias-beside-a-deep-write")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-array-at-the-depth-bound")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-array-past-the-depth-bound")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-as-memory")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-conditional-ref")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-conversion")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-effect-keeps-its-place")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-first-holder-wider")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-handed-to-a-callee")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-holder-beside-a-deep-field")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-in-cell-argument")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-local-slice")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-memory-ctor")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-of-a-nested-holder")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-of-a-per-call-object")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-of-another-object")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-of-two-arrays")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-other-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-over-its-own-array")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-read-feeds-a-write")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-read-only-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-read-other-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-cell-argument")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-local")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-readonly-iteration")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-readonly-local")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-readonly-return")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-ref-return")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-static")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-struct-cell-member")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-struct-member-window-first")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-window-at-the-depth-bound")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-window-past-the-depth-bound")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-window-tie")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "field-with-a-start")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_answers_as_the_storage_base(name: "mixed-read-feeds-a-write")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_differs_from_slice_2_only_as_named(name: "callee-alias-beside-a-deep-write")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_differs_from_slice_2_only_as_named(name: "callee-array-of-a-per-call-object")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowFieldProbeTests.Probe_differs_from_slice_2_only_as_named(name: "callee-array-past-the-depth-bound")	Passed
@@ -14659,6 +14762,100 @@ ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_run_ti
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "task-run-memory-ctor-at-1-cell")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "task-run-memory-ctor-cell")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_run_time_calls_for_or_as_its_named_difference(name: "task-run-read-only-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "callee-merged-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "callee-merged-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "callee-merged-memory-ctor-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "callee-merged-memory-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "callee-merged-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "callee-merged-span-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "cast-as-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "cast-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-memory-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-memory-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-span-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-from-span-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-into-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-into-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-into-span-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "copy-into-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-memory-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-slice-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-span-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-span-at-1-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-span-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "fill-span-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-conversion-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-at-1-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-at-1-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-ctor-at-1-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-ctor-at-1-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-ctor-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-ctor-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-memory-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-shifts-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-shifts-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-shifts-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-slice-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-slice-at-1-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-slice-at-1-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-at-1-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-at-1-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-ctor-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-ctor-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "merged-span-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "opaque-read-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "opaque-read-memory-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "opaque-read-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "opaque-read-span-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "ref-slot-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "ref-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-memory-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-memory-ctor-at-1-before")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-memory-ctor-at-1-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-merged-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-merged-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-merged-memory-ctor-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-merged-memory-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-merged-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-merged-span-other")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-read-only-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-slice-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-span-at-1-before")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-span-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-span-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-span-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "returned-span-outside")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "stored-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "stored-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "stored-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "string-window-read")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-memory-at-1-before")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-memory-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-memory-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-memory-ctor-at-1-before")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-memory-ctor-at-1-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-memory-ctor-cell")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_answers_as_the_storage_base(name: "task-run-read-only-memory-cell")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_differs_from_its_base_only_as_named(name: "callee-merged-memory-cell")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_differs_from_its_base_only_as_named(name: "callee-merged-memory-ctor-cell")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Probe_differs_from_its_base_only_as_named(name: "callee-merged-memory-ctor-other")	Passed
@@ -14790,6 +14987,71 @@ ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_value_points_as_
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_value_points_as_its_form_calls_for(form: "string-as-memory")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_value_points_as_its_form_calls_for(form: "string-as-span")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WindowHeapProbeTests.Window_without_its_method_id_points_as_today	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_label_of_no_finding_is_refused	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_label_without_its_race_does_not_load	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_probe_named_twice_does_not_load	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_named_exactly_loads(name: "false", race: "False")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_named_exactly_loads(name: "real", race: "Real")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_named_exactly_loads(name: "undecided", race: "Undecided")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\" real\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"0\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"17\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"false, undecided\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"FALSE\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"maybe\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"real \"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"real, false\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"real,false\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "\"Real\"")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "0")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "17")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "null")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.A_race_not_named_exactly_does_not_load(race: "true")	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.An_extra_copy_of_a_finding_fails_the_base	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Base_records_every_probe_of_the_three_families	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageBaseTests.Every_finding_of_the_base_has_one_label	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Every_input_has_its_truth_and_every_difference_its_issue	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "disjoint-twin", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "disjoint-twin", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "disjoint-twin", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "instance-control", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "instance-control", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "instance-control", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "instance-neighbor", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "instance-neighbor", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "instance-neighbor", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "memory", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "memory", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "memory", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "mixed-channel", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "mixed-channel", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "mixed-channel", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "one-array-unknown-index", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "one-array-unknown-index", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "one-array-unknown-index", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "partial-0", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "partial-0", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "partial-0", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shallow", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shallow", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shallow", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-0", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-0", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-0", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-1", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-1", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-1", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-i", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-i", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "shift-i", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "two-arrays-index-zero", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "two-arrays-index-zero", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "two-arrays-index-zero", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "two-arrays-unknown-index", order: FirstWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "two-arrays-unknown-index", order: Natural)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Reference_answers_as_dotnet_calls_for_or_as_its_named_difference(input: "two-arrays-unknown-index", order: SecondWorkerFirst)	Passed
+ConcurrencyHunter.Core.Tests.Engine.WindowStorageReferenceTests.Swapped_orders_start_the_shared_bucket_with_the_service_placed_first	Passed
 ConcurrencyHunter.Core.Tests.Engine.WorkCancellationTests.Analysis_stages_outside_the_pipeline_observe_the_work(stage: "Lock")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WorkCancellationTests.Analysis_stages_outside_the_pipeline_observe_the_work(stage: "Read")	Passed
 ConcurrencyHunter.Core.Tests.Engine.WorkCancellationTests.Analysis_stages_outside_the_pipeline_observe_the_work(stage: "Resolve")	Passed
