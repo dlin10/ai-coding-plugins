@@ -290,6 +290,11 @@ public sealed class LibraryInternalObjectMatrixTests
                 .Concat(instance.Summary.Calls.Select(call => new CallResultValue(call.OperationId)))
                 .SelectMany(value => heap.Resolve(instance.Id, value)))).ToHashSet();
 
+    /// <summary>The pairing of the accesses of two different roots, two by two: for each pair the reference admits, given the two
+    /// accesses alone as the index of that pair sees them, what pairing gives for the two together beyond what it gives for each
+    /// alone.</summary>
+    /// <param name="accesses">The accesses.</param>
+    /// <param name="run">The run whose executions and heap pairing reads.</param>
     private static PairAnalysis Cross(Access[] accesses, ScopeRun run)
     {
         var pairs = new List<AccessPair>();
@@ -302,7 +307,7 @@ public sealed class LibraryInternalObjectMatrixTests
         {
             var first = accesses[i];
             var second = accesses[j];
-            if (first.Root.RootId == second.Root.RootId || ReferenceAdmits(first, second, run.Heap!) is null) continue;
+            if (first.Root.RootId == second.Root.RootId || ReferenceAdmits(first, second, run.Heap!, Through([first, second])) is null) continue;
             var both = InterproceduralPairing.Pair([first, second], run.Executions!, run.Heap!);
             var one = InterproceduralPairing.Pair([first], run.Executions!, run.Heap!);
             var other = InterproceduralPairing.Pair([second], run.Executions!, run.Heap!);

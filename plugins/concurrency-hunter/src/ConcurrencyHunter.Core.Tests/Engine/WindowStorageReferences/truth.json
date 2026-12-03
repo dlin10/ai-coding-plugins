@@ -9,6 +9,11 @@
     "Racing": [],
     "Evidence": "Run on .NET in issue 494's check (scratch issue494-20261201-222632, runtime.json, write_index 1): the write reaches Cells[1] of the same object, and Peek still reads 0 from Cells[0]."
   },
+  "neighbor-read": {
+    "Written": [ "Cells[1]" ],
+    "Racing": [ "Store.Peek" ],
+    "Evidence": "Run on .NET 10.0.404 for issue 595 (scratch e1/unit2-494/neighbor-read-run, runtime.json): _cells and the deep Cells are the object Store.Cells is, the write reaches Cells[1], and Peek, which reads Cells[1], reads 0 before Fill and 2 after it."
+  },
   "disjoint-twin": {
     "Written": [ "Cells[1]" ],
     "Racing": [],

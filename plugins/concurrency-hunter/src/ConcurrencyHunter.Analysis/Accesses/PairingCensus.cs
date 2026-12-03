@@ -35,8 +35,8 @@ internal enum PairBlockKind
 /// <param name="Kind">The enumeration the block is of.</param>
 /// <param name="One">The bucket, or the first bucket of a block of two.</param>
 /// <param name="Other">The second bucket of a block of two; null for the pairs within one bucket.</param>
-/// <param name="Rejected">Whether the enumeration drops the whole block, because a wildcard among the two buckets' first accesses
-/// excludes the other's field.</param>
+/// <param name="Rejected">Whether the enumeration drops the whole block of an open and a closed bucket, because a wildcard among them
+/// leaves out a field by which the other lies under its region and no resource of the one meets one of the other.</param>
 internal readonly record struct PairBlock(PairBlockKind Kind, IReadOnlyList<Access> One, IReadOnlyList<Access>? Other, bool Rejected = false)
 {
     /// <summary>Whether the block is the pairs within one bucket, which <see cref="CandidateIndex.Pairs"/> reports on their first
@@ -49,12 +49,13 @@ internal readonly record struct PairBlock(PairBlockKind Kind, IReadOnlyList<Acce
 
 internal sealed partial class CandidateIndex
 {
-    /// <summary>The blocks of the pairs <see cref="Pairs"/> yields, after the same tests of the buckets' first accesses (issue 492): the
-    /// census of pairing counts a block's pairs from what its buckets add up to instead of enumerating them. The families come in the
-    /// order of <see cref="Pairs"/>, and so do the blocks of each but the field buckets of a region: two of those meet only at two depths
-    /// (<see cref="Meets"/>), so a bucket is compared only with the buckets of the other depths, depth by depth, and never with one of its
-    /// own depth. A block of an open and a closed bucket that <see cref="Pairs"/> leaves out because a wildcard first access excludes the
-    /// other's field is given as rejected; a pair the enumeration drops within a block it yields is still in that block
+    /// <summary>The blocks of the pairs <see cref="Pairs"/> yields, after the same tests of the buckets (issue 492): the census of pairing
+    /// counts a block's pairs from what its buckets add up to instead of enumerating them. The families come in the order of
+    /// <see cref="Pairs"/>, and so do the blocks of each but the field buckets of a region: two of those meet only at two depths
+    /// (<see cref="Meets(AccessResource, AccessResource, HeapSolution)"/>), so a bucket is compared only with the buckets of the other
+    /// depths, depth by depth, and never with one of its own depth. The blocks of an open and a closed bucket are those
+    /// <see cref="Pairs"/> enumerates, each pair of buckets once; one it leaves out because a wildcard leaves out every field by which the
+    /// other lies under its region is given as rejected; a pair the enumeration drops within a block it yields is still in that block
     /// (<see cref="Keeps"/>).</summary>
     /// <param name="tested">Told of each pair of buckets compared to find a block of two, so that a caller can bound that work; null for
     /// no one.</param>
@@ -132,47 +133,10 @@ internal sealed partial class CandidateIndex
             }
         }
 
-        // The open regions in region order, and the closed regions of each scope and group in region order, as Pairs lists them.
-        var open = new List<RegionBuckets>();
-        var closedOf = new Dictionary<(string Scope, string Group), List<RegionBuckets>>();
-        foreach (var region in _regionOrder)
+        foreach (var block in OpenRegionBlocks(tested))
         {
             WorkCancellation.Check();
-            var heapRegion = _heap.Regions[region.RegionId];
-            if (heapRegion.IsOpen)
-            {
-                open.Add(region);
-                continue;
-            }
-
-            if (!closedOf.TryGetValue((region.Scope, heapRegion.Group), out var closed))
-                closedOf.Add((region.Scope, heapRegion.Group), closed = []);
-            closed.Add(region);
-        }
-
-        foreach (var openRegion in open)
-        {
-            WorkCancellation.Check();
-            if (!closedOf.TryGetValue((openRegion.Scope, _heap.Regions[openRegion.RegionId].Group), out var closedRegions))
-                continue;
-            foreach (var closed in closedRegions)
-            {
-                WorkCancellation.Check();
-                foreach (var openBucket in Filled(openRegion))
-                {
-                    WorkCancellation.Check();
-                    foreach (var closedBucket in Filled(closed))
-                    {
-                        WorkCancellation.Check();
-                        tested?.Invoke();
-                        // Meets asks the same before anything else, so a block it leaves out for this is one it would have met.
-                        if (!Keeps(openBucket[0].Resource, closedBucket[0].Resource))
-                            yield return new PairBlock(PairBlockKind.OpenRegion, openBucket, closedBucket, Rejected: true);
-                        else if (Meets(openBucket[0].Resource, closedBucket[0].Resource, _heap) is { Enumeration: PairEnumeration.OpenRegion })
-                            yield return new PairBlock(PairBlockKind.OpenRegion, openBucket, closedBucket);
-                    }
-                }
-            }
+            yield return new PairBlock(PairBlockKind.OpenRegion, block.Open, block.Closed, Rejected: block.Verdict == OpenVerdict.Rejected);
         }
     }
 

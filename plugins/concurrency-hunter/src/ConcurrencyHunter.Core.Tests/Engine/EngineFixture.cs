@@ -230,7 +230,8 @@ public static class EngineFixture
 
     /// <summary>The pairing before the candidate index, kept as the tests' reference: every unordered pair of non-construction-local
     /// accesses is tested against the rule that admits it (one resource; one collection's cells; one region's storage continuing another's
-    /// or a wildcard on either side; an open region and a closed region of its group, by the same rule or with a wildcard on either side),
+    /// or a wildcard on either side; a wildcard and a resource whose bucket lies under its region; an open region and a closed region of
+    /// its group, by the same rule or with a wildcard on either side), given the regions each bucket of the list lies under (ADR 0044),
     /// then compared as the index's <c>Consider</c> compares it. An access recorded once with its executions is paired as its
     /// executions' copies were before (ADR 0038), each a view of its own in collection order, the views of one execution in the order of
     /// their content (ADR 0042), as pairing orders the pairs it finds. That content order is the production one, so the reference cannot
@@ -251,11 +252,12 @@ public static class EngineFixture
         var assumed = new SortedDictionary<string, long>(StringComparer.Ordinal);
         var counted = 0L;
         var suppressed = 0L;
+        var through = Through(candidates);
         for (var i = 0; i < candidates.Length; i++)
         {
             for (var j = i; j < candidates.Length; j++)
             {
-                if (ReferenceAdmits(candidates[i], candidates[j], heap) is { } admitted)
+                if (ReferenceAdmits(candidates[i], candidates[j], heap, through) is { } admitted)
                     Consider(admitted.First, admitted.Second, admitted.Reported, admitted.Uncertainties);
             }
         }
@@ -307,24 +309,66 @@ public static class EngineFixture
             ownership.Kind == OwnershipKind.ThreadConfined;
     }
 
+    /// <summary>For each resource of a list's accesses, the resources of every access of its bucket: of the accesses whose identity has
+    /// its parts (<see cref="AccessResource.KeyIn"/>, the index's bucket key, not the joined text, which two buckets can share), or of its
+    /// region's wildcards for a wildcard. Which regions a bucket lies under, and by which resources, is what the reference rule reads of
+    /// it (<see cref="CandidateIndex.Meets(AccessResource, AccessResource, HeapSolution, Func{AccessResource, IReadOnlyList{AccessResource}})"/>).</summary>
+    /// <param name="accesses">The accesses of one scope, each one or each a view of one execution.</param>
+    internal static Func<AccessResource, IReadOnlyList<AccessResource>> Through(IEnumerable<Access> accesses)
+    {
+        var numbers = new TextNumbers();
+        var buckets = new Dictionary<ResourceKey, List<AccessResource>>();
+        var wildcards = new Dictionary<(string Scope, string? RegionId), List<AccessResource>>();
+        foreach (var access in accesses)
+            BucketOf(access.Resource).Add(access.Resource);
+        return BucketOf;
+
+        List<AccessResource> BucketOf(AccessResource resource)
+        {
+            List<AccessResource>? bucket;
+            if (resource.IsWildcard)
+            {
+                if (!wildcards.TryGetValue((resource.Scope, resource.RegionId), out bucket))
+                    wildcards.Add((resource.Scope, resource.RegionId), bucket = []);
+            }
+            else if (!buckets.TryGetValue(resource.KeyIn(numbers), out bucket))
+                buckets.Add(resource.KeyIn(numbers), bucket = []);
+
+            return bucket;
+        }
+    }
+
     /// <summary>Whether the reference admits two accesses, oriented and reported as the candidate index does, or null: the index's own
-    /// rule of which resources meet (<see cref="CandidateIndex.Meets"/>), asked of every pair. A pair within one bucket is reported on its
-    /// earlier side; one of one execution has no earlier side, and the content of its two sides puts one first (ADR 0042).</summary>
+    /// rule of which resources meet, given the regions their buckets lie under
+    /// (<see cref="CandidateIndex.Meets(AccessResource, AccessResource, HeapSolution, Func{AccessResource, IReadOnlyList{AccessResource}})"/>),
+    /// asked of every pair. A pair within one bucket is reported on its earlier side; one of one execution has no earlier side, and the
+    /// content of its two sides puts one first (ADR 0042).</summary>
     /// <param name="one">The earlier access of the all-pairs loop.</param>
     /// <param name="other">The later access.</param>
     /// <param name="heap">The heap whose regions say which are open and which group they are of.</param>
-    internal static (Access First, Access Second, AccessResource Reported, IReadOnlyList<string> Uncertainties)? ReferenceAdmits(Access one, Access other,
-                                                                                                                                HeapSolution heap)
+    /// <param name="through">The resources of every access of a resource's bucket in the reference's list (<see cref="Through"/>).</param>
+    internal static ReferenceAdmission? ReferenceAdmits(Access one, Access other, HeapSolution heap,
+                                                        Func<AccessResource, IReadOnlyList<AccessResource>> through)
     {
-        if (CandidateIndex.Meets(one.Resource, other.Resource, heap) is not { } meeting)
+        if (CandidateIndex.Meets(one.Resource, other.Resource, heap, through) is not { } meeting)
             return null;
         var (first, second) = ReferenceEquals(meeting.First, one.Resource) ? (one, other) : (other, one);
         var reported = meeting.Reported;
         if (AccessResource.SameIdentity(one.Resource, other.Resource) && one.ExecutionId == other.ExecutionId &&
             PairContent.CompareViews(first, second) > 0)
             (first, second, reported) = (second, first, second.Resource);
-        return (first, second, reported, meeting.Enumeration == PairEnumeration.OpenRegion ? first.Uncertainties : []);
+        return new ReferenceAdmission(first, second, reported, meeting.Enumeration == PairEnumeration.OpenRegion ? first.Uncertainties : [],
+                                      meeting.Enumeration);
     }
+
+    /// <summary>A pair the reference admits, oriented and reported as the candidate index does.</summary>
+    /// <param name="First">The pair's first access.</param>
+    /// <param name="Second">The pair's other access.</param>
+    /// <param name="Reported">The resource the pair is reported on.</param>
+    /// <param name="Uncertainties">The uncertainties the pair carries.</param>
+    /// <param name="Enumeration">The enumeration of the index the rule says gives the pair.</param>
+    internal sealed record ReferenceAdmission(Access First, Access Second, AccessResource Reported, IReadOnlyList<string> Uncertainties,
+                                              PairEnumeration Enumeration);
 
     private static IEnumerable<INamedTypeSymbol> Types(INamespaceSymbol @namespace) =>
         @namespace.GetTypeMembers().SelectMany(NestedAndSelf).Concat(@namespace.GetNamespaceMembers().SelectMany(Types));

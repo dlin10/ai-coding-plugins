@@ -180,6 +180,8 @@ public sealed class PathOverlapMatrixTests
         }
     }
 
+    /// <summary>In every cell of the matrix the index and the reference, given the two accesses alone, agree on whether they meet, and
+    /// meet where the cell expects, or wider where the cell is known to be.</summary>
     [Fact]
     public void Every_cell_meets_as_expected()
     {
@@ -189,7 +191,7 @@ public sealed class PathOverlapMatrixTests
             var (heap, a, b) = Place(cell);
             var expected = Expected(cell).Meets;
             var indexed = IndexPair(heap, a, b) is not null;
-            var reference = ReferenceAdmits(a, b, heap) is not null;
+            var reference = ReferenceAdmits(a, b, heap, Through([a, b])) is not null;
             if (indexed != reference)
                 wrong.Add($"{cell}: index {indexed}, reference {reference}");
             else if (indexed != expected && !(indexed && KnownWider.Contains(cell)))
@@ -199,6 +201,8 @@ public sealed class PathOverlapMatrixTests
         Assert.Empty(wrong);
     }
 
+    /// <summary>In every cell that meets, the index and the reference, given the two accesses alone, name the pair by the side the
+    /// cell expects.</summary>
     [Fact]
     public void Every_meeting_pair_is_named_as_expected()
     {
@@ -208,7 +212,7 @@ public sealed class PathOverlapMatrixTests
             var (heap, a, b) = Place(cell);
             var named = Expected(cell).Named;
             var indexed = IndexPair(heap, a, b)?.Reported;
-            var reference = ReferenceAdmits(a, b, heap)?.Reported;
+            var reference = ReferenceAdmits(a, b, heap, Through([a, b]))?.Reported;
             foreach (var (source, reported) in new[] { ("index", indexed), ("reference", reference) })
             {
                 if (!Named(reported, a, b, named))

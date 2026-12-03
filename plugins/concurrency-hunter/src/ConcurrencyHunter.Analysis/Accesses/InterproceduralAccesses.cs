@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using ConcurrencyHunter.Analysis;
@@ -7309,10 +7310,13 @@ internal sealed record CandidatePair(Access First, Access Second, AccessResource
 
 /// <summary>
 /// The buckets of one scope's non-construction-local accesses (R4): a resource bucket per resource identity, and a wildcard bucket per
-/// scope and region, never a resource bucket. Each unordered pair that may race comes from exactly one enumeration: within a resource
-/// bucket; between two cell buckets of one collection; between two field buckets of one region whose storage one continues the other's
-/// (R3); within a wildcard bucket and between it and its region's resource buckets; or between an open region's bucket and a closed
-/// region of its group. Which buckets meet and which resource names their pair is <see cref="Meets"/>'s alone.
+/// scope and region, never a resource bucket. A field's bucket lies under its region; a collection's bucket under the region of each
+/// of its accesses (ADR 0044). Each unordered pair that may race comes from exactly one enumeration, once: within a resource bucket;
+/// between two cell buckets of one collection; between two field buckets of one region whose storage one continues the other's (R3);
+/// within a wildcard bucket and between it and each resource bucket under its region; or between a bucket under an open region and a
+/// bucket under a closed region of its group, unless the one is that region's wildcard bucket and the other lies under it. Which
+/// resources meet and which names their pair is <see cref="Meets(AccessResource, AccessResource, HeapSolution)"/>'s, asked of the
+/// resources by which each bucket lies under its region (<see cref="Judge"/>).
 /// </summary>
 internal sealed partial class CandidateIndex
 {
@@ -7340,6 +7344,14 @@ internal sealed partial class CandidateIndex
     private readonly List<RegionBuckets> _regionOrder = [];
     private readonly Dictionary<Access, int> _positions = new(ReferenceEqualityComparer.Instance);
     private readonly HeapSolution _heap;
+
+    /// <summary>The regions a bucket lies under, for each bucket that lies under more than one: a collection's bucket lies under the
+    /// region of each of its accesses (ADR 0044), every other bucket under its first access's region alone.</summary>
+    private readonly Dictionary<List<Access>, List<string>> _lodged = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>The resources by which a collection's or a wildcard's bucket lies under a region (<see cref="Through"/>), as the
+    /// open-region enumeration first asks for them.</summary>
+    private readonly Dictionary<(List<Access> Bucket, string RegionId), IReadOnlyList<AccessResource>> _through = [];
 
     private CandidateIndex(HeapSolution heap, IComparer<string> bucketOrder)
     {
@@ -7396,6 +7408,8 @@ internal sealed partial class CandidateIndex
                     members.Add(bucket);
                 }
             }
+            else if (access.Resource.RegionId != bucket[0].Resource.RegionId)
+                index.Lodge(bucket, region);
 
             bucket.Add(access);
         }
@@ -7419,6 +7433,408 @@ internal sealed partial class CandidateIndex
         return region;
     }
 
+    /// <summary>Puts a bucket under one more region, once: an access reached its collection through that region (ADR 0044).</summary>
+    /// <param name="bucket">The bucket, whose first access's region it already lies under.</param>
+    /// <param name="region">The region of the access.</param>
+    private void Lodge(List<Access> bucket, RegionBuckets region)
+    {
+        if (!_lodged.TryGetValue(bucket, out var regions))
+            _lodged.Add(bucket, regions = [bucket[0].Resource.RegionId!]);
+        if (regions.Contains(region.RegionId))
+            return;
+        regions.Add(region.RegionId);
+        region.Resources.Add(bucket);
+    }
+
+    /// <summary>Whether a bucket lies under a region: a resource bucket under each region it was registered under, a wildcard bucket
+    /// under its own.</summary>
+    /// <param name="bucket">The bucket.</param>
+    /// <param name="regionId">The region.</param>
+    private bool LiesUnder(List<Access> bucket, string regionId) =>
+        _lodged.TryGetValue(bucket, out var regions) ? regions.Contains(regionId) : bucket[0].Resource.RegionId == regionId;
+
+    /// <summary>The resources by which a bucket lies under a region, one for each way its accesses came through it that
+    /// <see cref="Meets(AccessResource, AccessResource, HeapSolution)"/> can tell apart: one for each <see cref="LodgingKey"/>, so that no
+    /// two of them have equal keys. A bucket's identity does not fix them: a collection is reached by several paths, a collection the
+    /// heap does not resolve and a struct field are named by their member whatever path of the region reached them, the fields below a
+    /// cell are named without their assembly, and a wildcard bucket's wildcards leave out different fields. The list is in the order the
+    /// fold met the accesses, which nothing reads: <see cref="Judge"/> asks whether some pair meets and, where pairs disagree, takes the
+    /// least by their keys. Each access of the bucket on the region is read once, and its key is made unless an earlier access held the
+    /// very resource.</summary>
+    /// <param name="bucket">The bucket.</param>
+    /// <param name="regionId">A region the bucket lies under.</param>
+    private IReadOnlyList<AccessResource> Through(List<Access> bucket, string regionId)
+    {
+        if (bucket.Count == 1)
+            return [bucket[0].Resource];
+        if (_through.TryGetValue((bucket, regionId), out var known))
+            return known;
+        var through = new List<AccessResource>();
+        var met = new HashSet<AccessResource>(ReferenceEqualityComparer.Instance);
+        var keys = new HashSet<LodgingKey>();
+        foreach (var access in bucket)
+        {
+            WorkCancellation.Check();
+            if (access.Resource.RegionId == regionId && met.Add(access.Resource) && keys.Add(LodgingKey.Of(access.Resource)))
+                through.Add(access.Resource);
+        }
+
+        _through.Add((bucket, regionId), through);
+        return through;
+    }
+
+    /// <summary>What <see cref="Meets(AccessResource, AccessResource, HeapSolution)"/> reads of a resource on its region beyond what its
+    /// bucket's identity fixes, kept part by part: the root field a wildcard may leave out; for a wildcard the fields it leaves out, in
+    /// ordinal order; for any other resource its path, the identity of its member and each member of its chain as
+    /// <see cref="Continues"/> compares them. Two keys are equal, and are ordered, part by part and element by element in ordinal order,
+    /// a shorter list before a longer one it begins, so no text joined from the parts decides anything. Two resources of one bucket on
+    /// one region with equal keys meet every other resource alike.</summary>
+    /// <param name="Root">The key of the root field the path starts with, empty where the analysis names none.</param>
+    /// <param name="Excluded">For a wildcard, the keys of the fields it leaves out, in ordinal order; empty otherwise.</param>
+    /// <param name="Path">For a resource that is no wildcard, its path; empty for a wildcard.</param>
+    /// <param name="Member">For a resource that is no wildcard, the identity of its member; empty for a wildcard.</param>
+    /// <param name="Chain">For a resource that is no wildcard, each member of its chain as it is compared; empty for a wildcard.</param>
+    private sealed record LodgingKey(string Root, IReadOnlyList<string> Excluded, IReadOnlyList<string> Path, string Member,
+                                     IReadOnlyList<string> Chain) : IComparable<LodgingKey>
+    {
+        /// <summary>The key of a resource.</summary>
+        /// <param name="resource">The resource.</param>
+        internal static LodgingKey Of(AccessResource resource)
+        {
+            var root = resource.Storage?.Fields.FirstOrDefault() is { } field ? FieldSlot.Key(field) : string.Empty;
+            return resource.IsWildcard
+                ? new LodgingKey(root, [.. resource.WildcardExclusions.Order(StringComparer.Ordinal)], [], string.Empty, [])
+                : new LodgingKey(root, [], resource.AccessPath, MemberIdentity(resource),
+                                 [.. Enumerable.Range(0, Length(resource)).Select(at => Link(resource, at))]);
+        }
+
+        /// <summary>Whether two keys are equal part by part.</summary>
+        /// <param name="other">The other key.</param>
+        public bool Equals(LodgingKey? other) => other is not null && CompareTo(other) == 0;
+
+        /// <summary>A hash of every part.</summary>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            hash.Add(Root, StringComparer.Ordinal);
+            hash.Add(Member, StringComparer.Ordinal);
+            foreach (var part in new[] { Excluded, Path, Chain })
+            {
+                hash.Add(part.Count);
+                // bounded: the elements of one part of a key.
+                foreach (var element in part)
+                    hash.Add(element, StringComparer.Ordinal);
+            }
+
+            return hash.ToHashCode();
+        }
+
+        /// <summary>How two keys compare: the root field, the excluded fields, the path, the member, then the chain.</summary>
+        /// <param name="other">The other key.</param>
+        public int CompareTo(LodgingKey? other)
+        {
+            if (other is null)
+                return 1;
+            var order = string.CompareOrdinal(Root, other.Root);
+            if (order == 0)
+                order = Compare(Excluded, other.Excluded);
+            if (order == 0)
+                order = Compare(Path, other.Path);
+            if (order == 0)
+                order = string.CompareOrdinal(Member, other.Member);
+            return order != 0 ? order : Compare(Chain, other.Chain);
+        }
+
+        /// <summary>How two lists of texts compare, element by element in ordinal order, a shorter one before a longer one it
+        /// begins.</summary>
+        /// <param name="one">One list.</param>
+        /// <param name="other">The other list.</param>
+        private static int Compare(IReadOnlyList<string> one, IReadOnlyList<string> other)
+        {
+            // bounded: the elements of the shorter list.
+            for (var at = 0; at < Math.Min(one.Count, other.Count); at++)
+            {
+                var order = string.CompareOrdinal(one[at], other[at]);
+                if (order != 0)
+                    return order;
+            }
+
+            return one.Count.CompareTo(other.Count);
+        }
+    }
+
+    /// <summary>How a bucket of an open region and a bucket of a closed region of its group meet.</summary>
+    internal enum OpenVerdict
+    {
+        /// <summary>They do not meet.</summary>
+        None,
+
+        /// <summary>They do not meet, and a wildcard among them leaves out a field by which the other lies under its region.</summary>
+        Rejected,
+
+        /// <summary>They meet, and a pair is reported on its open side's resource, the longer path.</summary>
+        ReportedOpen,
+
+        /// <summary>They meet, and a pair is reported on its closed side's resource.</summary>
+        ReportedClosed
+    }
+
+    /// <summary>How two buckets meet across an alias group, judged by every resource by which each lies under its region rather than by
+    /// its first access: they meet when some resource of the open side meets some resource of the closed side as an open and a closed
+    /// region do (<see cref="Meets(AccessResource, AccessResource, HeapSolution)"/>), and are rejected when none does and a wildcard left
+    /// one out. The two resources that meet name the pair by the closed side, or by the open side where its path is the longer; where
+    /// two such pairs of resources would name different sides, the pair whose open side's key (<see cref="LodgingKey"/>) comes first,
+    /// then whose closed side's key does, names it. The choice is strict where each side has one resource for each key, as
+    /// <see cref="Through"/> gives them; where a side has several resources of one key, as the reference gives them, they meet alike, so
+    /// the least pair names one side. Whether they meet, whether they are rejected and which side names them read no order of the
+    /// resources.</summary>
+    /// <param name="throughOpen">The resources by which the open side lies under the open region.</param>
+    /// <param name="throughClosed">The resources by which the closed side lies under the closed region.</param>
+    /// <param name="heap">The heap whose regions say which are open and which group they are of.</param>
+    internal static OpenVerdict Judge(IReadOnlyList<AccessResource> throughOpen, IReadOnlyList<AccessResource> throughClosed,
+                                      HeapSolution heap)
+    {
+        var excluded = false;
+        OpenVerdict? side = null;
+        var disagree = false;
+        foreach (var one in throughOpen)
+        {
+            WorkCancellation.Check();
+            foreach (var other in throughClosed)
+            {
+                WorkCancellation.Check();
+                if (!Keeps(one, other))
+                {
+                    excluded = true;
+                    continue;
+                }
+
+                if (Verdict(one, other, heap) is { } verdict)
+                {
+                    disagree |= side is { } seen && seen != verdict;
+                    side ??= verdict;
+                }
+            }
+        }
+
+        if (side is not { } found)
+            return excluded ? OpenVerdict.Rejected : OpenVerdict.None;
+        if (!disagree)
+            return found;
+        (LodgingKey Open, LodgingKey Closed)? least = null;
+        foreach (var one in throughOpen)
+        {
+            WorkCancellation.Check();
+            foreach (var other in throughClosed)
+            {
+                WorkCancellation.Check();
+                if (!Keeps(one, other) || Verdict(one, other, heap) is not { } verdict)
+                    continue;
+                var (open, closed) = (LodgingKey.Of(one), LodgingKey.Of(other));
+                if (least is not { } kept || Precedes(open, closed, kept))
+                    (least, found) = ((open, closed), verdict);
+            }
+        }
+
+        return found;
+
+        static bool Precedes(LodgingKey open, LodgingKey closed, (LodgingKey Open, LodgingKey Closed) kept)
+        {
+            var order = open.CompareTo(kept.Open);
+            return order < 0 || order == 0 && closed.CompareTo(kept.Closed) < 0;
+        }
+    }
+
+    /// <summary>The side that names the pair of an open region's resource and a closed region's resource of its group that meet, or null
+    /// where they do not meet so.</summary>
+    /// <param name="open">The open region's resource.</param>
+    /// <param name="closed">The closed region's resource.</param>
+    /// <param name="heap">The heap whose regions say which are open and which group they are of.</param>
+    private static OpenVerdict? Verdict(AccessResource open, AccessResource closed, HeapSolution heap) =>
+        Meets(open, closed, heap) is { Enumeration: PairEnumeration.OpenRegion } meeting
+            ? ReferenceEquals(meeting.Reported, closed) ? OpenVerdict.ReportedClosed : OpenVerdict.ReportedOpen
+            : null;
+
+    /// <summary>Which of two buckets is the open side of their pair across an alias group, and through which regions: of two buckets
+    /// that meet through several pairs of regions, the orientation that comes first orients them.</summary>
+    /// <param name="OpenRegion">The open region.</param>
+    /// <param name="ClosedRegion">The closed region.</param>
+    /// <param name="OpenSide">A resource of the open side's bucket, which has that bucket's identity.</param>
+    private sealed record Orientation(string OpenRegion, string ClosedRegion, AccessResource OpenSide)
+    {
+        /// <summary>Whether this orientation comes before another: by the ordinal order of the open regions' identities, then of the
+        /// closed ones', then, for two buckets that each lie under both regions, by the parts of the open side's identity one by one
+        /// (<see cref="AccessResource.PARTS_ORDER"/>). A region's identity is its name with its creation context, which the heap gives
+        /// before accesses are collected, and a bucket's identity is its resource's, so the choice does not read the order of the fold.
+        /// It is strict: two orientations of one pair of buckets through the same regions put the two buckets on the open side, and two
+        /// buckets differ in at least one part of their identities, which their joined texts need not show.</summary>
+        /// <param name="other">The other orientation.</param>
+        internal bool ComesBefore(Orientation other)
+        {
+            var order = string.CompareOrdinal(OpenRegion, other.OpenRegion);
+            if (order == 0)
+                order = string.CompareOrdinal(ClosedRegion, other.ClosedRegion);
+            return order != 0 ? order < 0 : AccessResource.PARTS_ORDER.Compare(OpenSide, other.OpenSide) < 0;
+        }
+    }
+
+    /// <summary>A block of the open-region enumeration: a bucket under an open region, a bucket under a closed region of its group, and
+    /// how they meet.</summary>
+    /// <param name="Open">The open side's bucket.</param>
+    /// <param name="Closed">The closed side's bucket.</param>
+    /// <param name="Orientation">The regions the two lie under and which side is open.</param>
+    /// <param name="Verdict">How they meet.</param>
+    private sealed record OpenBlock(List<Access> Open, List<Access> Closed, Orientation Orientation, OpenVerdict Verdict)
+    {
+        /// <summary>Whether this block is given rather than another block of the same two buckets: one that meets before a rejected one,
+        /// then the one whose orientation comes first (<see cref="Orientation.ComesBefore"/>).</summary>
+        /// <param name="kept">The block kept so far.</param>
+        internal bool Precedes(OpenBlock kept) =>
+            (Verdict == OpenVerdict.Rejected) != (kept.Verdict == OpenVerdict.Rejected)
+                ? kept.Verdict == OpenVerdict.Rejected
+                : Orientation.ComesBefore(kept.Orientation);
+    }
+
+    /// <summary>Two buckets as one key, whichever comes first.</summary>
+    private sealed class UnorderedBuckets : IEqualityComparer<(List<Access> One, List<Access> Other)>
+    {
+        internal static readonly UnorderedBuckets INSTANCE = new();
+
+        /// <summary>Whether two pairs hold the same two buckets, in either order.</summary>
+        /// <param name="x">One pair.</param>
+        /// <param name="y">The other pair.</param>
+        public bool Equals((List<Access> One, List<Access> Other) x, (List<Access> One, List<Access> Other) y) =>
+            ReferenceEquals(x.One, y.One) && ReferenceEquals(x.Other, y.Other) || ReferenceEquals(x.One, y.Other) && ReferenceEquals(x.Other, y.One);
+
+        /// <summary>A hash of the two buckets that does not depend on their order.</summary>
+        /// <param name="pair">The pair.</param>
+        public int GetHashCode((List<Access> One, List<Access> Other) pair) =>
+            RuntimeHelpers.GetHashCode(pair.One) ^ RuntimeHelpers.GetHashCode(pair.Other);
+    }
+
+    /// <summary>The blocks of the open-region enumeration, each pair of buckets once: every bucket under an open region with every bucket
+    /// under a closed region of its scope and group, their wildcard buckets among them, judged by <see cref="Judge"/>. A bucket is not
+    /// paired with itself, whose pairs are its own, and a region's wildcard bucket is not paired here with a bucket that lies under its
+    /// region, whose pairs the wildcard's enumeration gives and names (ADR 0044). A bucket under more than one region can meet another
+    /// through more than one pair of regions; the two are then one block, the one <see cref="OpenBlock.Precedes"/> chooses.</summary>
+    /// <param name="tested">Told of each pair of buckets compared; null for no one.</param>
+    private IEnumerable<OpenBlock> OpenRegionBlocks(Action? tested)
+    {
+        // Each region is looked up once, and the closed regions of each scope and group are listed once, in region order, so that an open
+        // region meets them without a pass over every region.
+        var regions = _regionOrder.Select(region => (Buckets: region, Heap: _heap.Regions[region.RegionId])).ToArray();
+        var closedOf = regions.Where(region => !region.Heap.IsOpen).ToLookup(region => (region.Buckets.Scope, region.Heap.Group), region => region.Buckets);
+        Dictionary<(List<Access> One, List<Access> Other), OpenBlock>? lodged = null;
+        foreach (var (open, heapRegion) in regions.Where(region => region.Heap.IsOpen))
+        {
+            WorkCancellation.Check();
+            foreach (var closed in closedOf[(open.Scope, heapRegion.Group)])
+            {
+                WorkCancellation.Check();
+                foreach (var openBucket in Filled(open))
+                {
+                    WorkCancellation.Check();
+                    foreach (var closedBucket in Filled(closed))
+                    {
+                        WorkCancellation.Check();
+                        tested?.Invoke();
+                        if (ReferenceEquals(openBucket, closedBucket) ||
+                            ReferenceEquals(openBucket, open.Wildcard) && LiesUnder(closedBucket, open.RegionId) ||
+                            ReferenceEquals(closedBucket, closed.Wildcard) && LiesUnder(openBucket, closed.RegionId))
+                            continue;
+                        var verdict = Judge(Through(openBucket, open.RegionId), Through(closedBucket, closed.RegionId), _heap);
+                        if (verdict == OpenVerdict.None)
+                            continue;
+                        var orientation = new Orientation(open.RegionId, closed.RegionId, openBucket[0].Resource);
+                        var block = new OpenBlock(openBucket, closedBucket, orientation, verdict);
+                        // Two buckets each under one region meet through that one pair of regions alone.
+                        if (!_lodged.ContainsKey(openBucket) && !_lodged.ContainsKey(closedBucket))
+                        {
+                            yield return block;
+                            continue;
+                        }
+
+                        lodged ??= new Dictionary<(List<Access> One, List<Access> Other), OpenBlock>(UnorderedBuckets.INSTANCE);
+                        if (!lodged.TryGetValue((openBucket, closedBucket), out var kept) || block.Precedes(kept))
+                            lodged[(openBucket, closedBucket)] = block;
+                    }
+                }
+            }
+        }
+
+        if (lodged is null)
+            yield break;
+        foreach (var block in lodged.Values)
+        {
+            WorkCancellation.Check();
+            yield return block;
+        }
+    }
+
+    /// <summary>A pair of an open and a closed region two buckets lie under, as the reference rule chooses among them.</summary>
+    /// <param name="Orientation">The two regions and the open side.</param>
+    /// <param name="OneOpen">Whether the first resource asked about is on the open side.</param>
+    /// <param name="Verdict">How the two buckets meet through them.</param>
+    private sealed record RegionPairing(Orientation Orientation, bool OneOpen, OpenVerdict Verdict);
+
+    /// <summary>
+    /// Whether two accesses' resources meet as the index pairs them, given every resource by which each one's bucket lies under its
+    /// regions: the rule the tests' reference asks of every pair (ADR 0044). A wildcard that leaves out the other's root field meets it
+    /// not at all. Two resources that meet by <see cref="Meets(AccessResource, AccessResource, HeapSolution)"/> as one resource, two
+    /// cells of one collection or two depths of one region's storage meet so. A wildcard meets a resource whose bucket lies under its
+    /// region as the wildcard's pair, named by the wildcard. Otherwise the two meet across an alias group when a region one bucket lies
+    /// under is open, a region the other lies under is a closed one of its group, and <see cref="Judge"/> says they meet there; of several
+    /// such pairs of regions, the orientation that comes first (<see cref="Orientation.ComesBefore"/>) orients the pair.
+    /// </summary>
+    /// <param name="one">One access's resource.</param>
+    /// <param name="other">The other access's resource.</param>
+    /// <param name="heap">The heap whose regions say which are open and which group they are of.</param>
+    /// <param name="through">For a resource, the resources of every access of its bucket: its resource bucket, or its region's wildcard
+    /// bucket.</param>
+    internal static Meeting? Meets(AccessResource one, AccessResource other, HeapSolution heap,
+                                   Func<AccessResource, IReadOnlyList<AccessResource>> through)
+    {
+        if (!Keeps(one, other))
+            return null;
+        var plain = Meets(one, other, heap);
+        if (plain is { Enumeration: PairEnumeration.Resource })
+            return plain;
+        var (ones, others) = (through(one), through(other));
+        if (one.IsWildcard != other.IsWildcard)
+        {
+            var wildcard = one.IsWildcard ? one : other;
+            var (resource, lodgings) = one.IsWildcard ? (other, others) : (one, ones);
+            if (lodgings.Any(lodging => lodging.RegionId == wildcard.RegionId))
+                return new Meeting(PairEnumeration.Wildcard, wildcard, resource, wildcard);
+        }
+        else if (one.IsWildcard && one.RegionId == other.RegionId)
+            return plain;
+
+        RegionPairing? chosen = null;
+        foreach (var oneRegion in ones.Select(lodging => lodging.RegionId!).Distinct(StringComparer.Ordinal))
+        {
+            foreach (var otherRegion in others.Select(lodging => lodging.RegionId!).Distinct(StringComparer.Ordinal))
+            {
+                var (oneHeap, otherHeap) = (heap.Regions[oneRegion], heap.Regions[otherRegion]);
+                if (oneHeap.Group != otherHeap.Group || oneHeap.IsOpen == otherHeap.IsOpen)
+                    continue;
+                var oneThrough = ones.Where(lodging => lodging.RegionId == oneRegion).ToArray();
+                var otherThrough = others.Where(lodging => lodging.RegionId == otherRegion).ToArray();
+                var pairing = oneHeap.IsOpen
+                    ? new RegionPairing(new Orientation(oneRegion, otherRegion, one), true, Judge(oneThrough, otherThrough, heap))
+                    : new RegionPairing(new Orientation(otherRegion, oneRegion, other), false, Judge(otherThrough, oneThrough, heap));
+                if (pairing.Verdict is OpenVerdict.ReportedOpen or OpenVerdict.ReportedClosed &&
+                    (chosen is null || pairing.Orientation.ComesBefore(chosen.Orientation)))
+                    chosen = pairing;
+            }
+        }
+
+        if (chosen is null)
+            return null;
+        var (open, closed) = chosen.OneOpen ? (one, other) : (other, one);
+        return new Meeting(PairEnumeration.OpenRegion, open, closed, chosen.Verdict == OpenVerdict.ReportedClosed ? closed : open);
+    }
+
     /// <summary>The pairs in the order of an all-pairs loop over the accesses: by the earlier access, then the later one. Findings keep
     /// the first of two pairs with one identity, so this order makes them what the plain loop gives.</summary>
     public IEnumerable<CandidatePair> OrderedPairs() =>
@@ -7427,6 +7843,9 @@ internal sealed partial class CandidateIndex
                .ThenBy(item => Math.Max(item.First, item.Second))
                .Select(item => item.Pair);
 
+    /// <summary>Every pair that may race, each from one enumeration and once (see the class): within each resource bucket, across the
+    /// cell buckets of a collection, across the field buckets of a region, within and across each region's wildcard bucket, and across
+    /// the buckets of an open region and a closed region of its group (<see cref="OpenRegionBlocks"/>).</summary>
     public IEnumerable<CandidatePair> Pairs()
     {
         foreach (var bucket in _resources)
@@ -7493,16 +7912,15 @@ internal sealed partial class CandidateIndex
             }
         }
 
-        // Each region is looked up once, and the closed regions of each scope and group are listed once, in region order, so that an open
-        // region meets them without a pass over every region.
-        var regions = _regionOrder.Select(region => (Buckets: region, Heap: _heap.Regions[region.RegionId])).ToArray();
-        var closedOf = regions.Where(region => !region.Heap.IsOpen).ToLookup(region => (region.Buckets.Scope, region.Heap.Group), region => region.Buckets);
-        foreach (var (open, heapRegion) in regions.Where(region => region.Heap.IsOpen))
+        foreach (var block in OpenRegionBlocks(null))
         {
-            foreach (var closed in closedOf[(open.Scope, heapRegion.Group)])
+            if (block.Verdict == OpenVerdict.Rejected)
+                continue;
+            var byClosed = block.Verdict == OpenVerdict.ReportedClosed;
+            foreach (var pair in Across(block.Open, block.Closed, (first, second) => byClosed ? second.Resource : first.Resource,
+                                        first => first.Uncertainties, PairEnumeration.OpenRegion))
             {
-                foreach (var pair in OpenAndClosed(open, closed))
-                    yield return pair;
+                yield return pair;
             }
         }
     }
@@ -7522,7 +7940,8 @@ internal sealed partial class CandidateIndex
                 _ => string.CompareOrdinal(second.Selector.Text, first.Selector.Text) < 0 ? second : first
             };
 
-    /// <summary>How two resources meet (<see cref="Meets"/>), oriented as the pair is enumerated.</summary>
+    /// <summary>How two resources meet (<see cref="Meets(AccessResource, AccessResource, HeapSolution)"/>), oriented as the pair is
+    /// enumerated.</summary>
     /// <param name="Enumeration">The enumeration that produces the pair.</param>
     /// <param name="First">The pair's first resource: the wildcard of a wildcard pair on one region, the open side of a pair across an
     /// alias group, the first resource asked about otherwise.</param>
@@ -7612,8 +8031,8 @@ internal sealed partial class CandidateIndex
     private static bool IsField(AccessResource resource) =>
         resource is { IsWildcard: false, Selector: null, CollectionId: null };
 
-    /// <summary>How many members a resource's chain has (<see cref="Meets"/>): a field's own and the struct fields below it, none
-    /// for a box's whole storage; for a cell, the struct fields below it.</summary>
+    /// <summary>How many members a resource's chain has (<see cref="Meets(AccessResource, AccessResource, HeapSolution)"/>): a field's
+    /// own and the struct fields below it, none for a box's whole storage; for a cell, the struct fields below it.</summary>
     /// <param name="resource">A resource that is no wildcard.</param>
     private static int Length(AccessResource resource) => resource.StructPath.Count + Head(resource);
 
@@ -7660,25 +8079,6 @@ internal sealed partial class CandidateIndex
     /// <param name="other">The other resource.</param>
     private static AccessResource Longer(AccessResource one, AccessResource other) =>
         other.AccessPath.Count > one.AccessPath.Count ? other : one;
-
-    private IEnumerable<CandidatePair> OpenAndClosed(RegionBuckets open, RegionBuckets closed)
-    {
-        foreach (var openBucket in open.Resources.Append(open.Wildcard).Where(bucket => bucket.Count != 0))
-        {
-            foreach (var closedBucket in closed.Resources.Append(closed.Wildcard).Where(bucket => bucket.Count != 0))
-            {
-                // Two cells of one collection are the collection's pair, whatever regions hold it.
-                if (Meets(openBucket[0].Resource, closedBucket[0].Resource, _heap) is not { Enumeration: PairEnumeration.OpenRegion } meeting)
-                    continue;
-                var byClosed = ReferenceEquals(meeting.Reported, closedBucket[0].Resource);
-                foreach (var pair in Across(openBucket, closedBucket, (first, second) => byClosed ? second.Resource : first.Resource,
-                                            first => first.Uncertainties, PairEnumeration.OpenRegion))
-                {
-                    yield return pair;
-                }
-            }
-        }
-    }
 
     private static IEnumerable<CandidatePair> Within(IReadOnlyList<Access> bucket, PairEnumeration enumeration)
     {

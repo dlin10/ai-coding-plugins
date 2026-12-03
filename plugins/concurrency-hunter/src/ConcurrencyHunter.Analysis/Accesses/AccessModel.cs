@@ -62,8 +62,28 @@ public sealed record AccessResource(string Assembly, string Scope, string Region
                                     string? RegionId = null, bool IsWildcard = false)
 {
     /// <summary>The readonly root fields excluded from an ordinary unknown effect's wildcard write. Reads and reflection exclude none,
-    /// and share the one empty set (issue 454).</summary>
-    internal IReadOnlySet<string> WildcardExclusions { get; init; } = FrozenSet<string>.Empty;
+    /// and share the one empty set (issue 454). The keys are compared ordinally: a set that compares otherwise is copied into one that
+    /// does, so that whether a wildcard leaves a field out and what the candidate index keys the wildcard by
+    /// (<c>CandidateIndex.LodgingKey</c>) read one equality. The collector's sets are ordinal and are kept as they are.</summary>
+    internal IReadOnlySet<string> WildcardExclusions
+    {
+        get;
+        init => field = IsOrdinal(value) ? value : value.ToFrozenSet(StringComparer.Ordinal);
+    } = FrozenSet<string>.Empty;
+
+    /// <summary>Whether a set of keys compares them ordinally.</summary>
+    /// <param name="set">The set.</param>
+    private static bool IsOrdinal(IReadOnlySet<string> set) => set switch
+    {
+        HashSet<string> hashed => IsOrdinalComparer(hashed.Comparer),
+        FrozenSet<string> frozen => IsOrdinalComparer(frozen.Comparer),
+        _ => false
+    };
+
+    /// <summary>Whether a comparer of keys is the ordinal one.</summary>
+    /// <param name="comparer">The comparer.</param>
+    private static bool IsOrdinalComparer(IEqualityComparer<string> comparer) =>
+        ReferenceEquals(comparer, StringComparer.Ordinal) || ReferenceEquals(comparer, EqualityComparer<string>.Default);
 
     /// <summary>The fields of the structs the access goes on through below <see cref="Member"/>, or below the cell of the collection it
     /// holds, outermost first (R1): a struct kept in the region's storage is part of it, and a field of it is the region's resource with
@@ -146,6 +166,32 @@ public sealed record AccessResource(string Assembly, string Scope, string Region
         }
 
         return true;
+    }
+
+    /// <summary>Resources in the order of the parts of their identities, compared one by one as <see cref="KeyIn"/> numbers them, each in
+    /// ordinal order and a missing part before any: two resources compare equal exactly where <see cref="SameIdentity"/> holds, so two
+    /// buckets of the candidate index, whose keys differ in at least one part, never tie, even where their joined texts
+    /// (<see cref="Identity"/>) read alike.</summary>
+    internal static readonly IComparer<AccessResource> PARTS_ORDER = Comparer<AccessResource>.Create(CompareParts);
+
+    /// <summary>How two resources compare by the parts of their identities (<see cref="PARTS_ORDER"/>).</summary>
+    /// <param name="one">One resource.</param>
+    /// <param name="other">The other resource.</param>
+    private static int CompareParts(AccessResource? one, AccessResource? other)
+    {
+        if (ReferenceEquals(one, other))
+            return 0;
+        if (one is null || other is null)
+            return one is null ? -1 : 1;
+        // bounded: the seven parts of an identity, each worked out once.
+        for (var index = 0; index < PARTS; index++)
+        {
+            var order = string.CompareOrdinal(one.Part(index), other.Part(index));
+            if (order != 0)
+                return order;
+        }
+
+        return 0;
     }
 
     /// <summary>Resources in the ordinal order of their <see cref="Identity"/>, read from the strings the text is joined from without

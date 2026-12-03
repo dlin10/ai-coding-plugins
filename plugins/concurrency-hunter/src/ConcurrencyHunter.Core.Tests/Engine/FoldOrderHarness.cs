@@ -91,7 +91,7 @@ internal static class FoldOrderHarness
     }
 
     /// <summary>For each bucket of the candidate index under more than one region with accesses of both hosted services, the
-    /// execution of its first access, the one the index registers the bucket under.</summary>
+    /// execution of its first access: the access the fold met first, by which the index once chose the bucket's region.</summary>
     /// <param name="accesses">The folded accesses.</param>
     /// <param name="first">The execution of <c>FirstWorker</c>.</param>
     /// <param name="second">The execution of <c>SecondWorker</c>.</param>

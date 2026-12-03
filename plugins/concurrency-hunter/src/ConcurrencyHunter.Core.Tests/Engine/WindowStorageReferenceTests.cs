@@ -23,14 +23,9 @@ public sealed class WindowStorageReferenceTests
         "issue 588: the write's path passes the depth bound, so it is a wildcard on the region of its holder and meets every cell " +
         "reached under that region, the arrays it cannot reach among them.";
 
-    private const string FIRST_MET_REGION =
-        "issue 494: the bucket of the shared array lies only under the region of the access the fold met first, so with the " +
-        "reading service first the wildcard of the write's region does not see it and the real pair is lost.";
-
-    private const string FIRST_MET_REGION_BESIDE_DEEP =
-        "issues 494 and 588: with the reading service first the wildcard of the deep write does not see the shared arrays' buckets " +
-        "(issue 494), and what it still meets under the region of Registry are its own reads of the arrays, the third array's " +
-        "among them (issue 588).";
+    private const string CELL_NOT_REACHED_THROUGH_THE_REGION =
+        "issue 595: a cell lies under the regions its own accesses reached it through, not under every region its collection was " +
+        "reached through, so the wildcard of Registry does not meet the read of the cell no access reached through Registry.";
 
     private const string DEEP_WILDCARD_WITHOUT_START =
         "issues 588 and 590: the write's path passes the depth bound, so it is a wildcard at the index it writes and meets that " +
@@ -52,31 +47,19 @@ public sealed class WindowStorageReferenceTests
 
     /// <summary>The answers that differ from the truth, by input and fold order: the racing readers the analysis gives and why.</summary>
     private static readonly Dictionary<(string Input, FoldOrder Order), ProbeDifference> Differences = Pinned(
-        new("instance-control", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("partial-0", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst],
+        new("neighbor-read", Enum.GetValues<FoldOrder>(), [], CELL_NOT_REACHED_THROUGH_THE_REGION),
+        new("partial-0", Enum.GetValues<FoldOrder>(),
             ["Registry.PeekLocalSecond0", "Registry.PeekLocalThird1", "Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0", "Store.PeekWords0"],
             DEEP_WILDCARD),
-        new("partial-0", [FoldOrder.SecondWorkerFirst], ["Registry.PeekLocalSecond0", "Registry.PeekLocalThird1"], FIRST_MET_REGION_BESIDE_DEEP),
-        new("two-arrays-index-zero", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst], ["Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0"],
-            DEEP_WILDCARD),
-        new("two-arrays-index-zero", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("one-array-unknown-index", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst], SixReads, DEEP_WILDCARD),
-        new("one-array-unknown-index", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("two-arrays-unknown-index", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst], SixReads, DEEP_WILDCARD),
-        new("two-arrays-unknown-index", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("shift-0", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst], ["Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0"],
-            DEEP_WILDCARD_WITHOUT_START),
-        new("shift-0", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("shift-1", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst], ["Store.PeekFirst1", "Store.PeekSecond1", "Store.PeekThird1"],
-            DEEP_WILDCARD_WITHOUT_START),
-        new("shift-1", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("shift-i", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst],
+        new("two-arrays-index-zero", Enum.GetValues<FoldOrder>(), ["Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0"], DEEP_WILDCARD),
+        new("one-array-unknown-index", Enum.GetValues<FoldOrder>(), SixReads, DEEP_WILDCARD),
+        new("two-arrays-unknown-index", Enum.GetValues<FoldOrder>(), SixReads, DEEP_WILDCARD),
+        new("shift-0", Enum.GetValues<FoldOrder>(), ["Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0"], DEEP_WILDCARD_WITHOUT_START),
+        new("shift-1", Enum.GetValues<FoldOrder>(), ["Store.PeekFirst1", "Store.PeekSecond1", "Store.PeekThird1"], DEEP_WILDCARD_WITHOUT_START),
+        new("shift-i", Enum.GetValues<FoldOrder>(),
             [.. new[] { "First", "Second", "Third" }.SelectMany(array => Enumerable.Range(0, 4).Select(cell => $"Store.Peek{array}{cell}"))],
             DEEP_WILDCARD_WITHOUT_START),
-        new("shift-i", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
-        new("memory", [FoldOrder.Natural, FoldOrder.FirstWorkerFirst], ["Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0"],
-            DEEP_WILDCARD_WITHOUT_START),
-        new("memory", [FoldOrder.SecondWorkerFirst], [], FIRST_MET_REGION),
+        new("memory", Enum.GetValues<FoldOrder>(), ["Store.PeekFirst0", "Store.PeekSecond0", "Store.PeekThird0"], DEEP_WILDCARD_WITHOUT_START),
         new("shallow", Enum.GetValues<FoldOrder>(), [], START_NOT_CARRIED),
         new("mixed-channel", Enum.GetValues<FoldOrder>(), ["Store.PeekFirst0"], WHOLE_ARRAY_ONLY));
 
@@ -118,7 +101,7 @@ public sealed class WindowStorageReferenceTests
         Assert.True(expectedText == actualText, $"expected [{expectedText}], answered [{actualText}]");
     }
 
-    /// <summary>The input of issue 494 has a bucket under two regions with accesses of both hosted services, and in each swapped
+    /// <summary>The input of issue 494 has a bucket with accesses of both hosted services through two regions, and in each swapped
     /// order the harness found it starting with the service placed first: the swap reaches the fold the index reads.</summary>
     [Fact]
     public async Task Swapped_orders_start_the_shared_bucket_with_the_service_placed_first()
@@ -131,6 +114,24 @@ public sealed class WindowStorageReferenceTests
         Assert.All(answers[FoldOrder.SecondWorkerFirst].MixedBucketFirsts, first => Assert.Equal("SecondWorker", first));
     }
 
+    /// <summary>The first point of issue 494, on its inputs: in every fold order the deep write of the control pairs with the read
+    /// through the store in exactly one finding, the write to the neighbouring cell pairs with no read, and in <c>partial-0</c> the read
+    /// of the store's second array is found (ADR 0044).</summary>
+    [Fact]
+    public async Task The_inputs_of_issue_494_answer_alike_in_every_fold_order()
+    {
+        var control = await AnswersAsync("instance-control");
+        var neighbour = await AnswersAsync("instance-neighbor");
+        var partial = await AnswersAsync("partial-0");
+
+        foreach (var order in Enum.GetValues<FoldOrder>())
+        {
+            Assert.Equal(["Store.Peek"], Readers(control[order].Findings));
+            Assert.Empty(Readers(neighbour[order].Findings));
+            Assert.Contains("Store.PeekSecond0", Racing(partial[order].Findings));
+        }
+    }
+
     /// <summary>Every input has its truth and every truth its input; a difference names an input, an issue among those of the window
     /// storage work and an answer other than the truth.</summary>
     [Fact]
@@ -139,12 +140,12 @@ public sealed class WindowStorageReferenceTests
         var inputs = Directory.GetFiles(Path.GetDirectoryName(ReferenceFile("truth.json"))!, "*.txt")
                               .Select(Path.GetFileNameWithoutExtension).Order(StringComparer.Ordinal);
         Assert.Equal(inputs, Truths.Value.Keys.Order(StringComparer.Ordinal));
-        Assert.Equal(13, Truths.Value.Count);
+        Assert.Equal(14, Truths.Value.Count);
         Assert.All(Truths.Value.Values, truth => Assert.False(string.IsNullOrWhiteSpace(truth.Evidence)));
-        Assert.Equal(31, Differences.Count);
+        Assert.Equal(33, Differences.Count);
         foreach (var ((input, _), difference) in Differences)
         {
-            Assert.Matches(@"^issues? (494|580|588|589|590)( and (494|580|588|589|590))?: ", difference.Reason);
+            Assert.Matches(@"^issues? (580|588|589|590|595)( and (580|588|589|590|595))?: ", difference.Reason);
             Assert.NotEqual(Truths.Value[input].Racing.Order(StringComparer.Ordinal), difference.Answer.Order(StringComparer.Ordinal));
         }
     }
@@ -157,12 +158,16 @@ public sealed class WindowStorageReferenceTests
 
     /// <summary>The members of the reads paired with a write of <c>Registry.Fill</c>, in ordinal order.</summary>
     /// <param name="findings">The findings of one fold order.</param>
-    private static string[] Racing(IEnumerable<Finding> findings) =>
+    private static string[] Racing(IEnumerable<Finding> findings) => Readers(findings).Distinct(StringComparer.Ordinal).ToArray();
+
+    /// <summary>The member of the read of each finding that pairs it with a write of <c>Registry.Fill</c>, a member once for each such
+    /// finding, in ordinal order.</summary>
+    /// <param name="findings">The findings of one fold order.</param>
+    private static string[] Readers(IEnumerable<Finding> findings) =>
         findings.SelectMany(finding => new[] { (finding.AccessA, finding.AccessB), (finding.AccessB, finding.AccessA) })
                 .Where(pair => pair.Item1.Symbol.StartsWith(FILL, StringComparison.Ordinal) && pair.Item1.Operation == AccessOperation.Write &&
                                pair.Item2.Symbol.Contains(PEEK, StringComparison.Ordinal))
                 .Select(pair => pair.Item2.Symbol[..pair.Item2.Symbol.IndexOf('(', StringComparison.Ordinal)])
-                .Distinct(StringComparer.Ordinal)
                 .Order(StringComparer.Ordinal)
                 .ToArray();
 
