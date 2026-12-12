@@ -253,7 +253,8 @@ their skipped counts agree, back to back on one machine.
 generated from the analyzer's output. Its format, the identity of a finding, `phase` and `until`, and
 the one change a finished phase's entry admits are SPEC 12.2; read it before editing the file or
 adding a case. SPEC 12.3 is the regression policy: a confirmed false positive or false negative gets
-a minimal demo case. `demo/SCENARIOS.md` gives each case's intent and verdict, and its rules section
+a test on a minimal input, and a demo case when the construct or rule that settles it has none yet.
+`demo/SCENARIOS.md` gives each case's intent and verdict, and its rules section
 says how a case file is shaped.
 
 `demo/Demo.slnx` is a solution of its own, outside `AiCodingPlugins.slnx`, which holds the plugin's

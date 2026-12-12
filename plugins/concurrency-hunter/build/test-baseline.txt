@@ -14277,6 +14277,8 @@ ConcurrencyHunter.Core.Tests.Engine.TypeInitializerTreatmentMatrixTests.A_merged
 ConcurrencyHunter.Core.Tests.Engine.TypeInitializerTreatmentMatrixTests.An_inert_initializers_object_is_one_object_per_process	Passed
 ConcurrencyHunter.Core.Tests.Engine.TypeInitializerTreatmentMatrixTests.Every_axis_value_occurs_in_a_cell	Passed
 ConcurrencyHunter.Core.Tests.Engine.TypeInitializerTreatmentMatrixTests.Every_cell_gets_its_expected_treatment	Passed
+ConcurrencyHunter.Core.Tests.Engine.TypeRefCorpusTests.Every_type_of_the_demos_IR_writes_the_strings_beside_it	Passed
+ConcurrencyHunter.Core.Tests.Engine.TypeRefCorpusTests.Every_type_of_the_eShop_IR_writes_the_strings_beside_it	Passed
 ConcurrencyHunter.Core.Tests.Engine.TypeSafetyTests.A_member_of_a_span_keeps_an_array_the_span_is_made_from	Passed
 ConcurrencyHunter.Core.Tests.Engine.TypeSafetyTests.Array_is_skipped_for_a_source_member_and_kept_for_its_interfaces	Passed
 ConcurrencyHunter.Core.Tests.Engine.TypeSafetyTests.Array_rank_inside_a_generic_argument_does_not_admit_a_three_parameter_member	Passed
@@ -19817,3 +19819,88 @@ ConcurrencyHunter.Core.Tests.StructPlaceLoweringTests.New_and_default_of_a_struc
 ConcurrencyHunter.Core.Tests.StructPlaceLoweringTests.Property_accessors_on_a_struct_field_are_on_its_address	Passed
 ConcurrencyHunter.Core.Tests.StructPlaceLoweringTests.The_target_of_a_whole_struct_store_runs_before_the_work_its_value_starts(store: "Steps.Target(box, holder).Kept = new State { Count"···, pairs: False)	Passed
 ConcurrencyHunter.Core.Tests.StructPlaceLoweringTests.The_target_of_a_whole_struct_store_runs_before_the_work_its_value_starts(store: "var count = Steps.Start(box); Steps.Target(box, ho"···, pairs: True)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Anything", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ArrayOfClassParameter", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ArrayOfDynamic", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ArrayOfGeneric", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ArrayOfPointers", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ArrayOfSlices", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ClassParameter", kind: TypeParameter)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Dynamic", kind: Other)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Error", kind: Other)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "FunctionPointer", kind: Other)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "GenericError", kind: Other)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "GenericOfClassParameter", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "GenericOfError", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "GenericOfKeywordNamespace", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "GenericOfSlice", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "GenericOfTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "JaggedOfTwoRanks", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "KeywordNamespace", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "KeywordNamespaceGeneric", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "KeywordNamespaceNested", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "LongNamedTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "LongTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Memory", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Money", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NamedTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NativeInt", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NativeUInt", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Nested", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NestedGeneric", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NestedInFramework", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NestedInGeneric", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NestedOverParameter", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NullableInt", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NullableMemory", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NullablePoint", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "NullableTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "PartlyNamedTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Pointer", kind: Pointer)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Pointer32", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ReadOnlyMemory", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "ReadOnlySpan", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "SingleRank", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "SingleTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Span", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "SpanEnumerator", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "SpelledNullable", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Struct", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "Text", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "TwoRanks", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "TwoRanksOfJagged", kind: Array)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "UnnamedTuple", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_field_type_is_written_as_its_symbol_is(field: "UnsignedPointer32", kind: Named)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_generic_definition_is_written_as_its_symbol_is(metadataName: "System.Collections.Generic.List`1")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_generic_definition_is_written_as_its_symbol_is(metadataName: "System.Collections.Generic.List`1+Enumerator")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_generic_definition_is_written_as_its_symbol_is(metadataName: "System.Nullable`1")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_generic_definition_is_written_as_its_symbol_is(metadataName: "System.Span`1")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_generic_definition_is_written_as_its_symbol_is(metadataName: "System.ValueTuple`2")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_method_type_parameter_is_written_as_its_symbol_is(parameter: 0)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_method_type_parameter_is_written_as_its_symbol_is(parameter: 1)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_method_type_parameter_is_written_as_its_symbol_is(parameter: 2)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_multidimensional_array_of_rank_one_from_metadata_is_written_as_its_symbol_is	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "ArrayOfSlices", recognized: None)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "GenericOfSlice", recognized: None)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "Memory", recognized: Memory)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "NullableMemory", recognized: None)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "ReadOnlyMemory", recognized: ReadOnlyMemory)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "ReadOnlySpan", recognized: ReadOnlySpan)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "Span", recognized: Span)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "SpanEnumerator", recognized: None)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_slice_is_recognized_by_its_definition(field: "Struct", recognized: None)	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_nested_in_a_type_kept_as_written_is_kept_as_written	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_of_the_programs_own_with_a_framework_name_is_not_recognized(metadataName: "System.Memory`1")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_of_the_programs_own_with_a_framework_name_is_not_recognized(metadataName: "System.MemoryExtensions")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_of_the_programs_own_with_a_framework_name_is_not_recognized(metadataName: "System.Span`1")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_parameter_of_a_partial_methods_implementing_part_is_keyed_by_the_defining_parts_and_shown_by_its_own	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_the_compiler_names_by_description_is_kept_as_written(local: "anonymous")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_the_compiler_names_by_description_is_kept_as_written(local: "empty")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.A_type_the_compiler_names_by_description_is_kept_as_written(local: "lambda")	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.An_extension_block_is_kept_as_written	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.An_unbound_generic_is_kept_as_written	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.Memory_extensions_are_recognized_where_the_framework_declares_them	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.One_type_seen_from_two_compilations_is_one_type	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.Two_type_parameters_written_alike_are_still_one_type	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.Two_values_of_one_written_value_type_of_two_assemblies_are_two_values	Passed
+ConcurrencyHunter.Core.Tests.TypeRefTests.Without_a_core_library_no_slice_is_recognized	Passed

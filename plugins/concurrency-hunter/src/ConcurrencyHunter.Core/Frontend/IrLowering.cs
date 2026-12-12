@@ -3625,6 +3625,7 @@ public static class IrLowering
                 Unmodelled = nestedId is null ? UnmodelledEffects.Of(method, collection) : null,
                 TargetMethodId = nestedId is null ? RootBodyId(method.OriginalDefinition) : null,
                 TargetContainingTypeKey = nestedId is null ? SymbolNames.TypeKey(method.ContainingType) : null,
+                TargetContainingTypeRef = nestedId is null ? GetTypeRef(method.ContainingType) : null,
                 TargetMethodTypeArgumentKeys = nestedId is null ? method.TypeArguments.Select(SymbolNames.TypeKey).ToArray() : []
             };
         }
@@ -4060,6 +4061,7 @@ public static class IrLowering
             _operations.Add(new IrAllocateOperation(NextOperation(), result, TypeName(creation.Type), provenance)
             {
                 AllocatedTypeKey = TypeKeyOf(creation.Type),
+                AllocatedTypeRef = GetTypeRef(creation.Type),
                 SiteOrdinal = _context.SiteOrdinals.Of(creation),
                 SynchronizationCapacity = Synchronization.CapacityOf(creation),
                 KeyEquality = Collections.EqualityOf(creation)
@@ -4214,6 +4216,7 @@ public static class IrLowering
             _operations.Add(new IrAllocateOperation(NextOperation(), result, TypeName(invocation.Type), provenance)
             {
                 AllocatedTypeKey = TypeKeyOf(invocation.Type),
+                AllocatedTypeRef = GetTypeRef(invocation.Type),
                 SiteOrdinal = _context.SiteOrdinals.Of(invocation)
             });
             var arguments = LowerArguments(invocation.Arguments);
@@ -4236,6 +4239,7 @@ public static class IrLowering
             _operations.Add(new IrAllocateOperation(NextOperation(), result, TypeName(creation.Type), Provenance(creation, "array-creation"))
             {
                 AllocatedTypeKey = TypeKeyOf(creation.Type),
+                AllocatedTypeRef = GetTypeRef(creation.Type),
                 SiteOrdinal = _context.SiteOrdinals.Of(creation)
             });
             if (creation.Initializer is not null)
@@ -4664,7 +4668,8 @@ public static class IrLowering
                 var result = AddTemporary(indexType);
                 _operations.Add(new IrAllocateOperation(NextOperation(), result, TypeName(indexType), Provenance(slice, "pattern-index"))
                 {
-                    AllocatedTypeKey = TypeKeyOf(indexType)
+                    AllocatedTypeKey = TypeKeyOf(indexType),
+                    AllocatedTypeRef = GetTypeRef(indexType)
                 });
                 _operations.Add(Call(null, indexConstructor, result,
                     new LoweredArguments([position, Constant(slice, false, "from-start")], [0, 1], new Dictionary<int, int>()),
@@ -4675,7 +4680,8 @@ public static class IrLowering
             var range = AddTemporary(rangeType);
             _operations.Add(new IrAllocateOperation(NextOperation(), range, TypeName(rangeType), Provenance(slice, "pattern-range"))
             {
-                AllocatedTypeKey = TypeKeyOf(rangeType)
+                AllocatedTypeKey = TypeKeyOf(rangeType),
+                AllocatedTypeRef = GetTypeRef(rangeType)
             });
             _operations.Add(Call(null, rangeConstructor, range,
                 new LoweredArguments([Index(start), Index(end)], [0, 1], new Dictionary<int, int>()),
@@ -5312,6 +5318,7 @@ public static class IrLowering
             _values.Add(new IrValue(id, kind, _strings.Get(TypeName(type)), name, version)
             {
                 SymbolKey = symbolKey,
+                TypeRef = GetTypeRef(type),
                 StructTypeKey = _strings.GetOrNull(HeldStructTypeKey(type)),
                 ObjectTypeKey = type is { IsValueType: false } and not (IPointerTypeSymbol or IFunctionPointerTypeSymbol)
                     ? _strings.GetOrNull(TypeKeyOf(type))
@@ -5475,6 +5482,11 @@ public static class IrLowering
         private static string TypeName(ITypeSymbol? type) => type is null ? "?" : SymbolNames.Type(type);
 
         private static string? TypeKeyOf(ITypeSymbol? type) => type is null ? null : SymbolNames.TypeKey(type);
+
+        /// <summary>Gets the type of a symbol of the compilation being lowered (ADR 0046), null for no symbol.</summary>
+        /// <param name="type">The type symbol, or null.</param>
+        // bounded: forwards once to the helper of the same name, which checks cancellation itself.
+        private TypeRef? GetTypeRef(ITypeSymbol? type) => type is null ? null : TypeRefHelper.GetTypeRef(_context.Compilation, type);
 
         private readonly record struct FieldLocation(int? Receiver, IrFieldRef Field);
 

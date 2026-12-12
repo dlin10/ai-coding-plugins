@@ -206,6 +206,21 @@ _Avoid_: solution, app, deployment, app domain
 
 ### The heap
 
+**Type**:
+A .NET type as the analysis knows it: a named type — the assembly that declares it, its namespace,
+name and arity, the type it is nested in — with its type arguments, an array of an element type
+with its rank, a pointer, a type parameter of one generic type or method, or a type the compiler
+only describes — `dynamic`, a function pointer, an anonymous type, an extension block, an unbound
+generic, a type in error —, which keeps the texts written for it. One type is the same type
+whichever compilation it is seen from; two type parameters are two types however they are named.
+What the analysis asks of a type — whether it is a value type, a delegate, a type the program
+declares, one of the **Recognized types** — it asks of the type and never of how the type is
+written: an array of slices is an array, and a type nested in a collection is not that collection.
+The texts of a type — the name a report shows and the key a **Resource**'s identity and a
+**Fingerprint** carry — are written from it.
+_Avoid_: type key, type name, display name (ways of writing a type, not the type); symbol (the
+compiler's object for a type, which only the frontend holds)
+
 **Heap region**:
 The identity of one object or one set of objects: an allocation site with its creation context, a
 static storage, a modeled DI instance, a symbolic parameter or receiver, the closure an invocation of
@@ -414,10 +429,25 @@ delegate it receives runs as the model's **Delegate fate** says, and it is never
 The same member in a version no model covers is opaque.
 _Avoid_: library call, recognized call, BCL call (a method is known by its model, not by who ships it)
 
+**Framework**:
+The assemblies of the shared frameworks `Microsoft.NETCore.App` and `Microsoft.AspNetCore.App`,
+each known by its name and public key and taken at any version: their reference and implementation
+assemblies with their facades, a Microsoft package that carries one of them to a target the framework
+does not yet hold it on, and one of them compiled from its decompiled code, which keeps its identity.
+A type the framework declares is the framework's; a type of the program, of a third-party package, of
+a Microsoft package whose assembly no framework holds, or of an assembly without the framework's key
+is not, whatever it is named.
+_Avoid_: BCL, platform, built-in (none of them says which assemblies), `System.*` (a name any assembly
+can take)
+
 **Recognized type**:
-A framework type whose calls the engine understands by name, outside the **Library models**: the
-collections of the table, tasks, threads, timers and the thread pool, the locks, `Interlocked` and
-`Volatile`, slices, a task's awaiters and the DI locator. A member the engine understands is a lock,
+A **Type** the **Framework** declares whose calls the engine understands, outside the **Library
+models**: the collections of the table, tasks, threads, timers and the thread pool, the locks,
+`Interlocked` and `Volatile`, slices, a task's awaiters and the DI locator. It is recognized by its
+definition: the metadata name the engine looks for, declared by the framework. A type of the program
+or of a package with the same name is not recognized, and neither is an array of a recognized type, a
+type nested in one or a type that only takes one as a type argument. A member the engine
+understands is a lock,
 a spawn, a join, an atomic operation or an access to a **Collection structure** and its **Element
 storage**. Any other member of a collection has an **Unknown effect** on what the collection holds and
 on its arguments; any other member of a slice or of an awaiter is an **Opaque call**, so the callback
@@ -972,3 +1002,8 @@ _Avoid_: baseline, exclusion, ignore, whitelist
   Resolved by a probe: a `foreach` over a shared list met no `Reverse`, `Sort()`, `InsertRange`,
   `RemoveRange`, `TrimExcess`, `Capacity` or `CopyTo` in another execution. Owning a type says its
   calls are no **Semantic gap**, not that they have no effect.
+- "Recognized by name" could be read as matching the text a type is written in, or any type that
+  bears a framework name. Resolved: a **Type** is recognized by its definition, which the **Framework**
+  declares; a program's or a package's type with the same name is not recognized, and the text a type
+  is written in decides nothing — an array, a nested type or a type argument is a type of its own. See
+  `docs/adr/0046`.

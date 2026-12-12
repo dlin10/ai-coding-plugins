@@ -34,6 +34,11 @@ public sealed record IrAllocateOperation(int Id, int ResultValue, string Allocat
     public override IReadOnlyList<int> DefinedValues => [ResultValue];
     public override IReadOnlyList<int> Operands => [];
     public string? AllocatedTypeKey { get; init; }
+
+    /// <summary>The created type (ADR 0046), whose display name is <see cref="AllocatedType"/> and whose key is
+    /// <see cref="AllocatedTypeKey"/>. Null where they are <c>?</c> and null.</summary>
+    public TypeRef? AllocatedTypeRef { get; init; }
+
     public int SiteOrdinal { get; init; }
 
     /// <summary>The count a synchronization primitive was constructed with, when it is a constant: a <c>SemaphoreSlim</c> excludes
@@ -228,6 +233,11 @@ public sealed record IrCallOperation(int Id, int? ResultValue, IrCallKind CallKi
 
     public string? TargetMethodId { get; init; }
     public string? TargetContainingTypeKey { get; init; }
+
+    /// <summary>The type that declares the target, as constructed at the call (ADR 0046), whose key is
+    /// <see cref="TargetContainingTypeKey"/>; null where that is, for a local function.</summary>
+    public TypeRef? TargetContainingTypeRef { get; init; }
+
     public IReadOnlyList<string> TargetMethodTypeArgumentKeys { get; init; } = [];
     public IrServiceCall? ServiceCall { get; init; }
 
