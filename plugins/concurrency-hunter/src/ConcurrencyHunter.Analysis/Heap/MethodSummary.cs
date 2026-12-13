@@ -470,6 +470,9 @@ public sealed record StoreTransfer(int OperationId, IrFieldRef Field, IReadOnlyS
 {
     /// <inheritdoc cref="SummaryValue.Producers"/>
     public ValueOrigin Producers { get; init; } = ValueOrigin.None;
+
+    /// <summary>Whether the value may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
 }
 
 /// <summary>Where a value of a body comes from, through assignments, conversions, phis and awaits: the calls and <c>dynamic</c>
@@ -549,6 +552,9 @@ public sealed record ElementTransfer(int OperationId, ElementOperationKind Kind,
     /// <inheritdoc cref="SummaryValue.Producers"/>
     public ValueOrigin Producers { get; init; } = ValueOrigin.None;
 
+    /// <summary>Whether the value may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
+
     /// <summary>The storage the values go to: the cells, a dictionary's keys, or the list a node was added to.</summary>
     public string Slot { get; init; } = PathValue.ELEMENT;
 
@@ -616,6 +622,9 @@ public sealed record StructCopy(int OperationId, IReadOnlySet<AbstractValue> Tar
 
 public sealed record ReturnTransfer(int OperationId, IReadOnlySet<AbstractValue> Values, IReadOnlySet<ValueDependency> Dependencies)
 {
+    /// <summary>Whether the value may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
+
     /// <summary>Where the returned value may come from besides <see cref="Values"/>, as <see cref="SummaryValue"/> records it: a caller
     /// that sees only the regions cannot tell a returned object the heap named from one it could not.</summary>
     public IReadOnlySet<UnknownSource> UnknownSources { get; init; } = new HashSet<UnknownSource>();
@@ -636,6 +645,9 @@ public sealed record ReturnTransfer(int OperationId, IReadOnlySet<AbstractValue>
 /// <param name="Values">The values the parameter may hold when the body ends.</param>
 public sealed record RefParameterTransfer(int Ordinal, IReadOnlySet<AbstractValue> Values)
 {
+    /// <summary>Whether the value may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
+
     public IReadOnlySet<ValueDependency> Dependencies { get; init; } = new HashSet<ValueDependency>();
 }
 
@@ -661,6 +673,9 @@ public sealed record HandedSlot(int? ParameterOrdinal);
 /// <param name="Values">The values the argument may be.</param>
 public sealed record CallArgument(int ParameterOrdinal, IReadOnlySet<AbstractValue> Values)
 {
+    /// <summary>Whether the value may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
+
     public IReadOnlySet<ValueDependency> Dependencies { get; init; } = new HashSet<ValueDependency>();
 
     public ValueTerm? Term { get; init; }
@@ -876,6 +891,9 @@ public sealed record CallTransfer(int OperationId, string Target, IrCallKind Kin
     /// over the regions alone cannot tell a receiver the heap named from one it could not.</summary>
     public IReadOnlySet<UnknownSource> ReceiverUnknownSources { get; init; } = new HashSet<UnknownSource>();
     public IReadOnlySet<int> ReceiverSourceCalls { get; init; } = new HashSet<int>();
+
+    /// <summary>Whether the receiver may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool ReceiverMayBeUnnamed { get; init; }
 
     /// <inheritdoc cref="SummaryValue.Completions"/>
     public IReadOnlySet<int> ReceiverCompletions { get; init; } = new HashSet<int>();
@@ -1110,6 +1128,9 @@ public sealed record CapturedStore(int OperationId, IrClosureCell Cell, IReadOnl
     /// <summary>The captured variable's symbol key.</summary>
     public string SymbolKey => Cell.SymbolKey;
 
+    /// <summary>Whether the value may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
+
     /// <inheritdoc cref="SummaryValue.Producers"/>
     public ValueOrigin Producers { get; init; } = ValueOrigin.None;
 }
@@ -1120,6 +1141,9 @@ public sealed record CapturedStore(int OperationId, IrClosureCell Cell, IReadOnl
 /// <param name="Dependencies">What those values depend on.</param>
 public sealed record SummaryVariable(string SymbolKey, IReadOnlySet<AbstractValue> Values, IReadOnlySet<ValueDependency> Dependencies)
 {
+    /// <summary>Whether a version of the variable may be an unnamed object by what the body alone knows (<see cref="SummaryValue.MayBeUnnamed"/>).</summary>
+    public bool MayBeUnnamed { get; init; }
+
     public IReadOnlySet<UnknownSource> UnknownSources { get; init; } = new HashSet<UnknownSource>();
 
     /// <summary>Where every version of the variable in the body comes from (<see cref="ValueOrigin"/>), found by one walk back from all
@@ -1151,6 +1175,13 @@ public enum UnknownSource
 /// <param name="UnknownSources">The unknown sources the value may also come from.</param>
 public sealed record SummaryValue(IReadOnlySet<AbstractValue> Values, IReadOnlySet<UnknownSource> UnknownSources)
 {
+    /// <summary>Whether the value may be an unnamed object, an object the heap does not name, by what the body alone knows: the
+    /// result of an opaque call other than a window over a whole array, a window that starts inside its array, or an operation the
+    /// summary does not model. Whether a load, a parameter, a capture or the result of a call into a body may be one is the heap's
+    /// to decide. A value that names regions and may also be an unnamed object is named only in part: the regions are not all it
+    /// may be.</summary>
+    public bool MayBeUnnamed { get; init; }
+
     /// <summary>The calls whose results the value comes from as <see cref="UnknownSource.SourceCall"/>: what each of them returns is the
     /// callee's business, so only the region a call is known to produce excuses it.</summary>
     public IReadOnlySet<int> SourceCalls { get; init; } = new HashSet<int>();

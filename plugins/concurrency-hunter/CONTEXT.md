@@ -232,6 +232,21 @@ is a region, which stands for the storage it is cut from, and the field that kee
 still a location of its holder.
 _Avoid_: object, instance, allocation (a region may stand for many runtime objects)
 
+**Unnamed object**:
+An object a value may be at run time for which the heap has no **Heap region**: what a call the
+analysis does not follow hands back — an **Opaque call**, a virtual, interface or delegate call with
+no receiver object — and what code it could not lower produces. Whatever takes the value takes the
+possibility with it: a field, a cell, a captured variable, a parameter, a result, a task's
+completion. A value that names regions and may also be an unnamed object is named only in part — the
+regions are not all it may be —, so it proves neither the identity of a lock nor the whole set of
+bodies a call on it runs: such a call runs the bodies of the objects it names and is besides the
+unresolved dispatch a call with no receiver object is. An object the analysis knows to be absent — a
+null, a field read before its first write — is no unnamed object, and neither is what the heap
+decides itself: what a field or a cell holds, what a parameter is passed, what a call into a body
+the run has returns, what the DI container resolves.
+_Avoid_: unknown object, partial value, regionless object, unfollowed value (a value whose origin
+points-to does not follow may still be only named objects)
+
 **Access path**:
 The field-by-field route from a heap region to a location, with a selector where the location is an
 element of an array, span or collection. A struct kept in a field, a static field or a cell is part of

@@ -3004,6 +3004,17 @@
         { "symbol": "Demo.Web.Cases.PollyNestedRetry.UnwaitedNestedRetryWorker.SeedAsync()", "operation": "write" },
         { "symbol": "Demo.Web.Cases.PollyNestedRetry.UnwaitedNestedRetryWorker.SeedAsync()", "operation": "write" }
       ]
+    },
+    {
+      "id": "dispatch-receiver-resolved-in-part",
+      "phase": "5g",
+      "rule": "DCA1001",
+      "confidence": "medium",
+      "resource": { "region": "alloc:Demo.Web.Cases.DispatchReceiverResolvedInPart.Board..ctor()#Demo.Web.Cases.DispatchReceiverResolvedInPart.Tally", "accessPath": ["Hits"] },
+      "accesses": [
+        { "symbol": "Demo.Web.Cases.DispatchReceiverResolvedInPart.Board.Reset()", "operation": "write" },
+        { "symbol": "Demo.Web.Cases.DispatchReceiverResolvedInPart.Board.Advance()", "operation": "unknown-effect" }
+      ]
     }
   ],
   "notDefects": [

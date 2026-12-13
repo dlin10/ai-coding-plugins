@@ -18,7 +18,7 @@ namespace ConcurrencyHunter.Core.Tests;
 
 public sealed class DemoExpectationTests(ITestOutputHelper output)
 {
-    private const string CURRENT_POINT = "5d-B4c";
+    private const string CURRENT_POINT = "5g";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {

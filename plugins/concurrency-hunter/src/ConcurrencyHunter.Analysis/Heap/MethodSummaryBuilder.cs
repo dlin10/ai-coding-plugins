@@ -94,6 +94,8 @@ public static class MethodSummaryBuilder
         private readonly Dictionary<int, HashSet<AbstractValue>> _points = [];
         private readonly Dictionary<int, HashSet<ValueDependency>> _dependencies = [];
         private readonly Dictionary<int, HashSet<UnknownSource>> _unknown = [];
+        // Whether a value may be an unnamed object by what the body alone knows (SummaryValue.MayBeUnnamed).
+        private readonly Dictionary<int, bool> _mayBeUnnamed = [];
         private readonly Dictionary<int, HashSet<int>> _sourceCalls = [];
         private readonly Dictionary<int, HashSet<int>> _completions = [];
         private readonly Dictionary<int, HashSet<(int Call, int Depth)>> _completedCalls = [];
@@ -380,7 +382,7 @@ public static class MethodSummaryBuilder
                         if (_values[store.Value].StructTypeKey is { } storedStruct)
                             copies.Add(new StructCopy(store.Id, StoragePlaces(store, storedStruct), stored));
                         else if (!IsValueType(store.Field.Type))
-                            stores.Add(new StoreTransfer(store.Id, store.Field, bases, stored) { Producers = Producers(store.Value) });
+                            stores.Add(new StoreTransfer(store.Id, store.Field, bases, stored) { Producers = Producers(store.Value), MayBeUnnamed = _mayBeUnnamed[store.Value] });
                         break;
                     case IrStoreElementOperation element when Cell(element.ReceiverValue, element.IndexValues, element.NamesOneCell) is { } storeCell:
                         accesses.Add(new SummaryAccess(element.Id, SummaryAccessKind.Store, storeCell.Field,
@@ -464,6 +466,7 @@ public static class MethodSummaryBuilder
                         }
                         returns.Add(new ReturnTransfer(@return.Id, handed, Dependencies(returned))
                         {
+                            MayBeUnnamed = _mayBeUnnamed[returned],
                             UnknownSources = _unknown[returned],
                             SourceCalls = _sourceCalls[returned],
                             Completions = _completions[returned],
@@ -567,6 +570,7 @@ public static class MethodSummaryBuilder
                             ReceiverIsFresh = call.ReceiverValue is int freshCallReceiver && IsFresh(freshCallReceiver),
                             ReceiverHandedSlot = call.ReceiverValue is int handedCallReceiver ? HandedSlotOf(handedCallReceiver) : null,
                             ReceiverUnknownSources = call.ReceiverValue is int receiver ? _unknown[receiver] : new HashSet<UnknownSource>(),
+                            ReceiverMayBeUnnamed = call.ReceiverValue is int unnamedReceiver && _mayBeUnnamed[unnamedReceiver],
                             ReceiverSourceCalls = call.ReceiverValue is int source ? _sourceCalls[source] : new HashSet<int>(),
                             ReceiverCompletions = call.ReceiverValue is int completed ? _completions[completed] : new HashSet<int>(),
                             // An access runs where the call that reaches it runs, so the guards of the call site travel with the
@@ -598,7 +602,8 @@ public static class MethodSummaryBuilder
                     case IrAssignOperation assign when _values[assign.TargetValue].SymbolKey is { } key && _capturedKeys.TryGetValue(key, out var assigned):
                         capturedStores.Add(new CapturedStore(assign.Id, assigned, Final(Points(assign.SourceValue), delegates), Dependencies(assign.SourceValue))
                         {
-                            Producers = Producers(assign.SourceValue)
+                            Producers = Producers(assign.SourceValue),
+                            MayBeUnnamed = _mayBeUnnamed[assign.SourceValue]
                         });
                         break;
                     case IrCombineDelegatesOperation combine when _values[combine.ResultValue].SymbolKey is { } key &&
@@ -607,7 +612,8 @@ public static class MethodSummaryBuilder
                                                              Final(combine.ContributingOperands.SelectMany(operand => _points[operand]), delegates),
                                                              Dependencies(combine.ResultValue))
                         {
-                            Producers = Producers(combine.ResultValue)
+                            Producers = Producers(combine.ResultValue),
+                            MayBeUnnamed = combine.ContributingOperands.Any(operand => _mayBeUnnamed[operand])
                         });
                         break;
                 }
@@ -724,13 +730,15 @@ public static class MethodSummaryBuilder
                                          return new RefParameterTransfer(parameter.Ordinal,
                                                                          Final(atEnd.SelectMany(value => _points[value]).ToHashSet(), delegates))
                                          {
-                                             Dependencies = atEnd.SelectMany(value => _dependencies[value]).ToHashSet()
+                                             Dependencies = atEnd.SelectMany(value => _dependencies[value]).ToHashSet(),
+                                             MayBeUnnamed = atEnd.Any(value => _mayBeUnnamed[value])
                                          };
                                      })
                                      .ToArray();
             var variables = VariableKeys().Select(key => new SummaryVariable(key, Final(VariablePoints(key), delegates), VariableDependencies(key))
                                           {
                                               UnknownSources = Versions(key).SelectMany(value => _unknown[value.Id]).ToHashSet(),
+                                              MayBeUnnamed = Versions(key).Any(value => _mayBeUnnamed[value.Id]),
                                               Producers = ProducersOf(Versions(key).Select(value => value.Id).ToArray()),
                                               Cell = _cells.GetValueOrDefault(key)
                                           })
@@ -949,7 +957,7 @@ public static class MethodSummaryBuilder
 
             // A cell written through a slice is a cell of the storage the slice is cut from (TD-043).
             return [new ElementTransfer(element.Id, ElementOperationKind.Store, Final(Points(Slice(element.ReceiverValue).Array), delegates),
-                                        Final(Points(element.Value), delegates)) { Producers = Producers(element.Value) }];
+                                        Final(Points(element.Value), delegates)) { Producers = Producers(element.Value), MayBeUnnamed = _mayBeUnnamed[element.Value] }];
         }
 
         /// <summary>Every write of a call's or a <c>dynamic</c> operation's result into a field, an array cell or a collection that holds
@@ -1594,7 +1602,8 @@ public static class MethodSummaryBuilder
                                                 .Select(leaf => new StoreTransfer(store.Id, leaf.Field, Final(leaf.Bases, delegates),
                                                                                   Final(Points(store.Value), delegates))
                                                 {
-                                                    Producers = Producers(store.Value)
+                                                    Producers = Producers(store.Value),
+                                                    MayBeUnnamed = _mayBeUnnamed[store.Value]
                                                 }))
                        .ToList();
 
@@ -1612,7 +1621,8 @@ public static class MethodSummaryBuilder
                                                                                     Final(Extend(cell.Bases, FieldSlot.Key(cell.Field)), delegates),
                                                                                     Final(Points(store.Value), delegates))
                                                 {
-                                                    Producers = Producers(store.Value)
+                                                    Producers = Producers(store.Value),
+                                                    MayBeUnnamed = _mayBeUnnamed[store.Value]
                                                 }))
                        .ToList();
 
@@ -1890,6 +1900,7 @@ public static class MethodSummaryBuilder
         private SummaryValue Value(int value, IReadOnlyDictionary<CreationSite, DelegateCreationValue> delegates) =>
             new(Final(_points[value], delegates), _unknown[value])
             {
+                MayBeUnnamed = _mayBeUnnamed[value],
                 SourceCalls = _sourceCalls[value], Completions = _completions[value], CompletedCalls = _completedCalls[value], Producers = Producers(value)
             };
 
@@ -1915,6 +1926,7 @@ public static class MethodSummaryBuilder
                     IsFresh = IsFresh(value),
                     HandedSlot = HandedSlotOf(value),
                     UnknownSources = _unknown[value],
+                    MayBeUnnamed = _mayBeUnnamed[value],
                     SourceCalls = _sourceCalls[value],
                     Completions = _completions[value],
                     CompletedCalls = _completedCalls[value]
@@ -2136,6 +2148,7 @@ public static class MethodSummaryBuilder
                 _points[value.Id] = [];
                 _dependencies[value.Id] = [];
                 _unknown[value.Id] = [];
+                _mayBeUnnamed[value.Id] = false;
                 _sourceCalls[value.Id] = [];
                 _completions[value.Id] = [];
                 _completedCalls[value.Id] = [];
@@ -2167,6 +2180,13 @@ public static class MethodSummaryBuilder
                     if (!unknown.SetEquals(_unknown[value.Id]))
                     {
                         _unknown[value.Id] = unknown;
+                        changed = true;
+                    }
+
+                    var unnamed = EvaluateMayBeUnnamed(value);
+                    if (unnamed != _mayBeUnnamed[value.Id])
+                    {
+                        _mayBeUnnamed[value.Id] = unnamed;
                         changed = true;
                     }
 
@@ -2239,6 +2259,71 @@ public static class MethodSummaryBuilder
                 IrAwaitOperation awaited when AwaitsCompletion(awaited, value) => [.. _unknown[awaited.TaskValue ?? awaited.AwaitableValue]],
                 _ => [UnknownSource.Other]
             };
+        }
+
+        /// <summary>Whether a value may be an unnamed object by what the body alone knows: the result of an opaque call other than a
+        /// window over a whole array, a window that starts inside its array, or an operation the summary does not model, and what an
+        /// assignment, a conversion, a merge or an await carries from such a value. A load, a parameter, a capture, the receiver and the
+        /// result of a call into a body are the heap's to decide; an allocation, a delegate, a computed value and what a collection, an
+        /// enumerator, a view or a decided interface call hands out are objects the heap names.</summary>
+        /// <param name="value">The value.</param>
+        private bool EvaluateMayBeUnnamed(IrValue value)
+        {
+            if (value.Kind == IrValueKind.Receiver || CapturedCell(value) is not null || _parameterOrdinals.ContainsKey(value.Id) || IsStructCopy(value))
+                return false;
+            // A value without a definition names no object of its own: a constant, the version of a local before its first assignment,
+            // which definite assignment never lets a read see, or the `exceptional` stand-in for what a variable held when an exception
+            // left a try, which is one of the variable's own versions.
+            if (!_definitions.TryGetValue(value.Id, out var definition))
+                return false;
+
+            return definition switch
+            {
+                _ when _sameTasks.TryGetValue(value.Id, out var sameTask) => _mayBeUnnamed[sameTask],
+                _ when _resultJoins.TryGetValue(value.Id, out var resultJoin) => _mayBeUnnamed[resultJoin.HandleValues[0]],
+                IrAssignOperation assign => _mayBeUnnamed[assign.SourceValue],
+                IrCombineDelegatesOperation combine => combine.ContributingOperands.Any(operand => _mayBeUnnamed[operand]),
+                IrPhiOperation phi => phi.Inputs.Any(input => _mayBeUnnamed[input.Value]),
+                IrConvertOperation convert => _mayBeUnnamed[convert.OperandValue],
+                // A span or a memory the framework declares, made other than over a whole array, is a window whose start the heap does
+                // not follow: the object in a cell it hands out may be one the heap does not name.
+                IrAllocateOperation allocate => Constructors.GetValueOrDefault(allocate.ResultValue) is { } constructor &&
+                                                DeclaresKnownSlices(constructor, frameworkOnly: true) && !CoversWholeArray(constructor),
+                IrBoxOperation or IrCreateDelegateOperation or IrComputeOperation or IrCompareOperation => false,
+                IrLoadFieldOperation or IrLoadElementOperation or IrLoadReferenceOperation or IrLoadCapturedOperation or IrAtomicOperation => false,
+                IrCallOperation call when call.ResultValue == value.Id && _unwrapped.TryGetValue(value.Id, out var outer) => _mayBeUnnamed[outer],
+                IrCallOperation { Library.CreatesCallTask: true } call when call.ResultValue == value.Id => false,
+                IrCallOperation call when call.ResultValue == value.Id && _modeledCalls.Contains(call.Id) => false,
+                // What a DI locator hands out is what the container resolves, which the heap decides.
+                IrCallOperation { ServiceCall: not null } call when call.ResultValue == value.Id => false,
+                IrCallOperation call when PairPartOf(call, value.Id) is int pair => _mayBeUnnamed[pair],
+                IrCallOperation call when call.ResultValue == value.Id && IsWindowOfWholeArray(call) is bool whole => !whole,
+                // What a collection member, an enumerator, a view or a decided interface call hands out is what the heap's storage holds.
+                IrCallOperation call when call.ResultValue == value.Id &&
+                                          (call.EnumerationRole != IrEnumerationRole.None || call.DefaultComparer is not null || call.Collection is not null ||
+                                           call.ReceiverValue is not null && HandsOutDecided(call, null) || Views(call).Any()) => false,
+                IrCallOperation call => call.ResultValue == value.Id && IsOpaque(call),
+                IrAwaitOperation awaited when AwaitsCompletion(awaited, value) => _mayBeUnnamed[awaited.TaskValue ?? awaited.AwaitableValue],
+                IrTaskOperation or IrUnwrapOperation or IrJoinOperation or IrWhenAllOperation or IrSpawnOperation or IrTimerOperation or IrAwaitOperation => false,
+                _ => true
+            };
+        }
+
+        /// <summary>For a recognized call of a span or a memory the framework declares, whether the window it gives covers a whole array
+        /// that is no unnamed object, or is the span of a memory that is none: the heap reads such a window as the array itself. A call
+        /// of such a type that gives any other window is false; any other call is null. The members are recognized as
+        /// <see cref="Slice"/> recognizes them, by the declaring type and the name.</summary>
+        /// <param name="call">The call.</param>
+        private bool? IsWindowOfWholeArray(IrCallOperation call)
+        {
+            if (!call.IsRecognized || !DeclaresKnownSlices(call, frameworkOnly: true))
+                return null;
+            var member = MemberOf(call.Method);
+            if (member is "AsSpan" or "AsMemory")
+                return CoversWholeArray(call) && call.ArgumentAt(0) is int array && !_mayBeUnnamed[array];
+            if (member == "get_Span" && call is { ReceiverValue: int memory, ArgumentValues.Count: 0 })
+                return !_mayBeUnnamed[memory];
+            return false;
         }
 
         /// <summary>The pair a value is a part of where a call gives it back — the key or the value <c>Key</c>, <c>Value</c> or

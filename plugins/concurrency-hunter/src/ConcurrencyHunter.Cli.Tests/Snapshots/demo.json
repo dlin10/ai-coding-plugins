@@ -3,30 +3,30 @@
     "projectsExpected": 5,
     "projectsLoaded": 5,
     "scopes": 2,
-    "roots": 398,
+    "roots": 400,
     "rootsPerProvider": {
       "aspnetcore": 170,
-      "hosting": 228
+      "hosting": 230
     },
-    "reachableBodies": 1701,
-    "summaries": 1701,
-    "regions": 1259,
-    "instances": 1792,
-    "accesses": 2243,
-    "accessExecutions": 2350,
+    "reachableBodies": 1713,
+    "summaries": 1713,
+    "regions": 1264,
+    "instances": 1804,
+    "accesses": 2254,
+    "accessExecutions": 2361,
     "pairs": {
-      "comparisons": 3173,
-      "cartesianBound": 1340704,
+      "comparisons": 3182,
+      "cartesianBound": 1352191,
       "largestBucket": 20,
-      "buckets": 988,
+      "buckets": 993,
       "skips": {
         "confined": 22,
         "disjoint-iteration": 1,
         "library-internal": 700,
         "no-conflicting-operation": 85,
-        "no-overlap": 333,
+        "no-overlap": 335,
         "ordered": 63,
-        "read-read": 1649,
+        "read-read": 1655,
         "unsatisfiable-path": 2,
         "unsatisfiable-query": 4
       },
@@ -36,11 +36,11 @@
         "thread-pool-entry": 0
       },
       "suppressed": 17,
-      "candidates": 297
+      "candidates": 298
     },
-    "findings": 278,
-    "occurrences": 297,
-    "groups": 223,
+    "findings": 279,
+    "occurrences": 298,
+    "groups": 224,
     "fingerprints": [
       "006126d59d446beb",
       "00c0f9fbc81a0228",
@@ -299,6 +299,7 @@
       "e6eacbd42923baec",
       "e74967c4012d1c33",
       "e775eba7dd452d0f",
+      "e796b914824d6530",
       "e9598a7095e597f3",
       "e9fec193f3551e0c",
       "ef07b9800887cefd",
@@ -327,37 +328,37 @@
       "scopeId": "Demo.Web",
       "rootsPerProvider": {
         "aspnetcore": 170,
-        "hosting": 227
+        "hosting": 229
       },
-      "accesses": 1637,
+      "accesses": 1644,
       "counters": {
         "delegate-to-opaque": 11,
         "element-operation": 41,
         "generated-in-run": 0,
-        "known-call": 379,
-        "known-call-built-in": 364,
+        "known-call": 383,
+        "known-call-built-in": 368,
         "known-call-generated": 9,
         "known-call-project": 6,
         "merged-context": 0,
         "model-entry-rejected": 0,
         "no-receiver-object": 21,
-        "opaque-by-built-in": 814,
+        "opaque-by-built-in": 819,
         "opaque-by-project": 3,
-        "opaque-call": 1434,
+        "opaque-call": 1442,
         "out-of-range-call": 0,
         "pairs-removed-generated": 1,
-        "reachable-bodies": 1698,
+        "reachable-bodies": 1710,
         "scc-budget-exceeded": 0,
-        "semantic-gap": 26,
+        "semantic-gap": 27,
         "solver-available": 1,
         "solver-queries": 21,
         "solver-sat": 17,
         "solver-unsat": 4,
         "unanalysed-registration": 0,
-        "unproven-reference": 238,
+        "unproven-reference": 240,
         "unresolved-base": 51,
         "unresolved-locator": 2,
-        "unsupported-operation": 35,
+        "unsupported-operation": 36,
         "wildcard-access": 9
       },
       "ordering": {
@@ -368,6 +369,7 @@
         "unproven-joins": 71
       },
       "semanticGaps": [
+        "Demo.Web.Cases.DispatchReceiverResolvedInPart.IStep.Apply(Tally)",
         "Google.Protobuf.MessageParser\u003CDemo.Web.Cases.GrpcServiceMethod.GreetReply\u003E..ctor(Func\u003CGreetReply\u003E)",
         "Google.Protobuf.MessageParser\u003CDemo.Web.Cases.ProtobufParserFactoryAtParse.Msg\u003E..ctor(Func\u003CMsg\u003E)",
         "Microsoft.Extensions.Caching.Memory.CacheExtensions.GetOrCreate\u003CTItem\u003E(IMemoryCache, object, Func\u003CICacheEntry, Timer\u003E)",
@@ -609,6 +611,20 @@
           ],
           "callSites": [
             "Polly.Core:M:Polly.Utils.Guard.NotNull\u0060\u00601(\u0060\u00600,System.String)"
+          ]
+        },
+        {
+          "callee": "Demo.Web.Cases.DispatchReceiverResolvedInPart.IStep.Apply(Tally)",
+          "findings": [
+            {
+              "fingerprint": "e796b914824d6530",
+              "checks": [
+                "operation"
+              ]
+            }
+          ],
+          "callSites": [
+            "Demo.Web/Cases/DispatchReceiverResolvedInPart.cs:37"
           ]
         },
         {

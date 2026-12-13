@@ -91,6 +91,7 @@ using Demo.Web.Cases.DiInstanceRegistration;
 using Demo.Web.Cases.DiScopedPerRequest;
 using Demo.Web.Cases.DiSingletonControllerVsWorker;
 using Demo.Web.Cases.DiSingletonSameLockOnInstance;
+using Demo.Web.Cases.DispatchReceiverResolvedInPart;
 using Demo.Web.Cases.DiTransient;
 using Demo.Web.Cases.DictionaryDisjointKeysStructural;
 using Demo.Web.Cases.DictionaryIndexerCompound;
@@ -454,7 +455,8 @@ builder.Services.AddDiSingletonControllerVsWorker()
                 .AddProjectModelAwaitedRuns()
                 .AddProjectModelReceiverType()
                 .AddPollyRetryAttempts()
-                .AddPollyNestedRetry();
+                .AddPollyNestedRetry()
+                .AddDispatchReceiverResolvedInPart();
 
 var app = builder.Build();
 

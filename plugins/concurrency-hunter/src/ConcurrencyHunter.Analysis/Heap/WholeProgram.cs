@@ -466,6 +466,22 @@ public sealed class HeapSolution
     /// cannot name, so the regions of the result are not all the result may be.</summary>
     public IReadOnlySet<(string Instance, int Operation)> UnfollowedCallResults { get; init; } = new HashSet<(string, int)>();
 
+    /// <summary>The virtual, interface and delegate calls whose receiver names objects and may also be an unnamed object: besides the
+    /// bodies of the receivers it names, each is the unresolved dispatch a call with no receiver is.</summary>
+    public IReadOnlySet<(string Instance, int Operation)> UnnamedDispatches { get; init; } = new HashSet<(string, int)>();
+
+    /// <summary>The calls whose result may be an unnamed object.</summary>
+    public IReadOnlySet<(string Instance, int Operation)> UnnamedCallResults { get; init; } = new HashSet<(string, int)>();
+
+    /// <summary>The parameters an unnamed object may be passed to.</summary>
+    public IReadOnlySet<(string Instance, int Ordinal)> UnnamedParameters { get; init; } = new HashSet<(string, int)>();
+
+    /// <summary>The fields, cells, closure slots, kept values and completions of regions that may hold an unnamed object.</summary>
+    public IReadOnlySet<(string Region, string Slot)> UnnamedFields { get; init; } = new HashSet<(string, string)>();
+
+    /// <summary>The instances that may return an unnamed object.</summary>
+    public IReadOnlySet<string> UnnamedReturns { get; init; } = new HashSet<string>(StringComparer.Ordinal);
+
     /// <summary>What completed each task region (<see cref="TaskCompleter"/>): the instances and operations its completion value comes
     /// from. A task region with none here has a producer the heap does not name.</summary>
     public IReadOnlyDictionary<string, IReadOnlySet<TaskCompleter>> TaskCompleters { get; init; } =
@@ -828,6 +844,12 @@ public static partial class WholeProgram
     /// <param name="Region">The region.</param>
     private sealed record SolvedRegionValue(RegionRef Region) : AbstractValue;
 
+    /// <summary>A target a library call's stores put values into.</summary>
+    /// <param name="Instance">The calling instance.</param>
+    /// <param name="Operation">The call operation.</param>
+    /// <param name="Target">The ordinal of the parameter whose storage the values go to, or the receiver's.</param>
+    private readonly record struct LibraryStoreTarget(string Instance, int Operation, int Target);
+
     /// <summary>The regions the solve made, by their identities, in the order the solve made them: what leaves the solve of its own
     /// region map, which it reads as it stands.</summary>
     /// <param name="regions">The solve's regions.</param>
@@ -914,6 +936,26 @@ public static partial class WholeProgram
 
         /// <summary>The calls whose receiver may come from such an origin, so their edges are not all the targets they may run.</summary>
         internal TrackedSet<int> UnresolvedCallTargets { get; } = [];
+
+        /// <summary>The parameters some call passes an unnamed object to.</summary>
+        internal TrackedSet<int> UnnamedParameters { get; } = [];
+
+        /// <summary>The calls whose result may be an unnamed object: a callee that may return one, or a dispatch on a receiver that may
+        /// be one.</summary>
+        internal TrackedSet<int> UnnamedCallResults { get; } = [];
+
+        /// <summary>The dispatches whose receiver names objects and may also be an unnamed object.</summary>
+        internal TrackedSet<int> UnnamedDispatches { get; } = [];
+
+        /// <summary>The <c>ref</c> and <c>out</c> parameters that may hold an unnamed object when the body ends.</summary>
+        internal TrackedSet<int> UnnamedRefParameters { get; } = [];
+
+        /// <summary>The <c>ref</c> and <c>out</c> arguments of calls that may hold an unnamed object after the call.</summary>
+        internal TrackedSet<(int Operation, int Ordinal)> UnnamedRefResults { get; } = [];
+        private readonly TrackedValue<bool> _returnsUnnamed = new();
+
+        /// <summary>Whether the instance may return an unnamed object.</summary>
+        internal bool ReturnsUnnamed { get => _returnsUnnamed.Value; set => _returnsUnnamed.Value = value; }
         private readonly TrackedValue<bool> _returnsUnfollowed = new();
         internal bool ReturnsUnfollowed { get => _returnsUnfollowed.Value; set => _returnsUnfollowed.Value = value; }
         internal TrackedMap<(int Operation, int Ordinal), TrackedSet<RegionRef>> RefResults { get; } = [];
@@ -948,6 +990,12 @@ public static partial class WholeProgram
             RefParameters.Attach(key.Member("InstanceState.RefParameters"), owner);
             Requests.Attach(key.Member("InstanceState.Requests"), owner);
             _returnsUnfollowed.Attach(key.Member("InstanceState.ReturnsUnfollowed"), owner);
+            UnnamedParameters.Attach(key.Member("InstanceState.UnnamedParameters"), owner);
+            UnnamedCallResults.Attach(key.Member("InstanceState.UnnamedCallResults"), owner);
+            UnnamedDispatches.Attach(key.Member("InstanceState.UnnamedDispatches"), owner);
+            UnnamedRefParameters.Attach(key.Member("InstanceState.UnnamedRefParameters"), owner);
+            UnnamedRefResults.Attach(key.Member("InstanceState.UnnamedRefResults"), owner);
+            _returnsUnnamed.Attach(key.Member("InstanceState.ReturnsUnnamed"), owner);
         }
     }
 
@@ -1180,6 +1228,13 @@ public static partial class WholeProgram
         /// a later call reads as <c>kept:…</c> of one of them may be such an object (R2).</summary>
         private readonly TrackedSet<RegionRef> _unfollowedKept = [];
 
+        /// <summary>The fields, cells, closure slots, kept values and completions that may hold an unnamed object. A mark is only
+        /// ever added, and only by a condition that grows with the heap's facts, so a mark set in one pass holds in every later one.</summary>
+        private readonly TrackedSet<(RegionRef Region, string Slot)> _unnamedFields = [];
+
+        /// <summary>The targets a library call stores a value into that may be an unnamed object.</summary>
+        private readonly TrackedSet<LibraryStoreTarget> _unnamedStoreTargets = [];
+
         /// <summary>The struct storage and the copies a copy put a struct into (<see cref="CopyStruct"/>), and the struct storage code the
         /// analysis does not see may write (<see cref="MarkUnseen"/>, R9): a <c>Nullable</c> kept there holds a value only where one was
         /// stored, since storage nothing was stored into holds the default, an empty one, and a copy of it is as empty (R2). A storage nobody
@@ -1374,6 +1429,8 @@ public static partial class WholeProgram
             _taskGroups.Attach(new StateKey("_taskGroups"), this);
             _unfollowedCompletions.Attach(new StateKey("_unfollowedCompletions"), this);
             _unfollowedKept.Attach(new StateKey("_unfollowedKept"), this);
+            _unnamedFields.Attach(new StateKey("_unnamedFields"), this);
+            _unnamedStoreTargets.Attach(new StateKey("_unnamedStoreTargets"), this);
             _unfollowedKeptValues.Attach(new StateKey("_unfollowedKeptValues"), this);
             _filledStorage.Attach(new StateKey("_filledStorage"), this);
             _presenceCopies.Attach(new StateKey("_presenceCopies"), this);
@@ -1882,6 +1939,11 @@ public static partial class WholeProgram
                                                         StringComparer.Ordinal),
                 StartupRegions = Identities(_startupRegions),
                 UnseenFilledStorage = Identities(_unseenFilled),
+                UnnamedDispatches = _instances.Values.SelectMany(instance => instance.UnnamedDispatches.Select(operation => (instance.Id, operation))).ToHashSet(),
+                UnnamedCallResults = _instances.Values.SelectMany(instance => instance.UnnamedCallResults.Select(operation => (instance.Id, operation))).ToHashSet(),
+                UnnamedParameters = _instances.Values.SelectMany(instance => instance.UnnamedParameters.Select(ordinal => (instance.Id, ordinal))).ToHashSet(),
+                UnnamedFields = _unnamedFields.Select(field => (field.Region.Identity, field.Slot)).ToHashSet(),
+                UnnamedReturns = _instances.Values.Where(instance => instance.ReturnsUnnamed).Select(instance => instance.Id).ToHashSet(StringComparer.Ordinal),
                 UnfollowedCallResults = _instances.Values
                                                   .SelectMany(instance => instance.UnfollowedCallResults.Select(operation => (instance.Id, operation)))
                                                   .ToTrackedSet(),
@@ -2636,13 +2698,27 @@ public static partial class WholeProgram
             {
                 CheckCancellation();
                 if (capturedCells.TryGetValue(variable.SymbolKey, out var cell))
+                {
                     AddToCell(instance, cell, Eval(instance, variable.Values));
+                    if (MayBeUnnamed(instance, variable.MayBeUnnamed, variable.Values))
+                        foreach (var owner in Owners(instance, cell.Body))
+                        {
+                            CheckCancellation();
+                            MarkUnnamedField(ClosureRegion(owner, cell.Member), ClosureSlot(cell));
+                        }
+                }
             }
 
             foreach (var store in summary.CapturedStores)
             {
                 CheckCancellation();
                 AddToCell(instance, store.Cell, Eval(instance, store.Values));
+                if (MayBeUnnamed(instance, store.MayBeUnnamed, store.Values))
+                    foreach (var owner in Owners(instance, store.Cell.Body))
+                    {
+                        CheckCancellation();
+                        MarkUnnamedField(ClosureRegion(owner, store.Cell.Member), ClosureSlot(store.Cell));
+                    }
             }
 
             // A store through a reference writes the field or the cell the reference names, as a store to it does (R6).
@@ -2650,13 +2726,20 @@ public static partial class WholeProgram
             {
                 CheckCancellation();
                 var values = Eval(instance, store.Values);
+                var unnamed = MayBeUnnamed(instance, store.MayBeUnnamed, store.Values);
                 if (store.Field.IsStatic)
+                {
                     Add(Field(StaticRegion(instance, store.Field), FieldSlot.Key(store.Field)), values);
+                    if (unnamed)
+                        MarkUnnamedField(StaticRegion(instance, store.Field), FieldSlot.Key(store.Field));
+                }
                 else
                     foreach (var @base in Eval(instance, store.Bases))
                     {
                         CheckCancellation();
                         Add(Field(@base, FieldSlot.Key(store.Field)), values);
+                        if (unnamed)
+                            MarkUnnamedField(@base, FieldSlot.Key(store.Field));
                     }
             }
 
@@ -2681,10 +2764,14 @@ public static partial class WholeProgram
                     var viewedHeld = Eval(instance, element.CopiedFrom!).Where(source => Decides(source, element.ValueKinds))
                                                                          .SelectMany(source => Load(source, viewed))
                                                                          .ToTrackedSet();
+                    var viewedUnnamed = Eval(instance, element.CopiedFrom!).Where(source => Decides(source, element.ValueKinds))
+                                                                           .Any(source => _unnamedFields.Contains(Located(source, viewed)));
                     foreach (var view in Eval(instance, element.Arrays))
                     {
                         CheckCancellation();
                         Add(Field(view, element.Slot), viewedHeld);
+                        if (viewedUnnamed)
+                            MarkUnnamedField(view, element.Slot);
                     }
                     continue;
                 }
@@ -2705,17 +2792,22 @@ public static partial class WholeProgram
                     {
                         CheckCancellation();
                         Add(Field(array, element.Slot), Load(array, from));
+                        if (_unnamedFields.Contains(Located(array, from)))
+                            MarkUnnamedField(array, element.Slot);
                     }
                     continue;
                 }
 
                 var values = Eval(instance, element.Values);
+                var unnamedElement = MayBeUnnamed(instance, element.MayBeUnnamed, element.Values);
                 if (element.ValueKinds is { } valueKinds)
                     values = values.Where(region => Decides(region, valueKinds)).ToTrackedSet();
                 foreach (var array in Eval(instance, element.Arrays).Where(array => Decides(array, element.ArrayKinds)))
                 {
                     CheckCancellation();
                     Add(Field(array, element.Slot), values);
+                    if (unnamedElement)
+                        MarkUnnamedField(array, element.Slot);
                 }
             }
 
@@ -2730,6 +2822,11 @@ public static partial class WholeProgram
             {
                 CheckCancellation();
                 Add(instance.Returns, Eval(instance, @return.Values));
+                if (!instance.ReturnsUnnamed && MayBeUnnamed(instance, @return.MayBeUnnamed, @return.Values))
+                {
+                    instance.ReturnsUnnamed = true;
+                    _changes++;
+                }
                 if (!instance.ReturnsUnfollowed && Unfollowed(instance, @return.UnknownSources, @return.SourceCalls, @return.Completions))
                 {
                     instance.ReturnsUnfollowed = true;
@@ -2740,6 +2837,8 @@ public static partial class WholeProgram
             {
                 CheckCancellation();
                 Add(RefParameter(instance, parameter.Ordinal), Eval(instance, parameter.Values));
+                if (MayBeUnnamed(instance, parameter.MayBeUnnamed, parameter.Values) && instance.UnnamedRefParameters.Add(parameter.Ordinal))
+                    _changes++;
             }
 
             foreach (var created in summary.Delegates)
@@ -3035,11 +3134,11 @@ public static partial class WholeProgram
                     }
                     else if (IsAsyncBody(callee.BodyId) && site.Tail is { } tail)
                     {
-                        Complete(tail, callee.Returns, callee.ReturnsUnfollowed || unseen, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns));
+                        Complete(tail, callee.Returns, callee.ReturnsUnfollowed || unseen, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns), callee.ReturnsUnnamed);
                         Complete(handle, [tail], false, new TaskCompleter(caller.Id, spawn.CallOperationId, TaskCompleterKind.Task));
                     }
                     else
-                        Complete(handle, callee.Returns, callee.ReturnsUnfollowed, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns));
+                        Complete(handle, callee.Returns, callee.ReturnsUnfollowed, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns), callee.ReturnsUnnamed);
                 }
             }
 
@@ -3236,10 +3335,13 @@ public static partial class WholeProgram
                 IrTaskKind.AnyOf => (task.Values.SelectMany(value => Eval(instance, value.Values)).ToArray(), task.Values.Any(Unknown)),
                 _ => (Array.Empty<RegionRef>(), true)
             };
+            var unnamed = task.Values.Any(value => MayBeUnnamed(instance, value.MayBeUnnamed, value.Values)) ||
+                          task.Kind == IrTaskKind.CompletionOf &&
+                          Eval(instance, task.Values.SelectMany(value => value.Values)).Any(completedTask => _unnamedFields.Contains(Located(completedTask, COMPLETION_FIELD)));
             foreach (var target in targets)
             {
                 CheckCancellation();
-                Complete(target, values, unfollowed, new TaskCompleter(instance.Id, task.OperationId, TaskCompleterKind.TaskOperation));
+                Complete(target, values, unfollowed, new TaskCompleter(instance.Id, task.OperationId, TaskCompleterKind.TaskOperation), unnamed);
             }
         }
 
@@ -3391,8 +3493,11 @@ public static partial class WholeProgram
         /// <param name="values">The regions it completes with.</param>
         /// <param name="unfollowed">Whether what completes it may be such an object.</param>
         /// <param name="completer">Where what completes it comes from, for the export (<see cref="Completed"/>).</param>
-        private void Complete(RegionRef task, IEnumerable<RegionRef> values, bool unfollowed, TaskCompleter completer)
+        /// <param name="unnamed">Whether what completes it may be an unnamed object, which marks its completion as one that may hold one.</param>
+        private void Complete(RegionRef task, IEnumerable<RegionRef> values, bool unfollowed, TaskCompleter completer, bool unnamed = false)
         {
+            if (unnamed)
+                MarkUnnamedField(task, COMPLETION_FIELD);
             var completed = values.ToArray();
             if (completed.Length != 0)
                 Add(Field(task, COMPLETION_FIELD), completed);
@@ -3588,12 +3693,16 @@ public static partial class WholeProgram
                 case IrCallKind.Delegate:
                 {
                     var regions = Eval(caller, call.Receivers).Where(region => _delegates.ContainsKey(region)).ToArray();
+                    if (regions.Length != 0 && MayBeUnnamed(caller, call.ReceiverMayBeUnnamed, call.Receivers))
+                        AddUnnamedDispatch(caller, call);
                     if (regions.Length == 0)
                     {
                         NoReceiver(caller, call);
                         _rebuilding.UnresolvedDispatches.Add((caller.Id, call.OperationId));
                         Handoff(caller, call.OperationId, call.Arguments.SelectMany(argument => argument.Values));
                         MarkUnresolvedDispatch(caller, call, []);
+                        if (MayBeUnnamed(caller, call.ReceiverMayBeUnnamed, call.Receivers) && caller.UnnamedCallResults.Add(call.OperationId))
+                            _changes++;
                     }
                     UnresolvedTargets(caller, call);
                     foreach (var region in regions)
@@ -3605,9 +3714,12 @@ public static partial class WholeProgram
                 }
                 case IrCallKind.Virtual or IrCallKind.Interface:
                 {
-                    if (DeadReceiver(caller, call, containing, Receivers))
+                    var receiverMayBeUnnamed = MayBeUnnamed(caller, call.ReceiverMayBeUnnamed, call.Receivers);
+                    if (!receiverMayBeUnnamed && DeadReceiver(caller, call, containing, Receivers))
                         return;
                     var receivers = EligibleReceivers(Receivers(), containing);
+                    if (receiverMayBeUnnamed && receivers.Count != 0)
+                        AddUnnamedDispatch(caller, call);
                     var iteratorReceivers = IteratorMember(caller, call.OperationId, receivers);
                     receivers.ExceptWith(iteratorReceivers);
                     if (receivers.Count == 0)
@@ -3618,6 +3730,8 @@ public static partial class WholeProgram
                             _rebuilding.UnresolvedDispatches.Add((caller.Id, call.OperationId));
                             Handoff(caller, call.OperationId, call.Arguments.SelectMany(argument => argument.Values));
                             MarkUnresolvedDispatch(caller, call, []);
+                            if (MayBeUnnamed(caller, call.ReceiverMayBeUnnamed, call.Receivers) && caller.UnnamedCallResults.Add(call.OperationId))
+                                _changes++;
                         }
                     }
                     UnresolvedTargets(caller, call);
@@ -3888,32 +4002,51 @@ public static partial class WholeProgram
             // target it aliases took objects yields only objects of that union.
             var gathered = new TrackedSet<RegionRef>();
             var read = false;
+            var gatheredUnnamed = false;
             foreach (var source in Eval(instance, copy.CopiedFrom!))
             {
                 CheckCancellation();
                 var isDictionary = InterproceduralAccesses.IsDictionaryType(_program, _regions[source].TypeKey);
                 TrackedSet<RegionRef> held;
+                // Whether what the source gives may be an unnamed object is read from the slots the regions come from, branch by branch:
+                // a dictionary's keys and its values stay apart, as their regions do.
+                bool heldUnnamed;
                 if (copy.Pair is null)
                 {
                     held = isDictionary
                         ? Load(source, copy.Slot)
                         : Load(source, PathValue.ELEMENT).SelectMany(pair => Load(pair, copy.Slot)).ToTrackedSet();
+                    heldUnnamed = isDictionary
+                        ? _unnamedFields.Contains(Located(source, copy.Slot))
+                        : Load(source, PathValue.ELEMENT).Any(pair => _unnamedFields.Contains(Located(pair, copy.Slot)));
                 }
                 else if (isDictionary)
                 {
                     held = Eval(instance, copy.Pair);
+                    var keysUnnamed = _unnamedFields.Contains(Located(source, PathValue.KEYS));
+                    var valuesUnnamed = _unnamedFields.Contains(Located(source, PathValue.ELEMENT));
                     foreach (var pair in held)
                     {
                         CheckCancellation();
                         Add(Field(pair, PathValue.KEYS), Load(source, PathValue.KEYS));
                         Add(Field(pair, PathValue.ELEMENT), Load(source, PathValue.ELEMENT));
+                        if (keysUnnamed)
+                            MarkUnnamedField(pair, PathValue.KEYS);
+                        if (valuesUnnamed)
+                            MarkUnnamedField(pair, PathValue.ELEMENT);
                     }
+                    // The pairs themselves are objects the copy names.
+                    heldUnnamed = false;
                 }
                 else
+                {
                     held = Load(source, PathValue.ELEMENT);
+                    heldUnnamed = _unnamedFields.Contains(Located(source, PathValue.ELEMENT));
+                }
 
                 gathered.UnionWith(held);
                 read = true;
+                gatheredUnnamed |= heldUnnamed;
             }
 
             // With no source, no target's field is touched, as when each source was added on its own.
@@ -3923,6 +4056,8 @@ public static partial class WholeProgram
             {
                 CheckCancellation();
                 Add(Field(target, copy.Slot), gathered);
+                if (gatheredUnnamed)
+                    MarkUnnamedField(target, copy.Slot);
             }
         }
 
@@ -3943,6 +4078,8 @@ public static partial class WholeProgram
         {
             var created = CreatedAtCall(caller, call, call.Collection!.ResultTypeKey!);
             Add(Field(created, PathValue.ELEMENT), Eval(caller, Held(call)));
+            if (MayBeUnnamed(caller, false, Held(call)))
+                MarkUnnamedField(created, PathValue.ELEMENT);
         }
 
         /// <summary>
@@ -4239,10 +4376,13 @@ public static partial class WholeProgram
                 Add(kept, keep.Value.SelectMany((value, position) => ModelValues(caller, call, value, returns, $"keep{keep.Key}.{position}")));
                 var unfollowedKept = caller.UnfollowedModelCompletions.Contains((call.OperationId, $"keep{keep.Key}"));
                 var unfollowedValue = keep.Value.Any(value => ModelUnfollowed(caller, call, value, returns));
+                var keptUnnamed = keep.Value.Any(value => MayModelValueBeUnnamed(caller, call, value, returns));
                 foreach (var keeper in KeeperTargets(caller, call, keep.Key, read: false))
                 {
                     CheckCancellation();
                     Add(Field(keeper, PathValue.KEPT), kept);
+                    if (keptUnnamed)
+                        MarkUnnamedField(keeper, PathValue.KEPT);
                     if (unfollowedKept && _unfollowedKept.Add(keeper))
                         _changes++;
                     if (unfollowedValue && _unfollowedKeptValues.Add(keeper))
@@ -4257,6 +4397,9 @@ public static partial class WholeProgram
                 if (!_libraryStored.TryGetValue(key, out var stored))
                     _libraryStored.Add(key, stored = []);
                 Add(stored, values);
+                if (store.Value.Any(value => MayModelValueBeUnnamed(caller, call, value, returns)) &&
+                    _unnamedStoreTargets.Add(new LibraryStoreTarget(caller.Id, call.OperationId, store.Key)))
+                    _changes++;
             }
         }
 
@@ -4533,7 +4676,7 @@ public static partial class WholeProgram
                     if (IsAsyncBody(callee.BodyId) && _scope.Reachable.Bodies[callee.BodyId].ReturnType != "void")
                     {
                         var task = ReturnedTask(caller, call.OperationId, fate.ParameterOrdinal);
-                        Complete(task, callee.Returns, callee.ReturnsUnfollowed, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns));
+                        Complete(task, callee.Returns, callee.ReturnsUnfollowed, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns), callee.ReturnsUnnamed);
                         returned.Add(task);
                         _rebuilding.DelegateRuns.Add((site, new DelegateRun(callee.Id, task.Identity)));
                     }
@@ -4718,6 +4861,30 @@ public static partial class WholeProgram
             };
         }
 
+        /// <summary>Whether a model value may be an unnamed object: an argument that may be one, a kept value of a keeper that may hold
+        /// one, or what a sequence, an element or a grouping of such values names.</summary>
+        /// <param name="caller">The instance making the call.</param>
+        /// <param name="call">The modelled call.</param>
+        /// <param name="value">The model value.</param>
+        /// <param name="returns">What the delegates the call runs return.</param>
+        private bool MayModelValueBeUnnamed(InstanceState caller, SummaryOpaqueCall call, IrModelValue value, DelegateReturns returns)
+        {
+            CheckCancellation();
+            return value switch
+            {
+                IrModelArgument argument => call.Arguments.Any(candidate => candidate.ParameterOrdinal == argument.ParameterOrdinal &&
+                                                                            MayBeUnnamed(caller, candidate.MayBeUnnamed, candidate.Values)),
+                // The type store a read takes while its keeper names no object yet is a fact of one pass, which a mark must not read: a
+                // mark set from it would stay after the keeper resolved to objects that hold no unnamed one. The store a keeper keeps into
+                // for good, an object nothing names or a fallback committed after the solve settled, is read as the keep reads it.
+                IrModelKept kept => KeeperTargets(caller, call, kept.KeeperOrdinal, read: false).Any(keeper => _unnamedFields.Contains(Located(keeper, PathValue.KEPT))),
+                IrModelElements elements => MayModelValueBeUnnamed(caller, call, elements.Source, returns),
+                IrModelSequence sequence => sequence.Values.Any(item => MayModelValueBeUnnamed(caller, call, item, returns)),
+                IrModelGrouping grouping => MayModelValueBeUnnamed(caller, call, grouping.Key, returns) || MayModelValueBeUnnamed(caller, call, grouping.Values, returns),
+                _ => false
+            };
+        }
+
         /// <summary>A fresh object a model hands to one delegate parameter at one call site.</summary>
         /// <param name="caller">The instance making the call.</param>
         /// <param name="operationId">The call operation that runs the delegate.</param>
@@ -4849,11 +5016,14 @@ public static partial class WholeProgram
             // be (R2); a new object, collection, dictionary or sequence the call creates is followed whatever it is built of, as its
             // synchronous twin is. With no task around it, a synchronous result keeps no unknown source of what it names but a
             // completion(…)'s, as at the start commit.
+            var resultUnnamed = result.Kind == IrResultKind.OneOf && result.Values.Any(value => MayModelValueBeUnnamed(caller, call, value, returns));
+            if (resultUnnamed && destination.OutputOrdinal is int unnamedOrdinal && caller.UnnamedRefResults.Add((call.OperationId, unnamedOrdinal)))
+                _changes++;
             var target = destination.OutputOrdinal is int ordinal ? RefResult(caller, call.OperationId, ordinal)
                 : ResultSlot(caller, call, form.TaskDepth,
                              caller.UnfollowedModelCompletions.Contains((call.OperationId, destination.Path)) ||
                              form.TaskDepth > 0 && result.Kind == IrResultKind.OneOf &&
-                             result.Values.Any(value => ModelUnfollowed(caller, call, value, returns)));
+                             result.Values.Any(value => ModelUnfollowed(caller, call, value, returns)), resultUnnamed);
             switch (result.Kind)
             {
                 case IrResultKind.Sequence:
@@ -4902,11 +5072,15 @@ public static partial class WholeProgram
         /// <param name="call">The known call.</param>
         /// <param name="depth">How many tasks stand around what lands.</param>
         /// <param name="unfollowed">Whether what lands in the innermost task may be an object the heap does not follow.</param>
-        private TrackedSet<RegionRef> ResultSlot(InstanceState caller, SummaryOpaqueCall call, int depth, bool unfollowed)
+        /// <param name="unnamed">Whether what lands may be an unnamed object: the call's result with no task around it, the innermost
+        /// task's completion otherwise.</param>
+        private TrackedSet<RegionRef> ResultSlot(InstanceState caller, SummaryOpaqueCall call, int depth, bool unfollowed, bool unnamed = false)
         {
             if (depth == 0)
             {
                 if (unfollowed && caller.UnfollowedCompletions.Add(call.OperationId))
+                    _changes++;
+                if (unnamed && caller.UnnamedCallResults.Add(call.OperationId))
                     _changes++;
                 return CallResult(caller, call.OperationId);
             }
@@ -4920,7 +5094,7 @@ public static partial class WholeProgram
                 task = inner;
             }
 
-            Complete(task, [], unfollowed, new TaskCompleter(caller.Id, call.OperationId, TaskCompleterKind.ModelResult));
+            Complete(task, [], unfollowed, new TaskCompleter(caller.Id, call.OperationId, TaskCompleterKind.ModelResult), unnamed);
             return Field(task, COMPLETION_FIELD);
         }
 
@@ -5767,6 +5941,8 @@ public static partial class WholeProgram
                 if (_callArguments is not null && !_callArguments.TryGetValue(argument, out values))
                     _callArguments.Add(argument, values = Eval(caller, argument.Values));
                 Add(Parameter(callee, argument.ParameterOrdinal), values ?? Eval(caller, argument.Values));
+                if (MayBeUnnamed(caller, argument.MayBeUnnamed, argument.Values) && callee.UnnamedParameters.Add(argument.ParameterOrdinal))
+                    _changes++;
                 foreach (var reference in argument.References)
                 {
                     CheckCancellation();
@@ -5791,18 +5967,22 @@ public static partial class WholeProgram
                 {
                     var task = TaskRegion(caller, call.OperationId);
                     Add(CallResult(caller, call.OperationId), [task]);
-                    Complete(task, callee.Returns, callee.ReturnsUnfollowed, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns));
+                    Complete(task, callee.Returns, callee.ReturnsUnfollowed, new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns), callee.ReturnsUnnamed);
                     UnseenAlternative(caller, call.OperationId, task);
                 }
                 else
                     Add(CallResult(caller, call.OperationId), callee.Returns);
                 if (callee.ReturnsUnfollowed && caller.UnfollowedCallResults.Add(call.OperationId))
                     _changes++;
+                if (callee.ReturnsUnnamed && caller.UnnamedCallResults.Add(call.OperationId))
+                    _changes++;
             }
             foreach (var (ordinal, values) in callee.RefParameters)
             {
                 CheckCancellation();
                 Add(RefResult(caller, call.OperationId, ordinal), values);
+                if (callee.UnnamedRefParameters.Contains(ordinal) && caller.UnnamedRefResults.Add((call.OperationId, ordinal)))
+                    _changes++;
             }
             AddRequests(callee.Requests, caller.Requests);
             // An edge this binding made before is in _edges, which never loses one, so adding it again would only hash its ids.
@@ -5839,7 +6019,7 @@ public static partial class WholeProgram
                 Add(site.Handles, [handle]);
                 Add(CallResult(caller, operationId), [handle]);
                 Complete(handle, callee.Returns, callee.ReturnsUnfollowed || caller.UnresolvedCallTargets.Contains(operationId),
-                         new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns));
+                         new TaskCompleter(callee.Id, -1, TaskCompleterKind.Returns), callee.ReturnsUnnamed);
                 UnseenAlternative(caller, operationId, handle);
             }
 
@@ -5856,6 +6036,104 @@ public static partial class WholeProgram
         {
             if (caller.UnresolvedCallTargets.Contains(operationId))
                 Completed(task, new TaskCompleter(caller.Id, operationId, TaskCompleterKind.Unseen));
+        }
+
+        /// <summary>Adds what a dispatch with no receiver adds, for a dispatch whose receiver names objects and may also be an unnamed
+        /// object: it runs the bodies of the named receivers, and is besides the unresolved dispatch, with the hand-off of its arguments
+        /// and the unseen writes, that a call with no receiver makes; its result may be an unnamed object. It leaves the call's targets
+        /// resolved, as a call with no receiver does: a combination of delegates does what its operands do alone (R3).</summary>
+        /// <param name="caller">The calling instance.</param>
+        /// <param name="call">The dispatch.</param>
+        private void AddUnnamedDispatch(InstanceState caller, CallTransfer call)
+        {
+            _rebuilding.UnresolvedDispatches.Add((caller.Id, call.OperationId));
+            Handoff(caller, call.OperationId, call.Arguments.SelectMany(argument => argument.Values));
+            MarkUnresolvedDispatch(caller, call, []);
+            if (caller.UnnamedCallResults.Add(call.OperationId))
+                _changes++;
+            if (caller.UnnamedDispatches.Add(call.OperationId))
+                _changes++;
+        }
+
+        /// <summary>Marks a slot of a region as one that may hold an unnamed object.</summary>
+        /// <param name="region">The region.</param>
+        /// <param name="slot">The field, cell, closure slot, kept value or completion.</param>
+        private void MarkUnnamedField(RegionRef region, string slot)
+        {
+            if (_unnamedFields.Add(Located(region, slot)))
+                _changes++;
+        }
+
+        /// <summary>Whether a value of an instance may be an unnamed object: the body says so, or one of the abstract values it may be
+        /// does.</summary>
+        /// <param name="instance">The instance.</param>
+        /// <param name="unnamedInBody">Whether the value may be an unnamed object by what the body alone knows.</param>
+        /// <param name="values">The abstract values the value may be.</param>
+        private bool MayBeUnnamed(InstanceState instance, bool unnamedInBody, IEnumerable<AbstractValue> values)
+        {
+            CheckCancellation();
+            if (unnamedInBody)
+                return true;
+            foreach (var value in values)
+            {
+                CheckCancellation();
+                if (MayBeUnnamed(instance, value))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>Whether an abstract value of an instance may be an unnamed object: a parameter some call passes one to, the result
+        /// of a call that may give one, or a field, cell, capture, stored target or completion it reads that may hold one.</summary>
+        /// <param name="instance">The instance.</param>
+        /// <param name="value">The abstract value.</param>
+        private bool MayBeUnnamed(InstanceState instance, AbstractValue value)
+        {
+            CheckCancellation();
+            return value switch
+            {
+                ParameterValue parameter => instance.UnnamedParameters.Contains(parameter.Ordinal),
+                CallResultValue result => instance.UnnamedCallResults.Contains(result.OperationId),
+                StaticFieldValue field => _unnamedFields.Contains(Located(StaticRegion(instance, field.Field), FieldSlot.Key(field.Field))),
+                PathValue path => MayBeUnnamedPath(instance, path),
+                ReferenceLocationValue { Read: true } location => ReferenceLocations(instance, location.Target).ToArray()
+                                                                                                               .Any(target => _unnamedFields.Contains(Located(target.Region, target.Slot))),
+                CapturedValue captured => Owners(instance, captured.Cell.Body).ToArray()
+                                                                              .Any(owner => _unnamedFields.Contains(Located(ClosureRegion(owner, captured.Cell.Member), ClosureSlot(captured.Cell)))),
+                StructPlaceValue place => MayBeUnnamed(instance, place.Base),
+                RefResultValue result => instance.UnnamedRefResults.Contains((result.OperationId, result.Ordinal)),
+                AwaitResultValue awaited => instance.Summary.Joins.Where(join => join.OperationId == awaited.OperationId)
+                                                                  .SelectMany(join => join.Handles).ToArray()
+                                                                  .Any(handle => Eval(instance, handle.Values).Any(task => _unnamedFields.Contains(Located(task, COMPLETION_FIELD)))),
+                LibraryStoredValue stored => _unnamedStoreTargets.Contains(new LibraryStoreTarget(instance.Id, stored.OperationId, stored.TargetOrdinal)),
+                _ => false
+            };
+        }
+
+        /// <summary>Whether a path may reach an unnamed object: its base may be one, or a slot it loads on the way may hold one.</summary>
+        /// <param name="instance">The instance.</param>
+        /// <param name="path">The path.</param>
+        private bool MayBeUnnamedPath(InstanceState instance, PathValue path)
+        {
+            if (MayBeUnnamed(instance, path.Base))
+                return true;
+            var current = Eval(instance, path.Base);
+            foreach (var segment in path.Segments)
+            {
+                CheckCancellation();
+                if (segment == PathValue.WILDCARD)
+                    return false;
+                var next = new TrackedSet<RegionRef>();
+                foreach (var region in current)
+                {
+                    CheckCancellation();
+                    if (_unnamedFields.Contains(Located(region, segment)))
+                        return true;
+                    next.UnionWith(LoadView(region, segment, out _));
+                }
+                current = next;
+            }
+            return false;
         }
 
         private void NoReceiver(InstanceState caller, CallTransfer call) => _rebuilding.NoReceiver.Add((caller.BodyId, call.OperationId));
@@ -6173,9 +6451,12 @@ public static partial class WholeProgram
                 {
                     CheckCancellation();
                     var held = Load(source, slot);
+                    var heldUnnamed = _unnamedFields.Contains(Located(source, slot));
                     foreach (var target in targets.Where(target => target != source))
                     {
                         CheckCancellation();
+                        if (heldUnnamed)
+                            MarkUnnamedField(target, slot);
                         // The slot is read and the target's set made as on every processing; what the slot held when last added is
                         // there already.
                         var values = Field(target, slot);

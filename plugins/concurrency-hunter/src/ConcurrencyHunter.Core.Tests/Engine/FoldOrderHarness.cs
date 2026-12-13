@@ -4,6 +4,7 @@ using ConcurrencyHunter.Core.Tests.Fixtures;
 using ConcurrencyHunter.Execution;
 using ConcurrencyHunter.Heap;
 using ConcurrencyHunter.Providers;
+using ConcurrencyHunter.Solving;
 using Microsoft.CodeAnalysis;
 using Xunit;
 
@@ -44,23 +45,33 @@ internal static class FoldOrderHarness
     /// <summary>The answers of the three fold orders of a source file, after asserting that it compiles and that in each swapped
     /// order every mixed bucket starts with an access of the hosted service placed first.</summary>
     /// <param name="source">The whole source file, with its usings and its startup.</param>
-    internal static async Task<IReadOnlyDictionary<FoldOrder, FoldAnswer>> AnalyzeAsync(string source)
+    /// <param name="options">The fixture's options, such as a library the source references; the defaults when null.</param>
+    /// <param name="repositoryRoot">The repository root whose project models the analysis reads; the one found from the fixture's root
+    /// directory when null.</param>
+    internal static async Task<IReadOnlyDictionary<FoldOrder, FoldAnswer>> AnalyzeAsync(string source, FixtureOptions? options = null,
+                                                                                       string? repositoryRoot = null)
     {
-        var solution = FixtureSolution.Create(("Case.cs", source));
+        var solution = FixtureSolution.Create(options ?? new FixtureOptions(), ("Case.cs", source));
         var compilation = await solution.Projects.Single().GetCompilationAsync();
         Assert.Empty(compilation!.GetDiagnostics().Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error));
         var answers = new Dictionary<FoldOrder, FoldAnswer>();
         foreach (var order in Enum.GetValues<FoldOrder>())
         {
             var firsts = Array.Empty<string>();
-            var result = await PhaseOneAnalyzer.AnalyzeAsync(solution, EngineFixture.ROOT_DIRECTORY, ProviderRegistry.BuiltIn, (folded, executions, heap) =>
+            PairAnalysis Pair(IReadOnlyList<Access> folded, ExecutionAnalysis executions, HeapSolution heap)
             {
                 var (accesses, first, second) = Reorder(folded, order);
                 firsts = MixedBucketFirsts(accesses, first, second, heap);
                 if (order != FoldOrder.Natural)
                     Assert.All(firsts, worker => Assert.Equal(order == FoldOrder.FirstWorkerFirst ? FIRST_WORKER : SECOND_WORKER, worker));
                 return InterproceduralPairing.Pair(accesses, executions, heap);
-            }, CancellationToken.None);
+            }
+
+            var result = repositoryRoot is null
+                ? await PhaseOneAnalyzer.AnalyzeAsync(solution, EngineFixture.ROOT_DIRECTORY, ProviderRegistry.BuiltIn, Pair, CancellationToken.None)
+                : await PhaseOneAnalyzer.AnalyzeAsync(solution, EngineFixture.ROOT_DIRECTORY, repositoryRoot, ProviderRegistry.BuiltIn, Pair,
+                                                      PhaseOneAnalyzer.EnvironmentLimits(), Z3ConstraintSolver.Create,
+                                                      new GenerationSetup(ModelGeneration.ReadOnly), CancellationToken.None);
             answers[order] = new FoldAnswer(result.Findings, firsts);
         }
 
