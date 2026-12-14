@@ -39,11 +39,6 @@
       "name": "concurrency-hunter",
       "source": "./plugins/concurrency-hunter",
       "description": "Race and lost-update detection for .NET: finds unprotected shared state between concurrent execution roots and reports it with deterministic evidence."
-    },
-    {
-      "name": "session-pulse",
-      "source": "./mods/session-pulse",
-      "description": "A Claude Code mod: a band above the prompt with a prompt-cache countdown, the session's average output speed, and warming that keeps the cache from going cold."
     }
   ]
 }
