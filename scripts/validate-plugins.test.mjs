@@ -46,7 +46,7 @@ test('reports a shipped host manifest that is absent from its catalog', (t) => {
 });
 
 test('lets a mod be listed in the Claude catalog alone', () => {
-  const claude = { name: 'm', plugins: [{ name: 'example', source: './mods/example' }] };
+  const claude = { name: 'm', plugins: [{ name: 'pulse', source: './mods/pulse' }] };
   const cursor = { name: 'm', plugins: [] };
   const errors = [];
 
