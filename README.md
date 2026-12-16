@@ -43,6 +43,12 @@ Keep C# changes as simple as the contract allows. Ponytail.net steers an agent t
 
 Use one plugin for a focused boost, or combine them for a more capable AI-assisted development workflow.
 
+## Claude Code Mods
+
+### [Session Pulse](mods/session-pulse)
+
+Session Pulse shows a prompt-cache countdown and the session’s average output speed above the Claude Code prompt. Use **Auto Warm** to keep the cache warm for a set time or number of warm-ups.
+
 ## Learn More
 
 Each plugin includes its own guide with requirements, installation instructions, and usage details. Select a plugin above to get started.
